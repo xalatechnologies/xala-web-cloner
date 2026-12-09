@@ -37,13 +37,13 @@
         "overall": null
       },
       "lab": {
-        "performance": 98,
+        "performance": 96,
         "accessibility": 100,
         "seo": 100,
         "bestPractices": 100,
-        "lcp": 2405.5,
+        "lcp": 2413,
         "cls": 0.0001880243853903182,
-        "tbt": 0
+        "tbt": 12
       }
     },
     {
@@ -62,8 +62,8 @@
         "seo": 100,
         "bestPractices": 100,
         "lcp": 3901,
-        "cls": 0.04547177866137732,
-        "tbt": 0
+        "cls": 0.0001880243853903182,
+        "tbt": 18
       }
     },
     {
@@ -77,13 +77,13 @@
         "overall": null
       },
       "lab": {
-        "performance": 97,
+        "performance": 96,
         "accessibility": 100,
         "seo": 100,
         "bestPractices": 100,
         "lcp": 2401,
         "cls": 0.0001880243853903182,
-        "tbt": 25
+        "tbt": 0
       }
     },
     {
@@ -97,13 +97,13 @@
         "overall": null
       },
       "lab": {
-        "performance": 92,
+        "performance": 93,
         "accessibility": 100,
         "seo": 100,
         "bestPractices": 100,
-        "lcp": 3017,
-        "cls": 0,
-        "tbt": 12
+        "lcp": 3001,
+        "cls": 0.0008844416067068238,
+        "tbt": 0
       }
     },
     {
@@ -122,8 +122,8 @@
         "seo": 100,
         "bestPractices": 100,
         "lcp": 3227,
-        "cls": 0.0008910618335123227,
-        "tbt": 5
+        "cls": 0.0010188248871527592,
+        "tbt": 0
       }
     },
     {
@@ -142,8 +142,8 @@
         "seo": 100,
         "bestPractices": 100,
         "lcp": 2326,
-        "cls": 0.00039728975695180294,
-        "tbt": 0
+        "cls": 0.0002092653715614848,
+        "tbt": 11.5
       }
     },
     {
@@ -157,13 +157,13 @@
         "overall": null
       },
       "lab": {
-        "performance": 94,
+        "performance": 100,
         "accessibility": 100,
         "seo": 100,
         "bestPractices": 100,
-        "lcp": 3001,
+        "lcp": 1051,
         "cls": 0.0001880243853903182,
-        "tbt": 12
+        "tbt": 0.5
       }
     }
   ]
