@@ -1,6 +1,6 @@
 {
-  "startDate": "2026-11-09",
-  "endDate": "2026-12-07",
+  "startDate": "2026-11-10",
+  "endDate": "2026-12-08",
   "queries": [
     {
       "keys": [
@@ -16,9 +16,9 @@
         "xala seks"
       ],
       "clicks": 3,
-      "impressions": 11,
-      "ctr": 0.2727272727272727,
-      "position": 3.1818181818181817
+      "impressions": 10,
+      "ctr": 0.3,
+      "position": 3.2
     },
     {
       "keys": [
@@ -52,9 +52,9 @@
         "xala technologies"
       ],
       "clicks": 1,
-      "impressions": 36,
-      "ctr": 0.027777777777777776,
-      "position": 1.8333333333333335
+      "impressions": 37,
+      "ctr": 0.02702702702702703,
+      "position": 1.810810810810811
     },
     {
       "keys": [
@@ -82,6 +82,15 @@
       "impressions": 6,
       "ctr": 0,
       "position": 18
+    },
+    {
+      "keys": [
+        "altinn 3"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 47
     },
     {
       "keys": [
@@ -196,18 +205,18 @@
         "digdir arkitekturprinsipper"
       ],
       "clicks": 0,
-      "impressions": 20,
+      "impressions": 19,
       "ctr": 0,
-      "position": 6.45
+      "position": 6.421052631578948
     },
     {
       "keys": [
         "digilist"
       ],
       "clicks": 0,
-      "impressions": 36,
+      "impressions": 34,
       "ctr": 0,
-      "position": 2.583333333333333
+      "position": 2.5588235294117645
     },
     {
       "keys": [
@@ -223,9 +232,9 @@
         "digisos"
       ],
       "clicks": 0,
-      "impressions": 160,
+      "impressions": 162,
       "ctr": 0,
-      "position": 13.5375
+      "position": 13.407407407407407
     },
     {
       "keys": [
@@ -259,9 +268,9 @@
         "elektronisk saksbehandling"
       ],
       "clicks": 0,
-      "impressions": 244,
+      "impressions": 248,
       "ctr": 0,
-      "position": 13.868852459016393
+      "position": 14.47983870967742
     },
     {
       "keys": [
@@ -286,18 +295,18 @@
         "fagsystem"
       ],
       "clicks": 0,
-      "impressions": 397,
+      "impressions": 402,
       "ctr": 0,
-      "position": 35.914357682619645
+      "position": 35.930348258706466
     },
     {
       "keys": [
         "fagsystemer"
       ],
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 6.5
+      "position": 4
     },
     {
       "keys": [
@@ -385,9 +394,9 @@
         "hva betyr migrering"
       ],
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 1,
       "ctr": 0,
-      "position": 10
+      "position": 11
     },
     {
       "keys": [
@@ -405,16 +414,16 @@
       "clicks": 0,
       "impressions": 32,
       "ctr": 0,
-      "position": 3.375
+      "position": 3.46875
     },
     {
       "keys": [
         "hva er digilist og hvem er det for"
       ],
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 6,
       "ctr": 0,
-      "position": 3.4285714285714284
+      "position": 3.8333333333333335
     },
     {
       "keys": [
@@ -430,9 +439,9 @@
         "hva er id porten"
       ],
       "clicks": 0,
-      "impressions": 16,
+      "impressions": 15,
       "ctr": 0,
-      "position": 9.4375
+      "position": 9.333333333333334
     },
     {
       "keys": [
@@ -448,9 +457,9 @@
         "hva er migrering"
       ],
       "clicks": 0,
-      "impressions": 25,
+      "impressions": 24,
       "ctr": 0,
-      "position": 7.4
+      "position": 7.291666666666667
     },
     {
       "keys": [
@@ -493,27 +502,27 @@
         "hvilke fordeler gir en moderne saksbehandlingsløsning?"
       ],
       "clicks": 0,
-      "impressions": 24,
+      "impressions": 25,
       "ctr": 0,
-      "position": 4.625
+      "position": 4.5600000000000005
     },
     {
       "keys": [
         "hvilke integrasjoner er viktige for et saksbehandlingssystem?"
       ],
       "clicks": 0,
-      "impressions": 26,
+      "impressions": 27,
       "ctr": 0,
-      "position": 26.346153846153847
+      "position": 25.40740740740741
     },
     {
       "keys": [
         "hvilke krav stilles til saksbehandlingssystemer i kommuner?"
       ],
       "clicks": 0,
-      "impressions": 40,
+      "impressions": 41,
       "ctr": 0,
-      "position": 1.75
+      "position": 3.5853658536585367
     },
     {
       "keys": [
@@ -547,9 +556,9 @@
         "id-porten integrasjon"
       ],
       "clicks": 0,
-      "impressions": 20,
+      "impressions": 18,
       "ctr": 0,
-      "position": 21.5
+      "position": 23.5
     },
     {
       "keys": [
@@ -574,18 +583,18 @@
         "integrasjonsplattform"
       ],
       "clicks": 0,
-      "impressions": 27,
+      "impressions": 28,
       "ctr": 0,
-      "position": 31.59259259259259
+      "position": 32.17857142857143
     },
     {
       "keys": [
         "integrasjonstjenester"
       ],
       "clicks": 0,
-      "impressions": 35,
+      "impressions": 34,
       "ctr": 0,
-      "position": 20.914285714285715
+      "position": 22.352941176470587
     },
     {
       "keys": [
@@ -628,9 +637,9 @@
         "lansering"
       ],
       "clicks": 0,
-      "impressions": 56,
+      "impressions": 54,
       "ctr": 0,
-      "position": 10.785714285714286
+      "position": 10.88888888888889
     },
     {
       "keys": [
@@ -664,9 +673,9 @@
         "maskinporten"
       ],
       "clicks": 0,
-      "impressions": 17,
+      "impressions": 19,
       "ctr": 0,
-      "position": 14.588235294117647
+      "position": 14.157894736842104
     },
     {
       "keys": [
@@ -700,9 +709,9 @@
         "migrering av data"
       ],
       "clicks": 0,
-      "impressions": 9,
+      "impressions": 10,
       "ctr": 0,
-      "position": 18.88888888888889
+      "position": 18.4
     },
     {
       "keys": [
@@ -718,18 +727,18 @@
         "migrering av system"
       ],
       "clicks": 0,
-      "impressions": 24,
+      "impressions": 25,
       "ctr": 0,
-      "position": 13.083333333333334
+      "position": 13
     },
     {
       "keys": [
         "modernisering av fagsystemer"
       ],
       "clicks": 0,
-      "impressions": 51,
+      "impressions": 49,
       "ctr": 0,
-      "position": 7.549019607843137
+      "position": 7.3061224489795915
     },
     {
       "keys": [
@@ -772,9 +781,9 @@
         "motportalen"
       ],
       "clicks": 0,
-      "impressions": 92,
+      "impressions": 79,
       "ctr": 0,
-      "position": 8.445652173913043
+      "position": 8.481012658227847
     },
     {
       "keys": [
@@ -835,9 +844,18 @@
         "prosjektleder for systemintegrasjon"
       ],
       "clicks": 0,
-      "impressions": 22,
+      "impressions": 23,
       "ctr": 0,
-      "position": 57.81818181818182
+      "position": 58
+    },
+    {
+      "keys": [
+        "pseudonymisere"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 70
     },
     {
       "keys": [
@@ -862,18 +880,18 @@
         "regel"
       ],
       "clicks": 0,
-      "impressions": 11,
+      "impressions": 13,
       "ctr": 0,
-      "position": 9.363636363636363
+      "position": 9.076923076923077
     },
     {
       "keys": [
         "regelmotor"
       ],
       "clicks": 0,
-      "impressions": 60,
+      "impressions": 59,
       "ctr": 0,
-      "position": 5.016666666666667
+      "position": 5.067796610169491
     },
     {
       "keys": [
@@ -898,9 +916,9 @@
         "sagsbehandlingssystem"
       ],
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 20,
       "ctr": 0,
-      "position": 5.947368421052632
+      "position": 5.7
     },
     {
       "keys": [
@@ -918,25 +936,25 @@
       "clicks": 0,
       "impressions": 33,
       "ctr": 0,
-      "position": 22.363636363636363
+      "position": 22.87878787878788
     },
     {
       "keys": [
         "saksbehandling"
       ],
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 8,
       "ctr": 0,
-      "position": 64.28571428571428
+      "position": 65.125
     },
     {
       "keys": [
         "saksbehandlingssystem"
       ],
       "clicks": 0,
-      "impressions": 482,
+      "impressions": 484,
       "ctr": 0,
-      "position": 16.605809128630703
+      "position": 16.555785123966942
     },
     {
       "keys": [
@@ -961,16 +979,16 @@
         "saksbehandlingssystem?\""
       ],
       "clicks": 0,
-      "impressions": 72,
+      "impressions": 71,
       "ctr": 0,
-      "position": 27.47222222222222
+      "position": 27.676056338028168
     },
     {
       "keys": [
         "saksflyt"
       ],
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
       "position": 2
     },
@@ -981,7 +999,7 @@
       "clicks": 0,
       "impressions": 49,
       "ctr": 0,
-      "position": 31.93877551020408
+      "position": 31.959183673469386
     },
     {
       "keys": [
@@ -1087,9 +1105,9 @@
         "ssa"
       ],
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 11,
       "ctr": 0,
-      "position": 25.6
+      "position": 27.636363636363637
     },
     {
       "keys": [
@@ -1132,9 +1150,9 @@
         "ssa l"
       ],
       "clicks": 0,
-      "impressions": 66,
+      "impressions": 70,
       "ctr": 0,
-      "position": 7.545454545454546
+      "position": 7.414285714285715
     },
     {
       "keys": [
@@ -1150,9 +1168,9 @@
         "ssa s"
       ],
       "clicks": 0,
-      "impressions": 7,
+      "impressions": 6,
       "ctr": 0,
-      "position": 6.142857142857143
+      "position": 7
     },
     {
       "keys": [
@@ -1195,18 +1213,18 @@
         "ssa-k"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 9
+      "position": 6.5
     },
     {
       "keys": [
         "ssa-l"
       ],
       "clicks": 0,
-      "impressions": 224,
+      "impressions": 236,
       "ctr": 0,
-      "position": 7.214285714285714
+      "position": 7.114406779661017
     },
     {
       "keys": [
@@ -1231,9 +1249,9 @@
         "ssa-s"
       ],
       "clicks": 0,
-      "impressions": 20,
+      "impressions": 24,
       "ctr": 0,
-      "position": 6.5
+      "position": 6.25
     },
     {
       "keys": [
@@ -1249,18 +1267,27 @@
         "ssa-v"
       ],
       "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 31
+    },
+    {
+      "keys": [
+        "ssal"
+      ],
+      "clicks": 0,
       "impressions": 1,
       "ctr": 0,
-      "position": 26
+      "position": 4
     },
     {
       "keys": [
         "statens standardavtale"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 41
+      "position": 34
     },
     {
       "keys": [
@@ -1276,18 +1303,18 @@
         "system modernisering virksomhet"
       ],
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 3,
       "ctr": 0,
-      "position": 37.5
+      "position": 37.333333333333336
     },
     {
       "keys": [
         "systemintegrasjon"
       ],
       "clicks": 0,
-      "impressions": 78,
+      "impressions": 73,
       "ctr": 0,
-      "position": 26.923076923076923
+      "position": 29.041095890410958
     },
     {
       "keys": [
@@ -1321,9 +1348,9 @@
         "testautomatisering"
       ],
       "clicks": 0,
-      "impressions": 8,
+      "impressions": 9,
       "ctr": 0,
-      "position": 6.625
+      "position": 6
     },
     {
       "keys": [
@@ -1375,7 +1402,7 @@
         "vedtaket"
       ],
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
       "position": 7
     },
@@ -1402,9 +1429,9 @@
         "xala"
       ],
       "clicks": 0,
-      "impressions": 22,
+      "impressions": 21,
       "ctr": 0,
-      "position": 13.5
+      "position": 14.142857142857142
     },
     {
       "keys": [
@@ -1477,6 +1504,15 @@
       "impressions": 4,
       "ctr": 0,
       "position": 2.25
+    },
+    {
+      "keys": [
+        "ytelsestesting"
+      ],
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5
     }
   ],
   "pages": [
@@ -1484,10 +1520,10 @@
       "keys": [
         "https://xala.no/produkter"
       ],
-      "clicks": 14,
-      "impressions": 90,
-      "ctr": 0.15555555555555556,
-      "position": 4.5
+      "clicks": 13,
+      "impressions": 87,
+      "ctr": 0.14942528735632185,
+      "position": 4.908045977011494
     },
     {
       "keys": [
@@ -1496,7 +1532,7 @@
       "clicks": 5,
       "impressions": 160,
       "ctr": 0.03125,
-      "position": 6.35625
+      "position": 6.44375
     },
     {
       "keys": [
@@ -1505,16 +1541,16 @@
       "clicks": 2,
       "impressions": 51,
       "ctr": 0.0392156862745098,
-      "position": 5.803921568627451
+      "position": 5.980392156862745
     },
     {
       "keys": [
-        "https://xala.no/blogg/ssa-s-eller-ssa-l-kontraktsvalg-for-smidig-utvikling"
+        "https://xala.no/blogg/digdir-arkitekturprinsipper-i-praksis-for-kommunen"
       ],
       "clicks": 2,
-      "impressions": 644,
-      "ctr": 0.003105590062111801,
-      "position": 8.346273291925467
+      "impressions": 74,
+      "ctr": 0.02702702702702703,
+      "position": 6.45945945945946
     },
     {
       "keys": [
@@ -1536,21 +1572,12 @@
     },
     {
       "keys": [
-        "https://xala.no/blogg/digdir-arkitekturprinsipper-i-praksis-for-kommunen"
-      ],
-      "clicks": 1,
-      "impressions": 74,
-      "ctr": 0.013513513513513514,
-      "position": 6.445945945945946
-    },
-    {
-      "keys": [
         "https://xala.no/blogg/digisos-og-lokalt-fagsystem"
       ],
       "clicks": 1,
       "impressions": 276,
       "ctr": 0.0036231884057971015,
-      "position": 32.68115942028986
+      "position": 32.0036231884058
     },
     {
       "keys": [
@@ -1575,18 +1602,27 @@
         "https://xala.no/blogg/regelmotor-en-regel-plukket-fra-hverandre"
       ],
       "clicks": 1,
-      "impressions": 104,
-      "ctr": 0.009615384615384616,
-      "position": 6.548076923076923
+      "impressions": 106,
+      "ctr": 0.009433962264150943,
+      "position": 6.5754716981132075
+    },
+    {
+      "keys": [
+        "https://xala.no/blogg/ssa-s-eller-ssa-l-kontraktsvalg-for-smidig-utvikling"
+      ],
+      "clicks": 1,
+      "impressions": 665,
+      "ctr": 0.0015037593984962407,
+      "position": 8.374436090225565
     },
     {
       "keys": [
         "https://xala.no/blogg/systemintegrasjon-i-kommunen-myter-og-fakta"
       ],
       "clicks": 1,
-      "impressions": 136,
-      "ctr": 0.007352941176470588,
-      "position": 44.52205882352941
+      "impressions": 135,
+      "ctr": 0.007407407407407408,
+      "position": 44.370370370370374
     },
     {
       "keys": [
@@ -1595,25 +1631,25 @@
       "clicks": 1,
       "impressions": 17,
       "ctr": 0.058823529411764705,
-      "position": 5.470588235294118
+      "position": 5.529411764705882
     },
     {
       "keys": [
         "https://xala.no/caser/norwegian-airlines-enterprise-platform"
       ],
       "clicks": 1,
-      "impressions": 45,
-      "ctr": 0.022222222222222223,
-      "position": 5.977777777777778
+      "impressions": 46,
+      "ctr": 0.021739130434782608,
+      "position": 5.978260869565218
     },
     {
       "keys": [
         "https://xala.no/tjenester/systemintegrasjon"
       ],
       "clicks": 1,
-      "impressions": 305,
-      "ctr": 0.003278688524590164,
-      "position": 32.79672131147541
+      "impressions": 291,
+      "ctr": 0.003436426116838488,
+      "position": 33.61512027491409
     },
     {
       "keys": [
@@ -1629,9 +1665,9 @@
         "https://xala.no/blogg/altinn-3-hva-endrer-seg-for-fagsystemet"
       ],
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 12,
       "ctr": 0,
-      "position": 17.6
+      "position": 19.25
     },
     {
       "keys": [
@@ -1647,18 +1683,18 @@
         "https://xala.no/blogg/automatisering-av-saksbehandling-hva-boer-og-ikke"
       ],
       "clicks": 0,
-      "impressions": 360,
+      "impressions": 357,
       "ctr": 0,
-      "position": 31.2
+      "position": 31.439775910364144
     },
     {
       "keys": [
         "https://xala.no/blogg/automatisert-vedtak-forklaring-og-manuell-kontroll"
       ],
       "clicks": 0,
-      "impressions": 26,
+      "impressions": 27,
       "ctr": 0,
-      "position": 20.53846153846154
+      "position": 20.037037037037038
     },
     {
       "keys": [
@@ -1685,7 +1721,7 @@
       "clicks": 0,
       "impressions": 124,
       "ctr": 0,
-      "position": 10.943548387096774
+      "position": 10.991935483870968
     },
     {
       "keys": [
@@ -1728,9 +1764,9 @@
         "https://xala.no/blogg/driftbarhet-lansering-er-midtveis"
       ],
       "clicks": 0,
-      "impressions": 63,
+      "impressions": 61,
       "ctr": 0,
-      "position": 10.11111111111111
+      "position": 10.180327868852459
     },
     {
       "keys": [
@@ -1773,9 +1809,9 @@
         "https://xala.no/blogg/fagsystem-uten-api"
       ],
       "clicks": 0,
-      "impressions": 129,
+      "impressions": 126,
       "ctr": 0,
-      "position": 54.348837209302324
+      "position": 52.992063492063494
     },
     {
       "keys": [
@@ -1800,36 +1836,36 @@
         "https://xala.no/blogg/forhandsvarselets-ene-setning"
       ],
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 3,
       "ctr": 0,
-      "position": 7.4
+      "position": 6.666666666666667
     },
     {
       "keys": [
         "https://xala.no/blogg/gjenopprettingstest-av-backup"
       ],
       "clicks": 0,
-      "impressions": 44,
+      "impressions": 45,
       "ctr": 0,
-      "position": 6
+      "position": 5.911111111111111
     },
     {
       "keys": [
         "https://xala.no/blogg/hva-er-et-saksbehandlingssystem"
       ],
       "clicks": 0,
-      "impressions": 866,
+      "impressions": 873,
       "ctr": 0,
-      "position": 13.612009237875288
+      "position": 13.689576174112256
     },
     {
       "keys": [
         "https://xala.no/blogg/hvem-eier-koden-i-en-kundeleveranse"
       ],
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 6,
       "ctr": 0,
-      "position": 7.6
+      "position": 7.666666666666667
     },
     {
       "keys": [
@@ -1845,9 +1881,9 @@
         "https://xala.no/blogg/id-porten-eller-maskinporten-hva-velger-du"
       ],
       "clicks": 0,
-      "impressions": 132,
+      "impressions": 126,
       "ctr": 0,
-      "position": 8.90909090909091
+      "position": 9.11111111111111
     },
     {
       "keys": [
@@ -1899,18 +1935,18 @@
         "https://xala.no/blogg/legacy-modernisering-ssb-fra-java-til-net-core"
       ],
       "clicks": 0,
-      "impressions": 26,
+      "impressions": 25,
       "ctr": 0,
-      "position": 12.115384615384615
+      "position": 11.88
     },
     {
       "keys": [
         "https://xala.no/blogg/maskinporten-vs-id-porten-system-til-system"
       ],
       "clicks": 0,
-      "impressions": 35,
+      "impressions": 34,
       "ctr": 0,
-      "position": 27.742857142857144
+      "position": 28.294117647058822
     },
     {
       "keys": [
@@ -1926,9 +1962,9 @@
         "https://xala.no/blogg/modernisere-fagsystem-uten-driftsstans"
       ],
       "clicks": 0,
-      "impressions": 214,
+      "impressions": 215,
       "ctr": 0,
-      "position": 14.822429906542055
+      "position": 15.232558139534884
     },
     {
       "keys": [
@@ -1944,18 +1980,18 @@
         "https://xala.no/blogg/noark-5-arkivering-i-moderne-fagsystemer"
       ],
       "clicks": 0,
-      "impressions": 25,
+      "impressions": 27,
       "ctr": 0,
-      "position": 27.64
+      "position": 26.185185185185187
     },
     {
       "keys": [
         "https://xala.no/blogg/okonomisk-sosialhjelp-vedlegg-og-kode-6"
       ],
       "clicks": 0,
-      "impressions": 48,
+      "impressions": 42,
       "ctr": 0,
-      "position": 36.333333333333336
+      "position": 33.095238095238095
     },
     {
       "keys": [
@@ -1971,9 +2007,9 @@
         "https://xala.no/blogg/public-360-og-fagsystem-snakker-ikke"
       ],
       "clicks": 0,
-      "impressions": 191,
+      "impressions": 190,
       "ctr": 0,
-      "position": 24.94764397905759
+      "position": 25.257894736842104
     },
     {
       "keys": [
@@ -1989,9 +2025,9 @@
         "https://xala.no/blogg/responstid-per-hendelsestype"
       ],
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 7.666666666666667
+      "position": 9
     },
     {
       "keys": [
@@ -2016,9 +2052,9 @@
         "https://xala.no/blogg/saksbehandlingslosning-sporsmal-til-leverandoren"
       ],
       "clicks": 0,
-      "impressions": 90,
+      "impressions": 92,
       "ctr": 0,
-      "position": 17.666666666666668
+      "position": 18.217391304347824
     },
     {
       "keys": [
@@ -2036,7 +2072,7 @@
       "clicks": 0,
       "impressions": 7,
       "ctr": 0,
-      "position": 7.285714285714286
+      "position": 7.428571428571429
     },
     {
       "keys": [
@@ -2052,9 +2088,9 @@
         "https://xala.no/blogg/skjenkebevilling-integrasjon-360-visma"
       ],
       "clicks": 0,
-      "impressions": 103,
+      "impressions": 90,
       "ctr": 0,
-      "position": 8.349514563106796
+      "position": 8.366666666666667
     },
     {
       "keys": [
@@ -2070,9 +2106,9 @@
         "https://xala.no/blogg/skjenkebevilling-prikker-to-aar"
       ],
       "clicks": 0,
-      "impressions": 21,
+      "impressions": 20,
       "ctr": 0,
-      "position": 7.857142857142857
+      "position": 7.9
     },
     {
       "keys": [
@@ -2088,9 +2124,9 @@
         "https://xala.no/blogg/skjenkebevilling-uttalelse-fra-politi-og-sosial"
       ],
       "clicks": 0,
-      "impressions": 4,
+      "impressions": 5,
       "ctr": 0,
-      "position": 5.5
+      "position": 5.8
     },
     {
       "keys": [
@@ -2108,16 +2144,16 @@
       "clicks": 0,
       "impressions": 8,
       "ctr": 0,
-      "position": 5.5
+      "position": 13.125
     },
     {
       "keys": [
         "https://xala.no/blogg/startlan-eid-og-vedlegg"
       ],
       "clicks": 0,
-      "impressions": 13,
+      "impressions": 12,
       "ctr": 0,
-      "position": 6.538461538461538
+      "position": 6.25
     },
     {
       "keys": [
@@ -2133,9 +2169,9 @@
         "https://xala.no/blogg/testautomatisering-for-fagsystemer"
       ],
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 15,
       "ctr": 0,
-      "position": 10.7
+      "position": 9.133333333333333
     },
     {
       "keys": [
@@ -2178,7 +2214,7 @@
         "https://xala.no/book-demo"
       ],
       "clicks": 0,
-      "impressions": 15,
+      "impressions": 16,
       "ctr": 0,
       "position": 1
     },
@@ -2187,9 +2223,9 @@
         "https://xala.no/caser"
       ],
       "clicks": 0,
-      "impressions": 25,
+      "impressions": 23,
       "ctr": 0,
-      "position": 6.12
+      "position": 6.565217391304348
     },
     {
       "keys": [
@@ -2232,7 +2268,7 @@
         "https://xala.no/caser/sykehuspartner-forskningsportal"
       ],
       "clicks": 0,
-      "impressions": 11,
+      "impressions": 10,
       "ctr": 0,
       "position": 6
     },
@@ -2259,9 +2295,9 @@
         "https://xala.no/faq"
       ],
       "clicks": 0,
-      "impressions": 10,
+      "impressions": 9,
       "ctr": 0,
-      "position": 4
+      "position": 4.333333333333334
     },
     {
       "keys": [
@@ -2277,54 +2313,54 @@
         "https://xala.no/karriere"
       ],
       "clicks": 0,
-      "impressions": 34,
+      "impressions": 35,
       "ctr": 0,
-      "position": 38.5
+      "position": 39.17142857142857
     },
     {
       "keys": [
         "https://xala.no/kontakt"
       ],
       "clicks": 0,
-      "impressions": 54,
+      "impressions": 55,
       "ctr": 0,
-      "position": 13.092592592592593
+      "position": 12.927272727272728
     },
     {
       "keys": [
         "https://xala.no/om-oss"
       ],
       "clicks": 0,
-      "impressions": 48,
+      "impressions": 47,
       "ctr": 0,
-      "position": 2.0625
+      "position": 2.085106382978723
     },
     {
       "keys": [
         "https://xala.no/priser"
       ],
       "clicks": 0,
-      "impressions": 41,
+      "impressions": 44,
       "ctr": 0,
-      "position": 53.146341463414636
+      "position": 51.29545454545455
     },
     {
       "keys": [
         "https://xala.no/privacy"
       ],
       "clicks": 0,
-      "impressions": 19,
+      "impressions": 20,
       "ctr": 0,
-      "position": 2.3684210526315788
+      "position": 2.3
     },
     {
       "keys": [
         "https://xala.no/produkter/arkitekturprinsipper"
       ],
       "clicks": 0,
-      "impressions": 13,
+      "impressions": 15,
       "ctr": 0,
-      "position": 6.923076923076923
+      "position": 7.4
     },
     {
       "keys": [
@@ -2340,9 +2376,9 @@
         "https://xala.no/produkter/digilist"
       ],
       "clicks": 0,
-      "impressions": 57,
+      "impressions": 55,
       "ctr": 0,
-      "position": 3.912280701754386
+      "position": 4.054545454545455
     },
     {
       "keys": [
@@ -2385,18 +2421,18 @@
         "https://xala.no/slik-vi-jobber"
       ],
       "clicks": 0,
-      "impressions": 3,
+      "impressions": 2,
       "ctr": 0,
-      "position": 29.333333333333332
+      "position": 43.5
     },
     {
       "keys": [
         "https://xala.no/status"
       ],
       "clicks": 0,
-      "impressions": 14,
+      "impressions": 15,
       "ctr": 0,
-      "position": 2
+      "position": 1.9333333333333333
     },
     {
       "keys": [
@@ -2421,9 +2457,9 @@
         "https://xala.no/tjenester"
       ],
       "clicks": 0,
-      "impressions": 277,
+      "impressions": 284,
       "ctr": 0,
-      "position": 26.104693140794225
+      "position": 26.809859154929576
     },
     {
       "keys": [
@@ -2466,36 +2502,36 @@
         "https://xala.no/tjenester/modernisering-av-fagsystemer"
       ],
       "clicks": 0,
-      "impressions": 155,
+      "impressions": 154,
       "ctr": 0,
-      "position": 41.670967741935485
+      "position": 41.253246753246756
     },
     {
       "keys": [
         "https://xala.no/tjenester/saas-applikasjonsutvikling"
       ],
       "clicks": 0,
-      "impressions": 17,
+      "impressions": 20,
       "ctr": 0,
-      "position": 25.647058823529413
+      "position": 27.45
     },
     {
       "keys": [
         "https://xala.no/tjenester/saksbehandlingsplattform"
       ],
       "clicks": 0,
-      "impressions": 36,
+      "impressions": 37,
       "ctr": 0,
-      "position": 45.75
+      "position": 48.2972972972973
     },
     {
       "keys": [
         "https://xala.no/tjenester/saksbehandlingssystem"
       ],
       "clicks": 0,
-      "impressions": 191,
+      "impressions": 190,
       "ctr": 0,
-      "position": 33.27225130890052
+      "position": 32.10526315789474
     },
     {
       "keys": [
