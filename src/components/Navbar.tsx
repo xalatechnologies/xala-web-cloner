@@ -9,6 +9,7 @@ import { isNorwegianBlogHref } from '@/lib/norwegianBlogHref';
 import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { useTheme } from 'next-themes';
 import { focusableElementsIn } from '@/lib/focusable';
+import { COMPANY_CONTACT } from '@/lib/companyIdentity';
 import {
   clearDrawerHeadingFocusPending,
   consumeDrawerHeadingFocusPending,
@@ -21,7 +22,6 @@ import { NavMoreMenu, type NavMoreMenuItem } from '@/components/nav/NavMoreMenu'
 import { NAV_FOCUS as FOCUS } from '@/components/nav/nav-focus';
 
 /** Two-digit index, so the drawer reads like a parts list rather than a list. */
-const ordinal = (index: number) => String(index + 1).padStart(2, '0');
 
 // Location, not a second copy of the listing field. On /blogg both stay in
 // the tree from md up; a shared name fails the accessible-name bar.
@@ -422,7 +422,24 @@ const Navbar = () => {
             aria-label={isEnglish ? 'Mobile menu' : 'Mobilmeny'}
             className="relative z-10 flex h-full min-h-0 flex-col"
           >
-            <div className="flex shrink-0 items-center justify-end gap-2 px-6 pb-2 pt-[max(1rem,env(safe-area-inset-top))]">
+            <div className="flex shrink-0 items-center gap-2 px-6 pb-2 pt-[max(1rem,env(safe-area-inset-top))]">
+              <Link
+                to="/"
+                onClick={() => onDrawerLinkActivate('/')}
+                className={`mr-auto rounded-md ${FOCUS}`}
+                aria-label="Xala Technologies"
+              >
+                <img src={logoSrc} alt="" className="h-10 w-auto" />
+              </Link>
+              <LanguageSwitcher />
+              <button
+                type="button"
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                aria-label={t('nav.toggleTheme', 'Bytt tema')}
+                className={`inline-flex items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
+              >
+                {theme === 'dark' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+              </button>
               <button
                 type="button"
                 data-testid="nav-drawer-close"
@@ -438,37 +455,33 @@ const Navbar = () => {
               data-testid="nav-drawer-scroll"
               className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8"
             >
-              <div className="flex min-h-full flex-col justify-center py-2">
-                <p className="mb-8 eyebrow">
-                  Xala Technologies
-                </p>
+              <div className="flex min-h-full flex-col py-4">
+                {showNavSearch && searchForm('nav-sok-drawer', 'relative mb-6 w-full md:hidden', DRAWER_SEARCH_LABEL)}
 
-                {showNavSearch && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
-
-                {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item, index) => (
-                  <Link
-                    key={item.id}
-                    to={item.href}
-                    onClick={() => onDrawerLinkActivate(item.href)}
-                    aria-current={isActive(item.href) ? 'page' : undefined}
-                    className={`group flex items-baseline gap-4 py-3 border-b border-border/40 transition-colors ${FOCUS} ${
-                      isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
-                    }`}
-                  >
-                  {/* aria-hidden: decorative numbering, and without it the
-                      accessible name of the link becomes "01 Hjem". */}
-                  <span
-                    aria-hidden
-                    className="text-xs font-bold tabular-nums text-muted-foreground/70"
-                  >
-                    {ordinal(index)}
-                  </span>
-                  <span className="text-2xl font-semibold tracking-tight">
-                    {navItemLabel(item.name, item.href, 'drawer')}
-                  </span>
-                  <ArrowRight className="ml-auto w-4 h-4 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
-                  </Link>
-                ))}
+                <ul className="border-t border-border/40">
+                  {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item) => (
+                    <li key={item.id}>
+                      <Link
+                        to={item.href}
+                        onClick={() => onDrawerLinkActivate(item.href)}
+                        aria-current={isActive(item.href) ? 'page' : undefined}
+                        className={`group flex min-h-14 items-center gap-4 border-b border-border/40 py-3 transition-colors ${FOCUS} ${
+                          isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
+                        }`}
+                      >
+                        <span className="text-2xl font-semibold tracking-tight">
+                          {navItemLabel(item.name, item.href, 'drawer')}
+                        </span>
+                        <ArrowRight
+                          aria-hidden
+                          className={`ml-auto h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 ${
+                            isActive(item.href) ? 'opacity-100' : 'opacity-40 group-hover:opacity-100'
+                          }`}
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
@@ -483,6 +496,14 @@ const Navbar = () => {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               )}
+              <p className="flex flex-wrap items-center justify-center gap-x-6 text-sm text-muted-foreground">
+                <a href={`mailto:${COMPANY_CONTACT.email}`} className={`inline-flex min-h-11 items-center rounded-md hover:text-primary ${FOCUS}`}>
+                  {COMPANY_CONTACT.email}
+                </a>
+                <a href={`tel:${COMPANY_CONTACT.phone.replace(/\s/g, '')}`} className={`inline-flex min-h-11 items-center rounded-md hover:text-primary ${FOCUS}`}>
+                  {COMPANY_CONTACT.phone}
+                </a>
+              </p>
             </div>
           </div>
         </div>
