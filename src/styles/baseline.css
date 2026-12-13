@@ -56,22 +56,23 @@
     min-height: var(--vl-control-comfortable);
   }
 
-  /* Standalone chrome links (nav bar, footer, drawers): comfortable width
-     and height. Running copy inside prose is excluded below. */
-  nav a:not([data-compact]),
-  footer a:not([data-compact]) {
+  /* Header bar and footer chrome only — not in-article nav (TOC, breadcrumbs). */
+  :is(footer, nav.fixed.top-0.inset-x-0)
+    :is(a):not([data-compact]):not(:is(.prose a, [data-prose] a)) {
     min-height: var(--vl-control-comfortable);
     min-width: var(--vl-control-comfortable);
   }
 
-  nav[aria-label="Language"] a:not([data-compact]) {
-    height: var(--vl-control-comfortable);
-    padding-inline: 0;
+  nav[aria-label='Language'] a:not([data-compact]) {
+    min-height: var(--vl-control-comfortable);
+    min-width: var(--vl-control-comfortable);
   }
 
-  :where(.prose, [data-prose]) :where(p, li, td, th, blockquote, figcaption) a:not([data-compact]) {
-    min-height: 0;
-    min-width: 0;
+  nav[aria-label='I denne artikkelen'] a,
+  nav[aria-label='Brødsmuler'] a,
+  nav[aria-label='breadcrumb'] a {
+    min-height: unset;
+    min-width: unset;
   }
 }
 
