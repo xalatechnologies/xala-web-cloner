@@ -40,7 +40,7 @@ export const TJENESTER_HUB_SECTIONS: HubSection[] = [
     ],
   },
   {
-    heading: "Nordre Follo",
+    heading: "Levert i Nordre Follo",
     paragraphs: [
       "Hen står ikke i døra med perm. Hen sender tilskuddssøknaden hjemmefra. På bevillingen går høringene mens hen venter. Statusen er ærlig. Ingen «vi sjekker og ringer tilbake».",
       "Saksbehandleren åpner én sak. Ikke tre e-poster. Køen viser hva som venter. Loggen viser hvem som så hva.",
@@ -169,7 +169,7 @@ export const TJENESTER_HUB_SECTIONS_EN: HubSection[] = [
     ],
   },
   {
-    heading: "Nordre Follo",
+    heading: "Delivered in Nordre Follo",
     paragraphs: [
       "They do not stand at the counter with a folder. They send the grant application from home. On the licence, consultations run while they wait. The status is honest. No “we'll check and call you back”.",
       "The caseworker opens one case, not three emails. The queue shows what is waiting. The log shows who saw what.",
