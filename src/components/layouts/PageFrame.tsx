@@ -32,6 +32,8 @@ interface PageHeaderProps {
    * (kommune → kom-mune) pass false and wrap at the word instead.
    */
   hyphenate?: boolean;
+  /** manual hyphenation, independent of the browser dictionary. */
+  manualHyphen?: boolean;
 }
 
 export function PageHeader({
@@ -40,11 +42,12 @@ export function PageHeader({
   description,
   tight = true,
   hyphenate = true,
+  manualHyphen = false,
 }: PageHeaderProps) {
   return (
     <header className={`container mx-auto px-4 pt-14 md:pt-20 ${tight ? 'pb-2 md:pb-4' : 'pb-10 md:pb-14'}`}>
       <p className="mb-5 eyebrow">{eyebrow}</p>
-      <h1 className={`page-heading${hyphenate ? '' : ' page-heading-no-hyphens'}`}>
+      <h1 className={`page-heading${manualHyphen ? ' manual-hyphen' : ''}${hyphenate ? '' : ' page-heading-no-hyphens'}`}>
         {title}
       </h1>
       {description && (

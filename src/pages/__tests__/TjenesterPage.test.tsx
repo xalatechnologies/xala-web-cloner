@@ -5,6 +5,7 @@ import { describe, it, expect, vi } from 'vitest';
 import TjenesterPage from '../TjenesterPage';
 import { getPageSEO } from '@/components/seo/seoContent';
 import { SERVICES_PAGE_HEADING } from '@/lib/staticRouteHeading';
+import { tjenesterHubBodyHtml } from '@/lib/tjenesterHubHtml';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -49,5 +50,13 @@ describe('TjenesterPage heading vs document title', () => {
     expect(heading.className).toContain('page-heading');
     expect(heading.className).not.toContain('max-w-[18ch]');
     expect(heading.className).not.toContain('max-w-[20ch]');
+  });
+
+  it('names the demo link the same way the prerender does', () => {
+    renderPage();
+    const links = screen.getAllByRole('link', { name: 'Book en demo' });
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(link).toHaveAttribute('href', '/kontakt');
+    expect(tjenesterHubBodyHtml()).toContain('<a href="/kontakt">Book en demo</a>');
   });
 });

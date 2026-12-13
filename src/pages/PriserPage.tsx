@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from '@/lib/localized-router';
+import { Link, useLocale } from '@/lib/localized-router';
+import { PRICES_PAGE_HEADING } from '@/lib/staticRouteHeading';
 import {
   Archive,
   ArrowRight,
@@ -55,6 +56,8 @@ const NEXT_STEPS = [
 
 export default function PriserPage() {
   const { t } = useTranslation();
+  const locale = useLocale();
+  const norwegian = locale === 'no';
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -63,7 +66,12 @@ export default function PriserPage() {
       <main id="main" className="flex-1 pt-20">
         <PageHeader
           eyebrow={t('pricesPage.eyebrow', 'Priser')}
-          title={t('pricesPage.title', 'Hva koster et saksbehandlingssystem?')}
+          title={
+            norwegian
+              ? PRICES_PAGE_HEADING
+              : t('pricesPage.title', 'What does a case management system cost?')
+          }
+          manualHyphen={norwegian}
           description={t(
             'pricesPage.description',
             'Det finnes ingen fast prisliste. Prisen følger omfanget: hvilke sakstyper dere trenger, hvilke nasjonale felleskomponenter løsningen skal snakke med, og om dere kjøper utvikling, forvaltning eller begge deler.'

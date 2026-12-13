@@ -23,7 +23,7 @@ export const TJENESTER_HUB_SECTIONS: HubSection[] = [
       "[Bevillingsportal](/produkter/bevillingsportal). Søknad om skjenke- og salgsbevilling. Høringene går parallelt. Søkeren ser ærlig status. Noark fra start. Portalen fatter ikke vedtaket. Skjønnsvurderingen gjøres av kommunen.",
       "[Tilskuddsportal](/produkter/tilskuddsportal). Søkeren blir ferdig. Saksbehandleren får et komplett grunnlag. Kø, ikke innboks. Portalen fatter ikke vedtaket.",
       "[Redusert foreldrebetaling](/produkter/redusert-foreldrebetaling). Henter oppgjør inn i saken når det finnes. Unntaket står. Varig nedgang er en vurdering. Xala kjører ikke SFO-portalen.",
-      "Egne produkter i drift: [Digilist](https://digilist.no) for booking av lokaler, [Event Manager](https://eventmanager.no) for lokaler og arrangement, [Rentivu](https://rentivu.com) for utleie av bygg og kjøpesentre, og [Norchain](https://norchain.org) for blockchain-infrastruktur. Se alle på [produktsiden](/produkter).",
+      "Egne produkter i drift: [Digilist](https://digilist.no) for booking av lokaler, [Event Manager](https://eventmanager.no): Booking- og økonomisystem for lokaler, [Rentivu](https://rentivu.com) for utleie av bygg og kjøpesentre, og [Norchain](https://norchain.org) for blockchain-infrastruktur. Se alle på [produktsiden](/produkter).",
     ],
   },
   {
@@ -37,7 +37,7 @@ export const TJENESTER_HUB_SECTIONS: HubSection[] = [
       {
         question: "Hvem har dere jobbet for?",
         answer:
-          "For kommuner og statlige etater, og for selskaper innen helse, transport, energi, finans og telecom, og internasjonale organisasjoner. Se [kundecaser](/caser).",
+          "For Nordre Follo kommune og statlige etater, og for selskaper innen helse, transport, energi, finans og telecom, og internasjonale organisasjoner. Se [kundecaser](/caser).",
       },
       {
         question: "Hvilke portaler har Xala bygget?",
@@ -61,6 +61,7 @@ export const TJENESTER_HUB_SECTIONS: HubSection[] = [
 export const TJENESTER_HUB_CTA = {
   title: "Se det i en sak dere kjenner",
   descriptionBefore: "Book en demo på ",
+  bookLabel: "Book en demo",
   contactPath: "/kontakt",
 };
 
@@ -97,7 +98,7 @@ export const TJENESTER_HUB_SECTIONS_EN: HubSection[] = [
       "[Bevillingsportal](/produkter/bevillingsportal). Applications for alcohol serving and sales licences. Consultations run in parallel. The applicant sees an honest status. Noark from the start. The portal does not make the decision; the municipality exercises the judgement.",
       "[Tilskuddsportal](/produkter/tilskuddsportal). The applicant can finish. The caseworker gets a complete basis for the decision. A queue, not an inbox. The portal does not make the decision.",
       "[Redusert foreldrebetaling](/produkter/redusert-foreldrebetaling). Fetches the settlement into the case when it exists. The exception stays. A lasting drop is an assessment. Xala does not run the SFO portal.",
-      "Our own products in production: [Digilist](https://digilist.no) for venue booking, [Event Manager](https://eventmanager.no) for venues and events, [Rentivu](https://rentivu.com) for rental of buildings and malls, and [Norchain](https://norchain.org) for blockchain infrastructure. See them all on the [products page](/produkter).",
+      "Our own products in production: [Digilist](https://digilist.no) for venue booking, [Event Manager](https://eventmanager.no): Booking and finance system for venues, [Rentivu](https://rentivu.com) for rental of buildings and malls, and [Norchain](https://norchain.org) for blockchain infrastructure. See them all on the [products page](/produkter).",
     ],
   },
   {
@@ -111,7 +112,7 @@ export const TJENESTER_HUB_SECTIONS_EN: HubSection[] = [
       {
         question: "Who have you worked for?",
         answer:
-          "Municipalities and state agencies, companies in healthcare, transport, energy, finance and telecom, and international organisations. See the [client cases](/caser).",
+          "Nordre Follo municipality and state agencies, companies in healthcare, transport, energy, finance and telecom, and international organisations. See the [client cases](/caser).",
       },
       {
         question: "Which portals has Xala built?",
@@ -135,6 +136,7 @@ export const TJENESTER_HUB_SECTIONS_EN: HubSection[] = [
 export const TJENESTER_HUB_CTA_EN = {
   title: "See it in a case you know",
   descriptionBefore: "Book a demo at ",
+  bookLabel: "Book a demo",
   contactPath: "/kontakt",
 };
 
