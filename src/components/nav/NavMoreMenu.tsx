@@ -79,7 +79,7 @@ export function NavMoreMenu({ isEnglish, isOpen, onOpen, onClose, items }: NavMo
         aria-label={label}
         onClick={() => (isOpen ? closeAndFocus() : onOpen())}
         onKeyDown={onButtonKeyDown}
-        className={`group relative inline-flex min-h-11 min-w-9 min-[1536px]:min-w-11 items-center justify-center gap-0.5 whitespace-nowrap px-1 min-[1536px]:px-2.5 min-[1440px]:px-3 py-2.5 text-[11px] min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.12em] rounded-md text-muted-foreground hover:text-foreground ${NAV_FOCUS}`}
+        className={`group relative inline-flex min-h-11 min-w-9 min-[1536px]:min-w-11 items-center justify-center gap-0.5 whitespace-nowrap px-1 min-[1536px]:px-2.5 min-[1440px]:px-3 py-2.5 text-xs xl:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.12em] rounded-md text-muted-foreground hover:text-foreground ${NAV_FOCUS}`}
       >
         <span className="hidden min-[1536px]:inline">{label}</span>
         <ChevronDown aria-hidden className={`h-3.5 w-3.5 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
@@ -98,7 +98,7 @@ export function NavMoreMenu({ isEnglish, isOpen, onOpen, onClose, items }: NavMo
               aria-current={item.isActive ? 'page' : undefined}
               data-nav-desktop-link={item.href}
               onClick={onClose}
-              className={`flex min-h-11 items-center rounded-md px-3 py-2 text-[11px] min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.12em] ${NAV_FOCUS} ${
+              className={`flex min-h-11 items-center rounded-md px-3 py-2 text-xs xl:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.12em] ${NAV_FOCUS} ${
                 item.isActive ? 'text-foreground bg-accent/50' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
               }`}
             >
