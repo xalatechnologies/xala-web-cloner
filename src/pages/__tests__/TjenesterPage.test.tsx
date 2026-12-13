@@ -38,7 +38,7 @@ describe('TjenesterPage heading vs document title', () => {
     const titleLead = seoTitle.split(' | ')[0];
     expect(heading).toHaveTextContent(SERVICES_PAGE_HEADING);
     expect(SERVICES_PAGE_HEADING).toBe(
-      'Saksbehandlingssystem og fagsystem som skal stå i mange år',
+      'Vi bygger, kobler og forvalter systemer som skal stå i mange år',
     );
     expect(seoTitle).toBe('Saksbehandlingssystem og fagsystem | Xala');
     // H1 extends the title lead; they must stay different sentences.

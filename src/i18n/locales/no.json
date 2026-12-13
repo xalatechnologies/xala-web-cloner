@@ -807,8 +807,8 @@
   },
   "servicesPage": {
     "eyebrow": "Tjenester",
-    "title": "Saksbehandlingssystem og fagsystem som skal stå i mange år",
-    "description": "Vi bygger saksbehandlingssystemer, portaler og integrasjoner for offentlig sektor og næringsliv, og vi forvalter dem videre etter lansering.",
+    "title": "Vi bygger, kobler og forvalter systemer som skal stå i mange år",
+    "description": "Saksbehandling, SaaS-utvikling, integrasjon, modernisering, automatisering og drift. For offentlig sektor og næringsliv, levert og forvaltet av samme team.",
     "nextTitle": "Videre herfra",
     "next": {
       "process": {

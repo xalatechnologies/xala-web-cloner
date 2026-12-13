@@ -5,6 +5,7 @@
  * The prerender composes this inside staticRouteHtml (H1, lede, Hovedmeny, styles).
  */
 import { TJENESTER_HUB_NEXT_STEPS, tjenesterHub } from "@/data/tjenester-hub-content";
+import { tjenesterOverview } from "@/data/tjenester-overview";
 import no from "@/i18n/locales/no.json";
 import en from "@/i18n/locales/en.json";
 import { withLocale } from "@/lib/locale-path";
@@ -58,9 +59,32 @@ function nextStepsHtml(lang: HubLang): string {
 
 type HubLang = "no" | "en";
 
+/** The six services and the sectors they were delivered to, ahead of the hub prose. */
+function overviewHtml(lang: HubLang): string {
+  const o = tjenesterOverview(lang);
+  const services = o.services
+    .map(
+      (s) =>
+        `<li><a href="/tjenester/${escapeHtml(s.slug)}">${escapeHtml(s.title)}</a><p>${escapeHtml(s.description)}</p></li>`,
+    )
+    .join("\n");
+  const sectors = o.sectors
+    .map(([sector, names]) => `<dt>${escapeHtml(sector)}</dt><dd>${escapeHtml(names)}</dd>`)
+    .join("\n");
+  return `<section aria-labelledby="tjenester-oversikt">
+<h2 id="tjenester-oversikt">${escapeHtml(o.heading)}</h2>
+<p>${escapeHtml(o.lead)}</p>
+<ul>${services}</ul>
+<h3>${escapeHtml(o.clientsHeading)}</h3>
+<p>${escapeHtml(o.clientsLead)} <a href="/caser">${escapeHtml(o.clientsAll)}</a></p>
+<dl>${sectors}</dl>
+</section>`;
+}
+
 /** Hub prose below the static shell header, nav and lede, in either language. */
 export function tjenesterHubBodyHtmlFor(lang: HubLang): string {
-  const html = `<p class="lead">${escapeHtml(tjenesterHub(lang).lead)}</p>
+  const html = `${overviewHtml(lang)}
+<p class="lead">${escapeHtml(tjenesterHub(lang).lead)}</p>
 ${sectionsHtml(lang)}
 ${nextStepsHtml(lang)}`;
   // Internal links stay inside the language the reader is in.
