@@ -252,7 +252,7 @@ const Navbar = () => {
 
       {/* Mobile drawer */}
       {isOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-40 min-h-0 lg:hidden">
           <div
             className="absolute inset-0 bg-background/95 backdrop-blur-xl"
             onClick={() => setIsOpen(false)}

@@ -6,7 +6,14 @@ const VIEWPORTS = [
   { width: 320, height: 800 },
   { width: 390, height: 800 },
   { width: 390, height: 667 },
+  { width: 375, height: 568 },
 ] as const;
+
+const COMPACT_LAYOUTS = new Set(
+  VIEWPORTS.filter(
+    (v) => (v.width === 390 && v.height === 667) || (v.width === 375 && v.height === 568),
+  ).map((v) => `${v.width}x${v.height}`),
+);
 
 const ROUTES = [
   {
@@ -27,6 +34,14 @@ const ROUTES = [
   },
 ] as const;
 
+function headerMenuButton(page: Page, label: string) {
+  return page.locator('[data-site-header]').getByRole('button', { name: label, exact: true });
+}
+
+function mobileDrawer(page: Page) {
+  return page.locator('div.fixed.inset-0.z-40.lg\\:hidden');
+}
+
 async function openDrawerWithCookieBanner(page: Page, path: string, menuLabel: string) {
   await page.addInitScript((key) => {
     window.localStorage.removeItem(key);
@@ -36,8 +51,7 @@ async function openDrawerWithCookieBanner(page: Page, path: string, menuLabel: s
   await page.waitForSelector('[data-print-hidden]', { timeout: 15_000 });
   await expect(page.locator('[data-print-hidden]')).toBeVisible();
 
-  const menu = page.getByRole('button', { name: menuLabel, exact: true });
-  await menu.click();
+  await headerMenuButton(page, menuLabel).click();
 }
 
 /** Centre hit-test: banner must not sit above the control. */
@@ -77,21 +91,37 @@ for (const { path, menuLabel, closeLabel, declineLabel, acceptLabel, kontaktHref
       await page.setViewportSize({ width, height });
       await openDrawerWithCookieBanner(page, path, menuLabel);
 
-      const drawer = page.locator('div.fixed.inset-0.lg\\:hidden').first();
-      const drawerLinks = drawer.locator('a[href]');
-      const linkCount = await drawerLinks.count();
-      expect(linkCount, 'drawer should list every nav item plus the contact CTA').toBeGreaterThanOrEqual(7);
+      const drawer = mobileDrawer(page);
+      await expect(drawer).toBeVisible();
 
-      for (let i = 0; i < linkCount; i += 1) {
-        await expectCenterTappable(page, drawerLinks.nth(i));
+      const navScroll = drawer.locator('div.min-h-0.flex-1.overflow-y-auto').first();
+      const navLinks = navScroll.locator('a[href]');
+      const contactCta = drawer
+        .locator('div.shrink-0')
+        .filter({ has: page.locator(`a[href="${kontaktHref}"]`) })
+        .locator(`a[href="${kontaktHref}"]`);
+
+      const navCount = await navLinks.count();
+      expect(navCount, 'drawer should list every nav item in the scroll region').toBeGreaterThanOrEqual(6);
+
+      for (let i = 0; i < navCount; i += 1) {
+        await expectCenterTappable(page, navLinks.nth(i));
+      }
+      await expectCenterTappable(page, contactCta);
+
+      const layoutKey = `${width}x${height}`;
+      if (COMPACT_LAYOUTS.has(layoutKey)) {
+        await navScroll.evaluate((el) => {
+          el.scrollTop = el.scrollHeight;
+        });
+        const lastNavLink = navLinks.last();
+        await expectFullyInViewport(page, lastNavLink);
+        await expectCenterTappable(page, lastNavLink);
+        await expectFullyInViewport(page, contactCta);
+        await expectCenterTappable(page, contactCta);
       }
 
-      if (width === 390 && height === 667 && path === '/') {
-        const kontaktCta = drawer.locator(`a[href="${kontaktHref}"]`);
-        await expectFullyInViewport(page, kontaktCta);
-      }
-
-      await page.getByRole('button', { name: closeLabel, exact: true }).click();
+      await headerMenuButton(page, closeLabel).click();
       await expect(drawer).toBeHidden();
 
       const banner = page.locator('[data-print-hidden]');
