@@ -67,6 +67,12 @@
     min-height: var(--vl-control-comfortable);
     min-width: var(--vl-control-comfortable);
   }
+
+  nav[data-article-toc] a:not([data-compact]) {
+    display: flex;
+    align-items: center;
+    min-height: var(--vl-control-comfortable);
+  }
 }
 
 /* ── Text resilience ──────────────────────────────────────────────────
