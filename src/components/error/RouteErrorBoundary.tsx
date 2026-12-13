@@ -1,7 +1,12 @@
 import { Component, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import PageLoader from '../PageLoader';
-import { CHUNK_RELOAD_KEY, isChunkLoadError, tryReloadForStaleChunk } from '@/lib/chunk-reload';
+import {
+  canAttemptChunkReload,
+  CHUNK_RELOAD_KEY,
+  isChunkLoadError,
+  tryReloadForStaleChunk,
+} from '@/lib/chunk-reload';
 
 /**
  * Keeps a failed route from taking the document down with it.
@@ -47,24 +52,16 @@ export default class RouteErrorBoundary extends Component<Props, State> {
   state: State = { failed: false, recovering: false };
 
   static getDerivedStateFromError(error: unknown): State {
-    if (isChunkLoadError(error)) {
-      let already = true;
-      try {
-        already = window.sessionStorage.getItem(CHUNK_RELOAD_KEY) != null;
-      } catch {
-        already = true;
-      }
-      if (!already) {
-        // Render the loader, not «Ops!», while we reload for a stale chunk.
-        return { failed: false, recovering: true };
-      }
+    if (isChunkLoadError(error) && canAttemptChunkReload()) {
+      // Render the loader, not «Ops!», while we reload for a stale chunk.
+      return { failed: false, recovering: true };
     }
     return { failed: true, recovering: false };
   }
 
   componentDidCatch(error: Error) {
-    if (this.state.recovering) {
-      tryReloadForStaleChunk(error);
+    if (this.state.recovering && !tryReloadForStaleChunk(error)) {
+      this.setState({ failed: true, recovering: false });
     }
   }
 
