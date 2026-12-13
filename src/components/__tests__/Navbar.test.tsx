@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { vi, describe, it, expect } from 'vitest';
 import Navbar from '../Navbar';
@@ -72,6 +72,14 @@ describe('Navbar', () => {
     expect(screen.queryByRole('link', { name: 'Hjem' })).not.toBeInTheDocument();
   });
 
+  it('wires the menu button to the drawer with aria-expanded and aria-controls', () => {
+    renderNavbar();
+
+    const menu = screen.getByLabelText('Åpne meny');
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    expect(menu).toHaveAttribute('aria-controls', 'nav-mobile-drawer');
+  });
+
   it('opens the mobile drawer and closes it again', () => {
     renderNavbar();
 
@@ -88,6 +96,27 @@ describe('Navbar', () => {
     fireEvent.click(screen.getByLabelText('Lukk meny'));
 
     expect(screen.queryByRole('link', { name: 'Hjem' })).not.toBeInTheDocument();
+  });
+
+  it('closes the drawer on Escape and returns focus to the menu button', async () => {
+    renderNavbar();
+
+    const menu = screen.getByLabelText('Åpne meny');
+    menu.focus();
+    fireEvent.click(menu);
+
+    expect(screen.getByRole('dialog', { name: 'Mobilmeny' })).toBeInTheDocument();
+    expect(menu).toHaveAttribute('aria-expanded', 'true');
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Mobilmeny' })).not.toBeInTheDocument();
+    });
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await waitFor(() => {
+      expect(menu).toHaveFocus();
+    });
   });
 
   function expectNoNavSearch() {

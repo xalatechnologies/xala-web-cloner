@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from 'react';
+import { useState, useEffect, useRef, useCallback, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from '@/lib/localized-router';
 import { Menu, X, Moon, Sun, ArrowRight, Search } from 'lucide-react';
 import { useMenuItems } from '@/hooks/use-menu-items';
@@ -21,9 +21,15 @@ const FOCUS =
 const SEARCH_LABEL = 'Søk på nettstedet i navigasjonen';
 const SEARCH_PLACEHOLDER = 'Søk på nettstedet';
 const DRAWER_SEARCH_LABEL = 'Søk på nettstedet i menyen';
+const MOBILE_DRAWER_ID = 'nav-mobile-drawer';
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerPanelRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [query, setQuery] = useState('');
@@ -68,6 +74,57 @@ const Navbar = () => {
 
   useEffect(() => { setIsOpen(false); }, [location.pathname]);
 
+  const closeMenu = useCallback(() => {
+    setIsOpen(false);
+    requestAnimationFrame(() => menuButtonRef.current?.focus());
+  }, []);
+
+  const toggleMenu = useCallback(() => {
+    setIsOpen((open) => !open);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const panel = drawerPanelRef.current;
+    if (!panel) return;
+
+    const focusables = () =>
+      [...panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)].filter(
+        (el) => !el.hasAttribute('disabled') && el.tabIndex !== -1
+      );
+
+    const focusFirst = () => {
+      const nodes = focusables();
+      const target = nodes[0] ?? menuButtonRef.current;
+      target?.focus();
+    };
+    focusFirst();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMenu();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const nodes = focusables();
+      if (nodes.length === 0) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, closeMenu]);
+
   // Vector rather than the 6x PNGs: crisp at any size, a fraction of the
   // bytes, and the mark is a single fill so it can carry the palette. One
   // bronze per scheme, each contrast-checked against its own background.
@@ -82,7 +139,7 @@ const Navbar = () => {
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const needle = query.trim();
-    setIsOpen(false);
+    closeMenu();
     navigate(needle ? `/blogg?q=${encodeURIComponent(needle)}` : '/blogg');
   };
 
@@ -152,8 +209,14 @@ const Navbar = () => {
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="flex min-w-0 items-center justify-between gap-2 sm:gap-4 lg:gap-6">
-            <Link to="/" className={`flex-shrink-0 group rounded-md ${FOCUS}`} aria-label="Xala Technologies">
+          {/* 1fr / auto / 1fr on lg+ keeps the link row only as wide as its labels,
+              so centred links cannot paint under the logo the way flex-1 justify-center did. */}
+          <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+            <Link
+              to="/"
+              className={`justify-self-start flex-shrink-0 group rounded-md ${FOCUS}`}
+              aria-label="Xala Technologies"
+            >
               <img
                 src={logoSrc}
                 alt="Xala Technologies"
@@ -164,14 +227,20 @@ const Navbar = () => {
             </Link>
 
             {/* Centre: nav links */}
-            <div className="hidden lg:flex items-center justify-center flex-1 min-w-0">
-              <div className="flex items-center gap-0.5 xl:gap-1">
+            <div
+              className="hidden lg:flex items-center justify-self-center min-w-0 max-w-full"
+              data-testid="nav-center-links"
+            >
+              <div className="flex max-w-full items-center gap-px xl:gap-0.5 2xl:gap-1 min-[1440px]:gap-1">
                 {navItems.map((item) => (
                   <Link
                     key={item.id}
                     to={item.href}
                     aria-current={isActive(item.href) ? 'page' : undefined}
-                    className={`group relative whitespace-nowrap px-3 xl:px-4 py-2.5 text-[13px] font-semibold uppercase tracking-[0.12em] rounded-md transition-colors duration-200 ${FOCUS} ${
+                    data-nav-desktop-link={item.href}
+                    className={`group relative whitespace-nowrap px-1.5 py-2 lg:px-2 xl:px-2.5 2xl:px-3 min-[1440px]:px-4 min-[1440px]:py-2.5 text-[11px] 2xl:text-xs min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] 2xl:tracking-[0.1em] min-[1440px]:tracking-[0.12em] rounded-md transition-colors duration-200 ${
+                      item.href === '/om-oss' ? 'hidden min-[1100px]:inline-flex' : ''
+                    } ${item.href === '/karriere' ? 'hidden min-[1280px]:inline-flex' : ''} ${FOCUS} ${
                       isActive(item.href)
                         ? 'text-foreground'
                         : 'text-muted-foreground hover:text-foreground'
@@ -183,7 +252,7 @@ const Navbar = () => {
                         the same as every other hover on the page. */}
                     <span
                       aria-hidden
-                      className={`absolute bottom-1 left-3 right-3 xl:left-4 xl:right-4 h-[2px] origin-left bg-primary transition-transform duration-300 ease-out ${
+                      className={`absolute bottom-1 left-1.5 right-1.5 lg:left-2 lg:right-2 min-[1440px]:left-4 min-[1440px]:right-4 h-[2px] origin-left bg-primary transition-transform duration-300 ease-out ${
                         isActive(item.href) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                       }`}
                     />
@@ -193,16 +262,25 @@ const Navbar = () => {
             </div>
 
             {/* Right: search + controls + CTA */}
-            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-              {showNavSearch && !onSearchPage && searchForm('nav-sok', 'relative hidden xl:block w-52', SEARCH_LABEL, SEARCH_PLACEHOLDER)}
+            <div
+              className="col-start-2 row-start-1 flex shrink-0 items-center justify-self-end gap-1 sm:gap-2 lg:col-start-3"
+              data-testid="nav-controls"
+            >
+              {showNavSearch &&
+                !onSearchPage &&
+                searchForm(
+                  'nav-sok',
+                  'relative hidden 2xl:block w-44 2xl:w-48 min-[1440px]:w-52',
+                  SEARCH_LABEL,
+                  SEARCH_PLACEHOLDER
+                )}
 
-              {/* lg to xl: the field no longer fits beside the links, so
-                  search collapses to an icon that opens the blog listing. */}
+              {/* lg–1439: icon only — the full field steals width from the link row. */}
               {showNavSearch && !onSearchPage && (
                 <Link
                   to="/blogg"
                   aria-label="Søk på nettstedet"
-                  className={`hidden lg:inline-flex xl:hidden items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
+                  className={`hidden lg:inline-flex 2xl:hidden items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
                 >
                   <Search aria-hidden className="h-4 w-4" />
                 </Link>
@@ -221,7 +299,7 @@ const Navbar = () => {
               {contactItem && (
                 <Link
                   to={contactItem.href}
-                  className={`group hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-2 ml-1 px-4 xl:px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.1em] rounded-lg bg-primary text-primary-foreground transition-all duration-200 hover:shadow-[0_0_28px_hsl(var(--primary)/0.35)] ${FOCUS}`}
+                  className={`group hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 ml-0.5 px-2.5 xl:px-3.5 min-[1440px]:gap-2 min-[1440px]:px-5 py-2.5 text-[11px] 2xl:text-xs min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.1em] rounded-lg bg-primary text-primary-foreground transition-all duration-200 hover:shadow-[0_0_28px_hsl(var(--primary)/0.35)] ${FOCUS}`}
                 >
                   {contactItem.name}
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -229,9 +307,12 @@ const Navbar = () => {
               )}
 
               <button
-                onClick={() => setIsOpen(!isOpen)}
+                ref={menuButtonRef}
+                type="button"
+                onClick={toggleMenu}
                 aria-label={isOpen ? t('nav.closeMenu', 'Lukk meny') : t('nav.openMenu', 'Åpne meny')}
                 aria-expanded={isOpen}
+                aria-controls={MOBILE_DRAWER_ID}
                 className={`lg:hidden inline-flex items-center justify-center min-h-11 min-w-11 rounded-md text-foreground hover:bg-accent transition-colors ${FOCUS}`}
               >
                 {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -256,9 +337,17 @@ const Navbar = () => {
         <div className="fixed inset-0 z-40 lg:hidden">
           <div
             className="absolute inset-0 bg-background/95 backdrop-blur-xl"
-            onClick={() => setIsOpen(false)}
+            onClick={closeMenu}
+            aria-hidden
           />
-          <div className="relative z-10 flex flex-col h-full">
+          <div
+            ref={drawerPanelRef}
+            id={MOBILE_DRAWER_ID}
+            role="dialog"
+            aria-modal="true"
+            aria-label={isEnglish ? 'Mobile menu' : 'Mobilmeny'}
+            className="relative z-10 flex flex-col h-full"
+          >
             <div className="flex items-center justify-between px-6 py-6">
               {/* The header renders above the drawer and owns the mark, so the drawer keeps only a spacer. */}
               <div className="h-11" aria-hidden="true" />
