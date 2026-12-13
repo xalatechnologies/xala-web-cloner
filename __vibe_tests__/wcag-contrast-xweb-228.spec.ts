@@ -77,4 +77,24 @@ test.describe('XWEB-228 contrast regressions (pixel-sampled)', () => {
     await expect(error).toBeVisible();
     expect(await paintedTextContrast(page, error)).toBeGreaterThanOrEqual(4.5);
   });
+
+  test('destructive toast close icon contrast in dark', async ({ page }) => {
+    await gotoThemed(page, 'dark', '/kontakt');
+    await page.route('**/api/contact', (route) => route.fulfill({ status: 500, body: 'fail' }));
+
+    await page.getByLabel('Navn', { exact: false }).fill('Ola Nordmann');
+    await page.getByLabel('E-post', { exact: false }).fill('ola@example.com');
+    await page.getByLabel('Emne', { exact: false }).fill('Test');
+    await page.getByLabel('Melding', { exact: false }).fill('Lang nok melding for validering');
+    await page.getByRole('button', { name: /send/i }).click();
+
+    const toast = page.locator('[data-state="open"].destructive').first();
+    await expect(toast).toBeVisible();
+    await toast.hover();
+
+    const close = toast.locator('button[toast-close]');
+    await expect(close).toBeVisible();
+    expect(await paintedTextContrast(page, close)).toBeGreaterThanOrEqual(3);
+    expect(await paintedFocusRingContrast(page, close)).toBeGreaterThanOrEqual(3);
+  });
 });

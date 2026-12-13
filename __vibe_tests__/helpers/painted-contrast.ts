@@ -212,8 +212,11 @@ export async function paintedFocusRingContrast(page: Page, locator: Locator): Pr
     if (cls.includes('ring-primary/60')) {
       return { token: root.getPropertyValue('--primary').trim(), alpha: 0.6 };
     }
-    if (cls.includes('ring-ring')) {
+    if (cls.includes('ring-ring') || cls.includes('focus:ring-ring')) {
       return { token: root.getPropertyValue('--ring').trim(), alpha: 1 };
+    }
+    if (cls.includes('ring-destructive-foreground') || cls.includes('focus:ring-destructive-foreground')) {
+      return { token: root.getPropertyValue('--destructive-foreground').trim(), alpha: 1 };
     }
     return { token: root.getPropertyValue('--ring').trim(), alpha: 1 };
   }, className);
