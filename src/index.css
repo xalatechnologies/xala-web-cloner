@@ -1,5 +1,7 @@
 @import './fonts.css';
 @import './styles/digilist-root.css';
+@import './styles/visual-language.css';
+@import './styles/baseline.css';
 
 @tailwind base;
 @tailwind components;
@@ -101,7 +103,7 @@
 
   --border: 32 18% 86%;
   --border-strong: 30 16% 78%;
-  --input: 32 18% 86%;
+  --input: 30 14% 54%; /* ≥3:1 on page and card: a field boundary is a control cue, not decoration */
 
   /* Accent — bronze. Deep enough to carry white text and to be read as text. */
   --primary: 28 52% 34%;
@@ -115,19 +117,19 @@
 
   --accent: 36 55% 42%;
   /* Warm brass — the subtler note, for highlights rather than actions */
-  --accent-foreground: 24 20% 12%;
+  --accent-foreground: 24 30% 6%; /* 4.8:1 on --accent; was 4.2 */
 
   /* Semantic colors */
-  --destructive: 0 84.2% 60.2%;
+  --destructive: 0 72% 46%; /* 5.6:1 with white, 5.3:1 as text on the page; was 3.6 */
   --destructive-foreground: 0 0% 98%;
 
-  --success: 142 76% 36%;
+  --success: 142 76% 26%; /* 5.8:1 with white, 5.5:1 as text; was 3.2 */
   --success-foreground: 0 0% 98%;
 
   --warning: 47.9 95.8% 53.1%;
   --warning-foreground: 26 83.3% 14.1%;
 
-  --info: 221 83% 53%;
+  --info: 221 83% 48%; /* 5.8:1 as text on the page; was 4.9 */
   --info-foreground: 0 0% 98%;
 
   --ring: 28 52% 34%;
@@ -201,7 +203,7 @@
 
   --border: 24 9% 20%;
   --border-strong: 26 10% 28%;
-  --input: 24 9% 20%;
+  --input: 26 10% 46%; /* ≥3:1 on page and card */
 
   /* Bronze, lifted here so it holds up against near-black */
   --primary: 32 58% 56%;
@@ -218,17 +220,17 @@
   --accent-foreground: 36 20% 96%;
 
   /* Semantic colors for dark */
-  --destructive: 0 62.8% 50%;
-  --destructive-foreground: 0 0% 98%;
+  --destructive: 0 72% 62%; /* readable as text on the page (5.2:1) and as a fill with dark text */
+  --destructive-foreground: 24 20% 10%;
 
   --success: 142 71% 50%;
-  --success-foreground: 0 0% 98%;
+  --success-foreground: 24 20% 10%; /* was white on light green, 1.8:1 */
 
   --warning: 47.9 95.8% 53.1%;
   --warning-foreground: 26 83.3% 14.1%;
 
-  --info: 221 83% 60%;
-  --info-foreground: 0 0% 98%;
+  --info: 221 83% 64%;
+  --info-foreground: 24 20% 10%; /* was white on this blue, 3.8:1 */
 
   --ring: 32 58% 56%;
 

@@ -20,6 +20,30 @@ export default {
       },
     },
     extend: {
+      // Visual-language tokens (src/styles/visual-language.css) as utilities,
+      // so a component takes a named layer, duration or measure instead of a
+      // number. z-layer-modal is the same 50 the site already used.
+      zIndex: {
+        "layer-raised": "var(--vl-layer-raised)",
+        "layer-sticky": "var(--vl-layer-sticky)",
+        "layer-popover": "var(--vl-layer-popover)",
+        "layer-modal": "var(--vl-layer-modal)",
+        "layer-notification": "var(--vl-layer-notification)",
+      },
+      transitionDuration: {
+        short: "var(--vl-motion-duration-short)",
+        panel: "var(--vl-motion-duration-panel)",
+      },
+      transitionTimingFunction: {
+        standard: "var(--vl-motion-easing)",
+      },
+      maxWidth: {
+        reading: "var(--vl-layout-reading)",
+      },
+      minHeight: {
+        control: "var(--vl-control-comfortable)",
+        "control-compact": "var(--vl-control-compact)",
+      },
       boxShadow: {
         soft: "var(--shadow-sm)",
         card: "var(--shadow-md)",
