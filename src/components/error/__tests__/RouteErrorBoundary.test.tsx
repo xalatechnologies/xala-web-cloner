@@ -65,7 +65,8 @@ describe('RouteErrorBoundary', () => {
       )
     ).not.toThrow();
 
-    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Laster siden' })).toBeInTheDocument();
+    expect(screen.queryByText('Ops!')).not.toBeInTheDocument();
   });
 
   it('reloads the document once for a chunk a deploy has replaced', () => {

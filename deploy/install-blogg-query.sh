@@ -33,10 +33,13 @@ SNIPPET_SRC="${1:-deploy/nginx-blogg-query.conf}"
 HELPER="${2:-deploy/nginx-serving-block.py}"
 # deploy.sh scp's the fonts file here and does not pass a third ssh argument.
 FONTS_SRC="${3:-/tmp/xala-fonts-cache.conf}"
+SPA_SRC="${4:-/tmp/xala-spa-serving.conf}"
 SNIPPET_DST="/etc/nginx/snippets/xala-blogg-query.conf"
 FONTS_DST="/etc/nginx/snippets/xala-fonts-cache.conf"
+SPA_DST="/etc/nginx/snippets/xala-spa-serving.conf"
 INCLUDE='include /etc/nginx/snippets/xala-blogg-query.conf;'
 FONTS_INCLUDE='include /etc/nginx/snippets/xala-fonts-cache.conf;'
+SPA_INCLUDE='include /etc/nginx/snippets/xala-spa-serving.conf;'
 BACKUP_KEEP=5
 
 log() { printf '[blogg-query] %s\n' "$*"; }
@@ -48,6 +51,9 @@ SNIPPET_WAS_PRESENT=0
 FONTS_WAS_PRESENT=0
 FONTS_SKIP=0
 FONTS_TOUCHED=0
+SPA_SKIP=0
+SPA_TOUCHED=0
+SPA_WAS_PRESENT=0
 CLEANUP_ON_EXIT=0
 ROLLBACK_DONE=0
 RELOADED=0
@@ -91,6 +97,18 @@ backup_fonts_snippet() {
   fi
 }
 
+backup_spa_snippet() {
+  if [ -e "$SPA_DST" ]; then
+    cp -a "$SPA_DST" "$RUN_BACKUP_DIR/xala-spa-serving.conf"
+    SPA_WAS_PRESENT=1
+    log "backed up existing spa-serving snippet"
+  else
+    SPA_WAS_PRESENT=0
+    : > "$RUN_BACKUP_DIR/spa-snippet-was-absent"
+    log "spa-serving snippet was absent; rollback will delete it"
+  fi
+}
+
 restore_snippet() {
   if [ "$SNIPPET_WAS_PRESENT" -eq 1 ]; then
     cp -a "$RUN_BACKUP_DIR/xala-blogg-query.conf" "$SNIPPET_DST"
@@ -99,15 +117,23 @@ restore_snippet() {
     rm -f "$SNIPPET_DST"
     log "removed blogg snippet created by this run"
   fi
-  if [ "$FONTS_TOUCHED" -eq 0 ]; then
-    return 0
+  if [ "$FONTS_TOUCHED" -eq 1 ]; then
+    if [ "$FONTS_WAS_PRESENT" -eq 1 ]; then
+      cp -a "$RUN_BACKUP_DIR/xala-fonts-cache.conf" "$FONTS_DST"
+      log "restored fonts snippet from this run"
+    else
+      rm -f "$FONTS_DST"
+      log "removed fonts snippet created by this run"
+    fi
   fi
-  if [ "$FONTS_WAS_PRESENT" -eq 1 ]; then
-    cp -a "$RUN_BACKUP_DIR/xala-fonts-cache.conf" "$FONTS_DST"
-    log "restored fonts snippet from this run"
-  else
-    rm -f "$FONTS_DST"
-    log "removed fonts snippet created by this run"
+  if [ "$SPA_TOUCHED" -eq 1 ]; then
+    if [ "$SPA_WAS_PRESENT" -eq 1 ]; then
+      cp -a "$RUN_BACKUP_DIR/xala-spa-serving.conf" "$SPA_DST"
+      log "restored spa-serving snippet from this run"
+    else
+      rm -f "$SPA_DST"
+      log "removed spa-serving snippet created by this run"
+    fi
   fi
 }
 
@@ -197,7 +223,7 @@ fonts_locations_outside_ours() {
       file = $0
       sub(/^# configuration file /, "", file)
       sub(/:$/, "", file)
-      skip = (file ~ /\/xala-fonts-cache\.conf$/ || file ~ /\/xala-blogg-query\.conf$/)
+      skip = (file ~ /\/xala-fonts-cache\.conf$/ || file ~ /\/xala-blogg-query\.conf$/ || file ~ /\/xala-spa-serving\.conf$/)
       next
     }
     skip { next }
@@ -208,6 +234,22 @@ fonts_locations_outside_ours() {
     $0 ~ /^[[:space:]]*location[[:space:]]+~\*?[[:space:]]+[^#{]*\/fonts\/?/ {
       print
       next
+    }
+  '
+}
+
+spa_assets_locations_outside_ours() {
+  awk '
+    /^# configuration file / {
+      file = $0
+      sub(/^# configuration file /, "", file)
+      sub(/:$/, "", file)
+      skip = (file ~ /\/xala-fonts-cache\.conf$/ || file ~ /\/xala-blogg-query\.conf$/ || file ~ /\/xala-spa-serving\.conf$/)
+      next
+    }
+    skip { next }
+    $0 ~ /^[[:space:]]*location[[:space:]]+((\^~|=)[[:space:]]+)?\/assets\/?[[:space:]]*\{/ {
+      print
     }
   '
 }
@@ -242,11 +284,28 @@ else
   [ -f "$FONTS_SRC" ] || die "missing fonts snippet $FONTS_SRC"
 fi
 
+SPA_HITS="$(printf '%s\n' "$NGINX_DUMP" | spa_assets_locations_outside_ours || true)"
+if [ -n "$SPA_HITS" ]; then
+  SPA_SKIP=1
+  warn "existing /assets/ location found outside xala-spa-serving.conf"
+  warn "skipping spa-serving snippet $SPA_DST and its include; blogg install continues"
+  while IFS= read -r hit; do
+    [ -n "$hit" ] || continue
+    warn "$hit"
+  done <<< "$SPA_HITS"
+else
+  [ -f "$SPA_SRC" ] || die "missing spa-serving snippet $SPA_SRC"
+fi
+
 prepare_run_backup
 backup_snippet
 if [ "$FONTS_SKIP" -eq 0 ]; then
   backup_fonts_snippet
   FONTS_TOUCHED=1
+fi
+if [ "$SPA_SKIP" -eq 0 ]; then
+  backup_spa_snippet
+  SPA_TOUCHED=1
 fi
 CLEANUP_ON_EXIT=1
 
@@ -261,12 +320,23 @@ if [ "$FONTS_SKIP" -eq 0 ]; then
   cp "$FONTS_SRC" "$FONTS_DST"
 fi
 
+if [ "$SPA_SKIP" -eq 0 ]; then
+  cp "$SPA_SRC" "$SPA_DST"
+  grep -q 'location \^~ /assets/' "$SPA_DST" \
+    || die "$SPA_DST is missing the /assets/ try_files guard"
+fi
+
 python3 "$HELPER" --include "$INCLUDE" install --backup-suffix .bak-blogg-query \
   || die "serving block (root/current) does not have the /blogg?q= include"
 
 if [ "$FONTS_SKIP" -eq 0 ]; then
   python3 "$HELPER" --include "$FONTS_INCLUDE" install --backup-suffix .bak-blogg-query \
     || die "serving block (root/current) does not have the /fonts/ cache include"
+fi
+
+if [ "$SPA_SKIP" -eq 0 ]; then
+  python3 "$HELPER" --include "$SPA_INCLUDE" install --backup-suffix .bak-blogg-query \
+    || die "serving block (root/current) does not have the SPA serving include"
 fi
 
 if ! nginx -t; then
@@ -287,6 +357,13 @@ if [ "$FONTS_SKIP" -eq 0 ]; then
   log "verified: serving block includes $FONTS_INCLUDE"
 else
   log "fonts cache snippet skipped because a /fonts/ location already exists"
+fi
+if [ "$SPA_SKIP" -eq 0 ]; then
+  python3 "$HELPER" --include "$SPA_INCLUDE" check \
+    || die "spa-serving include missing from the serving block after reload"
+  log "verified: serving block includes $SPA_INCLUDE"
+else
+  log "spa-serving snippet skipped because a /assets/ location already exists"
 fi
 CLEANUP_ON_EXIT=0
 prune_run_backups

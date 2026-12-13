@@ -33,6 +33,11 @@
   # Explicitly serve XML files (sitemap, RSS) and other generated static assets
   RewriteCond %{REQUEST_URI} \.(xml|txt)$ [NC]
   RewriteRule ^ - [L]
+
+  # Missing hashed Vite chunks must 404, not fall through to index.html (MIME/syntax errors).
+  RewriteCond %{REQUEST_URI} ^/assets/ [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ - [R=404,L]
   
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

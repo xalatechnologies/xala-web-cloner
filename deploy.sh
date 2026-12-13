@@ -130,6 +130,7 @@ EOF
 # enough. A no-op install must fail the deploy.
 [ -f deploy/nginx-blogg-query.conf ] || die "missing deploy/nginx-blogg-query.conf"
 [ -f deploy/nginx-fonts-cache.conf ] || die "missing deploy/nginx-fonts-cache.conf"
+[ -f deploy/nginx-spa-serving.conf ] || die "missing deploy/nginx-spa-serving.conf"
 [ -f deploy/nginx-serving-block.py ] || die "missing deploy/nginx-serving-block.py"
 [ -f deploy/install-blogg-query.sh ] || die "missing deploy/install-blogg-query.sh"
 
@@ -140,11 +141,14 @@ scp -q "${SSH_OPTS[@]}" deploy/nginx-blogg-query.conf \
 scp -q "${SSH_OPTS[@]}" deploy/nginx-fonts-cache.conf \
   "${VPS_USER}@${VPS_HOST}:/tmp/xala-fonts-cache.conf" \
   || die "could not upload deploy/nginx-fonts-cache.conf"
+scp -q "${SSH_OPTS[@]}" deploy/nginx-spa-serving.conf \
+  "${VPS_USER}@${VPS_HOST}:/tmp/xala-spa-serving.conf" \
+  || die "could not upload deploy/nginx-spa-serving.conf"
 scp -q "${SSH_OPTS[@]}" deploy/nginx-serving-block.py \
   "${VPS_USER}@${VPS_HOST}:/tmp/nginx-serving-block.py" \
   || die "could not upload deploy/nginx-serving-block.py"
 ssh "${SSH_OPTS[@]}" "${VPS_USER}@${VPS_HOST}" \
-  'bash -s -- /tmp/xala-blogg-query.conf /tmp/nginx-serving-block.py' \
+  'bash -s -- /tmp/xala-blogg-query.conf /tmp/nginx-serving-block.py /tmp/xala-fonts-cache.conf /tmp/xala-spa-serving.conf' \
   < deploy/install-blogg-query.sh \
   || die "nginx /blogg?q= rewrite is not in the serving block — GET /blogg?q=gebyr would still be the full listing"
 
