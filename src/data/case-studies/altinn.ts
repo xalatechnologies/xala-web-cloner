@@ -29,31 +29,31 @@ export const altinnCaseStudy: CaseStudy = {
     "Xala contributed to the development and modernization of Altinn 3, Norway's cornerstone digital government platform serving over 5 million citizens and businesses. Working alongside Digdir, Xala delivered critical backend services, cloud infrastructure components, and application integrations within the Altinn Studio ecosystem, enabling Norwegian public agencies to build, deploy, and manage digital services at scale.",
 
   kortSvar:
-    'Altinn 3 er tredje generasjon plattform for å utvikle og kjøre digitale tjenester, slik [Digdir](https://docs.altinn.studio/nb/community/about/) beskriver den. Xala bidro til utvikling og modernisering av plattformen, inkludert Altinn Studio. Xala eier ikke Altinn. Vi er ikke produktansvarlig, og dette er ikke en annen «Ta i bruk Altinn 3»-side.\n\nDigitaliseringsdirektoratet eier Altinn. Xala var utviklings- og arkitekturpartner på Altinn 3. Offisiell overgang og tjenesteeier-veiledning ligger hos Digdir, på [Samarbeidsportalen](https://samarbeid.digdir.no/altinn/ta-i-bruk-altinn-3/2333).',
+    'Altinn 3 is the third-generation platform for developing and running digital services, as [Digdir](https://docs.altinn.studio/nb/community/about/) describes it. Xala contributed to the development and modernisation of the platform, including Altinn Studio. Xala does not own Altinn. We are not the product owner, and this is not another "Adopt Altinn 3" page.\n\nThe Norwegian Digitalisation Agency (Digdir) owns Altinn. Xala was a development and architecture partner on Altinn 3. The official transition and service-owner guidance is with Digdir, on the [collaboration portal](https://samarbeid.digdir.no/altinn/ta-i-bruk-altinn-3/2333).',
 
   videre:
-    '[Kontakt](/kontakt) hvis dere skal modernisere et fagsystem mot nasjonale felleskomponenter. Flere oppdrag ligger under [caser](/caser).',
+    '[Contact us](/kontakt) if you are modernising a line-of-business system against national shared components. More engagements are under [cases](/caser).',
 
   faq: [
     {
-      question: 'Hva er Altinn 3?',
+      question: 'What is Altinn 3?',
       answer:
-        'Altinn 3 er tredje generasjon plattform for å utvikle og kjøre digitale tjenester. Digdir eier Altinn og utvikler den som åpen kildekode. Plattformen gir etatene kjernefunksjonalitet som lagring, autorisasjon og autentisering, og tjenestene kjøres som applikasjoner i skyen. Les Digdirs egen side [Om Altinn 3](https://docs.altinn.studio/nb/community/about/).',
+        'Altinn 3 is the third-generation platform for developing and running digital services. Digdir owns Altinn and develops it as open source. The platform gives agencies core functionality such as storage, authorisation and authentication, and the services run as applications in the cloud. Read Digdir\'s own page, [About Altinn 3](https://docs.altinn.studio/nb/community/about/).',
     },
     {
-      question: 'Hva er Altinn Studio?',
+      question: 'What is Altinn Studio?',
       answer:
-        'Altinn Studio er verktøyet tjenesteeiere bruker for å utvikle, drifte og forvalte digitale tjenester på Altinn 3. Digdir beskriver det som en hybrid mellom lavkode og vanlig koding. Xala bidro til Studio. Xala eier det ikke. Se [Om Altinn Studio](https://docs.altinn.studio/nb/altinn-studio/v8/about/).',
+        'Altinn Studio is the tool service owners use to develop, operate and manage digital services on Altinn 3. Digdir describes it as a hybrid of low-code and ordinary coding. Xala contributed to Studio. Xala does not own it. See [About Altinn Studio](https://docs.altinn.studio/nb/altinn-studio/v8/about/).',
     },
     {
-      question: 'Hva gjorde Xala på Altinn 3?',
+      question: 'What did Xala do on Altinn 3?',
       answer:
-        'Xala bidro til utvikling og modernisering av Altinn 3 hos Digdir. Det inkluderte arkitektur, backend og skyinfrastruktur, og arbeid på Altinn Studio. Caset er et bidrag, ikke et eierskap. For hvordan Altinn henger sammen med andre felleskomponenter, se [integrasjoner mot nasjonale felleskomponenter](/blogg/integrasjoner-mot-nasjonale-felleskomponenter).',
+        'Xala contributed to the development and modernisation of Altinn 3 at Digdir. That included architecture, backend and cloud infrastructure, and work on Altinn Studio. The case is a contribution, not ownership. For how Altinn fits with other shared components, see [integrations against national shared components](/blogg/integrasjoner-mot-nasjonale-felleskomponenter).',
     },
     {
-      question: 'Er Xala leverandør av Altinn?',
+      question: 'Is Xala a supplier of Altinn?',
       answer:
-        'Nei. Digdir eier Altinn. Xala var partner på utvikling og modernisering. Vi leverer ikke Altinn som produkt, og denne siden er ikke en erstatning for Digdirs [Ta i bruk Altinn 3](https://samarbeid.digdir.no/altinn/ta-i-bruk-altinn-3/2333).',
+        'No. Digdir owns Altinn. Xala was a partner on development and modernisation. We do not deliver Altinn as a product, and this page is not a substitute for Digdir\'s [Adopt Altinn 3](https://samarbeid.digdir.no/altinn/ta-i-bruk-altinn-3/2333).',
     },
   ],
 
@@ -309,6 +309,34 @@ export const altinnCaseStudy: CaseStudy = {
   },
   translations: {
     no: {
+      kortSvar:
+        'Altinn 3 er tredje generasjon plattform for å utvikle og kjøre digitale tjenester, slik [Digdir](https://docs.altinn.studio/nb/community/about/) beskriver den. Xala bidro til utvikling og modernisering av plattformen, inkludert Altinn Studio. Xala eier ikke Altinn. Vi er ikke produktansvarlig, og dette er ikke en annen «Ta i bruk Altinn 3»-side.\n\nDigitaliseringsdirektoratet eier Altinn. Xala var utviklings- og arkitekturpartner på Altinn 3. Offisiell overgang og tjenesteeier-veiledning ligger hos Digdir, på [Samarbeidsportalen](https://samarbeid.digdir.no/altinn/ta-i-bruk-altinn-3/2333).',
+
+      videre:
+        '[Kontakt](/kontakt) hvis dere skal modernisere et fagsystem mot nasjonale felleskomponenter. Flere oppdrag ligger under [caser](/caser).',
+
+      faq: [
+        {
+          question: 'Hva er Altinn 3?',
+          answer:
+            'Altinn 3 er tredje generasjon plattform for å utvikle og kjøre digitale tjenester. Digdir eier Altinn og utvikler den som åpen kildekode. Plattformen gir etatene kjernefunksjonalitet som lagring, autorisasjon og autentisering, og tjenestene kjøres som applikasjoner i skyen. Les Digdirs egen side [Om Altinn 3](https://docs.altinn.studio/nb/community/about/).',
+        },
+        {
+          question: 'Hva er Altinn Studio?',
+          answer:
+            'Altinn Studio er verktøyet tjenesteeiere bruker for å utvikle, drifte og forvalte digitale tjenester på Altinn 3. Digdir beskriver det som en hybrid mellom lavkode og vanlig koding. Xala bidro til Studio. Xala eier det ikke. Se [Om Altinn Studio](https://docs.altinn.studio/nb/altinn-studio/v8/about/).',
+        },
+        {
+          question: 'Hva gjorde Xala på Altinn 3?',
+          answer:
+            'Xala bidro til utvikling og modernisering av Altinn 3 hos Digdir. Det inkluderte arkitektur, backend og skyinfrastruktur, og arbeid på Altinn Studio. Caset er et bidrag, ikke et eierskap. For hvordan Altinn henger sammen med andre felleskomponenter, se [integrasjoner mot nasjonale felleskomponenter](/blogg/integrasjoner-mot-nasjonale-felleskomponenter).',
+        },
+        {
+          question: 'Er Xala leverandør av Altinn?',
+          answer:
+            'Nei. Digdir eier Altinn. Xala var partner på utvikling og modernisering. Vi leverer ikke Altinn som produkt, og denne siden er ikke en erstatning for Digdirs [Ta i bruk Altinn 3](https://samarbeid.digdir.no/altinn/ta-i-bruk-altinn-3/2333).',
+        },
+      ],
       title: 'Altinn 3 og Altinn Studio: hva Xala bidro med hos Digdir',
       client: 'Digitaliseringsdirektoratet (Digdir)',
       subtitle: 'Modernisering av Norges nasjonale digitale offentlige plattform med skybasert arkitektur',

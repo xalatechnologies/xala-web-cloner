@@ -1,3 +1,4 @@
+import { declaredRoutes } from '@/test/declaredRoutes';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
@@ -69,10 +70,8 @@ const H1_PATTERN = /<(motion\.)?h1[\s>]/;
 const PAGE_HEADER_PATTERN = /<PageHeader[\s/>]/;
 const ownsAnH1 = (source: string) => H1_PATTERN.test(source) || PAGE_HEADER_PATTERN.test(source);
 
-function declaredRoutes(): string[] {
-  const app = readFileSync(join(SRC, 'App.tsx'), 'utf8');
-  return [...app.matchAll(/path="([^"]+)"/g)]
-    .map((m) => m[1])
+function routableRoutes(): string[] {
+  return declaredRoutes()
     // /pris, /transparency, /personvern and /use-cases are Navigate aliases
     // and never render their own heading.
     .filter(
@@ -95,7 +94,7 @@ function componentFiles(dir: string): string[] {
 
 describe('heading structure', () => {
   it('names an h1 owner for every declared route', () => {
-    const routes = declaredRoutes();
+    const routes = routableRoutes();
     const missing = routes.filter((r) => !(r in PAGE_HEADING_OWNER));
 
     expect(

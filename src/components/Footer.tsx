@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/localized-router";
 import { useTranslation } from "react-i18next";
 import { Mail, Phone, MapPin, Linkedin, Github, Twitter } from "lucide-react";
 import productsData from "@/data/products.json";
@@ -185,7 +185,7 @@ const Footer = () => {
               href="https://www.linkedin.com/company/2558426"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Xala Technologies på LinkedIn"
+              aria-label={`Xala Technologies ${language === 'en' ? 'on' : 'på'} LinkedIn`}
               className="w-11 h-11 rounded-full bg-stone-800 hover:bg-primary flex items-center justify-center transition-all duration-300 hover:scale-110"
             >
               <Linkedin className="w-5 h-5" />
@@ -194,7 +194,7 @@ const Footer = () => {
               href="https://github.com/xalatechnologies"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Xala Technologies på GitHub"
+              aria-label={`Xala Technologies ${language === 'en' ? 'on' : 'på'} GitHub`}
               className="w-11 h-11 rounded-full bg-stone-800 hover:bg-primary flex items-center justify-center transition-all duration-300 hover:scale-110"
             >
               <Github className="w-5 h-5" />
@@ -203,7 +203,7 @@ const Footer = () => {
               href="https://x.com/NorChaiin"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Xala Technologies på X"
+              aria-label={`Xala Technologies ${language === 'en' ? 'on' : 'på'} X`}
               className="w-11 h-11 rounded-full bg-stone-800 hover:bg-primary flex items-center justify-center transition-all duration-300 hover:scale-110"
             >
               <Twitter className="w-5 h-5" />

@@ -1,8 +1,10 @@
 import { useState, useEffect, type FormEvent } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from '@/lib/localized-router';
 import { Menu, X, Moon, Sun, ArrowRight, Search } from 'lucide-react';
 import { useMenuItems } from '@/hooks/use-menu-items';
 import { useTranslation } from 'react-i18next';
+import LanguageSwitcher from './LanguageSwitcher';
+import { localeFromPath } from '@/lib/locale-path';
 import { useTheme } from 'next-themes';
 
 /** Two-digit index, so the drawer reads like a parts list rather than a list. */
@@ -26,6 +28,9 @@ const Navbar = () => {
   const { t } = useTranslation();
   const { theme, setTheme } = useTheme();
   const location = useLocation();
+  // Search hands off to /blogg, which is Norwegian-only, so English visitors
+  // are not offered it rather than being sent to a Norwegian results page.
+  const showSearch = localeFromPath(location.pathname) === 'no';
   const navigate = useNavigate();
   const { data: menuItems } = useMenuItems();
 
@@ -155,7 +160,9 @@ const Navbar = () => {
 
             {/* Right: search + controls + CTA */}
             <div className="flex items-center gap-2">
-              {searchForm('nav-sok', 'relative hidden md:block w-44 lg:w-52', SEARCH_LABEL, SEARCH_PLACEHOLDER)}
+              {showSearch && searchForm('nav-sok', 'relative hidden md:block w-44 lg:w-52', SEARCH_LABEL, SEARCH_PLACEHOLDER)}
+
+              <LanguageSwitcher />
 
               <button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
@@ -216,7 +223,7 @@ const Navbar = () => {
                 Xala Technologies
               </p>
 
-              {searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
+              {showSearch && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
 
               {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item, index) => (
                 <Link

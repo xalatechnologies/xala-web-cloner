@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocale } from '@/lib/localized-router';
+import { withLocale } from '@/lib/locale-path';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -461,6 +462,7 @@ function MobileFilterBar({
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function CaserPage() {
+  const caserUrl = `${SITE_ORIGIN}${withLocale('/caser', useLocale())}`;
   const { t, i18n } = useTranslation();
   const [search, setSearch] = useState('');
   const [activeSector, setActiveSector] = useState<string | null>(null);
@@ -527,9 +529,9 @@ export default function CaserPage() {
       <Helmet>
         <title>{t('caserPage.title')} – Xala</title>
         <meta name="description" content={t('caserPage.description')} />
-        <link rel="canonical" href={`${SITE_ORIGIN}/caser`} />
+        <link rel="canonical" href={caserUrl} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_ORIGIN}/caser`} />
+        <meta property="og:url" content={caserUrl} />
         <meta property="og:title" content={`${t('caserPage.title')} – Xala`} />
         <meta property="og:description" content={t('caserPage.description')} />
       </Helmet>

@@ -1,5 +1,6 @@
 import { SITE_ORIGIN } from '@/lib/blog/seo';
 import type { Language, PageId } from './seoContent';
+import { hasEnglishTwin, localeFromPath, stripLocale, switchLocalePath } from '@/lib/locale-path';
 
 /**
  * Maps a URL path to the SEO copy and head-tag behaviour for that route.
@@ -55,7 +56,8 @@ export const ROUTE_RULES: RouteRule[] = [
 export const NOT_FOUND_RULE: RouteRule = { pattern: /.*/, pageId: 'notFound', noIndex: true };
 
 export function resolveRoute(pathname: string): RouteRule {
-  return ROUTE_RULES.find((rule) => rule.pattern.test(pathname)) ?? NOT_FOUND_RULE;
+  const bare = stripLocale(pathname);
+  return ROUTE_RULES.find((rule) => rule.pattern.test(bare)) ?? NOT_FOUND_RULE;
 }
 
 /** i18next hands back tags like 'nb-NO' or 'en-GB'; collapse to our three. */
@@ -75,7 +77,19 @@ export const CANONICAL_ALIASES: Record<string, string> = {
 };
 
 export function canonicalFor(pathname: string): string {
-  const trimmed = pathname !== '/' && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const locale = localeFromPath(pathname);
+  const bare = stripLocale(pathname);
+  const trimmed = bare !== '/' && bare.endsWith('/') ? bare.slice(0, -1) : bare;
   const path = CANONICAL_ALIASES[trimmed] ?? trimmed;
-  return `${SITE_ORIGIN}${path === '/' ? '' : path}`;
+  return `${SITE_ORIGIN}${locale === 'en' ? switchLocalePath(path, 'en') : path}`.replace(/\/$/, '');
+}
+
+/**
+ * hreflang targets for a page: both languages, or only Norwegian where no
+ * English twin exists (the blog). Never advertises a language that is absent.
+ */
+export function alternatesFor(pathname: string): { nb: string; en?: string } {
+  const bare = canonicalFor(stripLocale(pathname)).slice(SITE_ORIGIN.length) || '/';
+  const nb = canonicalFor(bare);
+  return hasEnglishTwin(bare) ? { nb, en: canonicalFor(switchLocalePath(bare, 'en')) } : { nb };
 }

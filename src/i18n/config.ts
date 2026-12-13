@@ -2,28 +2,24 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import no from './locales/no.json';
+import en from './locales/en.json';
+import { localeFromPath } from '@/lib/locale-path';
 
 /**
- * Norwegian only, deliberately.
+ * Norwegian at the unprefixed URLs, English under /en.
  *
- * The site shipped three locales behind a switcher, but all three served the
- * same URL: Google saw one Norwegian page per route and never had an English
- * page to index. The English and Arabic copy cost 66 KB in every bundle and
- * earned no search traffic, because search traffic needs an address.
- *
- * Concentrating on one language is also the stronger position for the market
- * this sells into — Norwegian public sector — and the seventeen articles are
- * Norwegian anyway. en.json and ar.json stay in the repo, still guarded by
- * locales.test.ts, so re-enabling them is a config change rather than a
- * retranslation. Doing that properly means prefixed URLs and hreflang, not a
- * client-side switch.
+ * The URL is the only source of truth: language is read from the path before
+ * first render and kept in step on navigation by LocaleSync. No detector and no
+ * localStorage, so every address shows the same language to every visitor and
+ * to Google, which is what hreflang needs. Arabic stays out of supportedLngs.
  */
 i18n.use(initReactI18next).init({
-  lng: 'no',
+  lng: typeof window === 'undefined' ? 'no' : localeFromPath(window.location.pathname),
   fallbackLng: 'no',
-  supportedLngs: ['no'],
+  supportedLngs: ['no', 'en'],
   resources: {
     no: { translation: no },
+    en: { translation: en },
   },
   interpolation: {
     escapeValue: false,

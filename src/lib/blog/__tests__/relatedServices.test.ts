@@ -1,3 +1,4 @@
+import { declaredRoutes } from '@/test/declaredRoutes';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -74,7 +75,7 @@ describe('relatedServices', () => {
     // shapes it knows. Asserting it here too means a typo in this file cannot
     // reach production behind a regex that happened not to match.
     const app = readFileSync(resolve(__dirname, '../../..', 'App.tsx'), 'utf8');
-    const routes = [...app.matchAll(/path="([^"]+)"/g)].map((m) => m[1]);
+    const routes = declaredRoutes();
 
     const source = readFileSync(join(__dirname, '..', 'relatedServices.ts'), 'utf8');
     const hrefs = [...source.matchAll(/href:\s*'([^']+)'/g)].map((m) => m[1]);

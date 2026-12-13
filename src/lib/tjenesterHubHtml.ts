@@ -4,13 +4,10 @@
  * Same textual content the SPA renders from no.json and tjenester-hub-content.
  * The prerender composes this inside staticRouteHtml (H1, lede, Hovedmeny, styles).
  */
-import {
-  TJENESTER_HUB_CTA,
-  TJENESTER_HUB_LEAD,
-  TJENESTER_HUB_NEXT_STEPS,
-  TJENESTER_HUB_SECTIONS,
-} from "@/data/tjenester-hub-content";
+import { TJENESTER_HUB_NEXT_STEPS, tjenesterHub } from "@/data/tjenester-hub-content";
 import no from "@/i18n/locales/no.json";
+import en from "@/i18n/locales/en.json";
+import { withLocale } from "@/lib/locale-path";
 import { escapeHtml, richInlineHtml } from "@/lib/richInlineHtml";
 
 function definitionListHtml(items: { question: string; answer: string }[]): string {
@@ -23,8 +20,8 @@ function definitionListHtml(items: { question: string; answer: string }[]): stri
   return `<dl>${rows}</dl>`;
 }
 
-function sectionsHtml(): string {
-  return TJENESTER_HUB_SECTIONS
+function sectionsHtml(lang: HubLang): string {
+  return tjenesterHub(lang).sections
     .map((section) => {
       const paragraphs = (section.paragraphs ?? [])
         .map((paragraph) => `<p>${richInlineHtml(paragraph)}</p>`)
@@ -41,27 +38,38 @@ const NEXT_STEP_KEYS: Record<string, "process" | "cases" | "tech"> = {
   "/teknologi": "tech",
 };
 
-function nextStepsHtml(): string {
+function nextStepsHtml(lang: HubLang): string {
+  const { cta } = tjenesterHub(lang);
+  const labels = lang === "en" ? en : no;
   const cards = TJENESTER_HUB_NEXT_STEPS
     .map((step) => {
       const key = NEXT_STEP_KEYS[step.to];
-      const title = no.servicesPage.next[key]?.title ?? step.fallbackTitle;
-      const blurb = no.servicesPage.next[key]?.blurb ?? step.fallbackBlurb;
+      const title = labels.servicesPage.next[key]?.title ?? step.fallbackTitle;
+      const blurb = labels.servicesPage.next[key]?.blurb ?? step.fallbackBlurb;
       return `<li><a href="${escapeHtml(step.to)}"><span>${escapeHtml(title)}</span></a><p>${escapeHtml(blurb)}</p></li>`;
     })
     .join("\n");
   return `<section aria-labelledby="tjenester-neste">
-<h2 id="tjenester-neste">${escapeHtml(TJENESTER_HUB_CTA.title)}</h2>
-<p>${escapeHtml(TJENESTER_HUB_CTA.descriptionBefore)}<a href="${escapeHtml(TJENESTER_HUB_CTA.contactPath)}">${escapeHtml(TJENESTER_HUB_CTA.contactPath)}</a>.</p>
+<h2 id="tjenester-neste">${escapeHtml(cta.title)}</h2>
+<p>${escapeHtml(cta.descriptionBefore)}<a href="${escapeHtml(cta.contactPath)}">${escapeHtml(cta.contactPath)}</a>.</p>
 <ul>${cards}</ul>
 </section>`;
 }
 
-/** Hub prose below the static shell header, nav and lede. */
+type HubLang = "no" | "en";
+
+/** Hub prose below the static shell header, nav and lede, in either language. */
+export function tjenesterHubBodyHtmlFor(lang: HubLang): string {
+  const html = `<p class="lead">${escapeHtml(tjenesterHub(lang).lead)}</p>
+${sectionsHtml(lang)}
+${nextStepsHtml(lang)}`;
+  // Internal links stay inside the language the reader is in.
+  return lang === "en" ? html.replace(/href="(\/[^"]*)"/g, (_m, p: string) => `href="${withLocale(p, "en")}"`) : html;
+}
+
+/** Norwegian hub prose below the static shell header, nav and lede. */
 export function tjenesterHubBodyHtml(): string {
-  return `<p class="lead">${escapeHtml(TJENESTER_HUB_LEAD)}</p>
-${sectionsHtml()}
-${nextStepsHtml()}`;
+  return tjenesterHubBodyHtmlFor("no");
 }
 
 /** Lede under the H1 — what verify-dist compares to the React page. */

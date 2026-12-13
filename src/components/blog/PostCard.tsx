@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import { BLOG_PATH, formatDate } from '@/lib/blog/seo';
 import type { BlogPost } from '@/lib/blog/types';
 

@@ -20,26 +20,32 @@ import { SITE_ORIGIN } from '@/lib/blog/seo';
  * because the page's Helmet mounts below this one.
  */
 interface UniversalHeadProps {
-  /** Absolute URL of this page. Drives the self-referencing hreflang pair. */
+  /** Absolute URL of this page. */
   canonicalUrl: string;
+  /** Language of this page; sets <html lang> and og:locale. */
+  language?: 'no' | 'en';
+  /** hreflang targets. English is absent where the page has no English twin. */
+  alternates?: { nb: string; en?: string };
 }
 
 /** The site's default share image, for pages with nothing more specific. */
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-image.png`;
 
-const UniversalHead = ({ canonicalUrl }: UniversalHeadProps) => (
+const UniversalHead = ({ canonicalUrl, language = 'no', alternates }: UniversalHeadProps) => (
   <Helmet>
     {/* Bokmål, stated rather than inferred. This is what Google matches a
         Norwegian query against, and it was previously "no" — the macrolanguage
         — on every route except the four that set their own. */}
-    <html lang="nb-NO" />
-    <meta property="og:locale" content="nb_NO" />
+    <html lang={language === 'en' ? 'en' : 'nb-NO'} />
+    <meta property="og:locale" content={language === 'en' ? 'en_GB' : 'nb_NO'} />
+    {alternates?.en && <meta property="og:locale:alternate" content={language === 'en' ? 'nb_NO' : 'en_GB'} />}
     <meta property="og:site_name" content="Xala Technologies AS" />
 
-    {/* A single-language site still says so explicitly: x-default has nowhere
-        else to point, and leaving both out invites Google to guess. */}
-    <link rel="alternate" hrefLang="nb-NO" href={canonicalUrl} />
-    <link rel="alternate" hrefLang="x-default" href={canonicalUrl} />
+    {/* Each language names itself and the other; x-default is Norwegian, the
+        market language. A page with no English twin lists only itself. */}
+    <link rel="alternate" hrefLang="nb-NO" href={alternates?.nb ?? canonicalUrl} />
+    {alternates?.en && <link rel="alternate" hrefLang="en" href={alternates.en} />}
+    <link rel="alternate" hrefLang="x-default" href={alternates?.nb ?? canonicalUrl} />
 
     {/* Without a card type, X renders a bare link with no image.
         property= matches the static shell so Helmet replaces it. */}

@@ -1,16 +1,18 @@
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import { ArrowRight } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { PageHeader } from '../components/layouts/PageFrame';
 import TjenesterHubBody from '@/components/tjenester/TjenesterHubBody';
-import { TJENESTER_HUB_CTA, TJENESTER_HUB_NEXT_STEPS } from '@/data/tjenester-hub-content';
+import { tjenesterHub, TJENESTER_HUB_NEXT_STEPS } from '@/data/tjenester-hub-content';
+import { useLocale } from '@/lib/localized-router';
 import { SERVICES_PAGE_HEADING } from '@/lib/staticRouteHeading';
 
 export default function TjenesterPage() {
   const { t } = useTranslation();
+  const TJENESTER_HUB_CTA = tjenesterHub(useLocale()).cta;
 
   return (
     <div className="flex min-h-screen flex-col">
