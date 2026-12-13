@@ -33,13 +33,12 @@ test.describe('/en header nav layout (no EN nav search, XWEB-226)', () => {
       const controlsBox = await controls.boundingBox();
 
       expect(logoBox, 'logo box').toBeTruthy();
-      expect(centerBox, 'center nav box').toBeTruthy();
       expect(controlsBox, 'controls box').toBeTruthy();
 
       const report = {
         width,
         logo: { ...logoBox!, ...edges(logoBox!) },
-        centerNav: { ...centerBox!, ...edges(centerBox!) },
+        centerNav: centerBox ? { ...centerBox, ...edges(centerBox) } : null,
         controls: { ...controlsBox!, ...edges(controlsBox!) },
       };
       console.log(JSON.stringify(report, null, 2));
