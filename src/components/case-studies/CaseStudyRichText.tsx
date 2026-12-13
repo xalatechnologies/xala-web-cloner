@@ -1,9 +1,14 @@
 import { Fragment, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from '@/lib/localized-router';
+import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { isAllowedHref, isExternalHref } from '@/lib/markdownLinkHref';
+import { isNorwegianBlogHref } from '@/lib/norwegianBlogHref';
 import { parseMarkdownLinks } from '@/lib/markdownLinks';
 
 function InlineLinks({ text }: { text: string }) {
+  const { i18n } = useTranslation();
+  const inEnglish = i18n.language?.toLowerCase().startsWith('en');
   const links = parseMarkdownLinks(text);
   if (!links.length) return <>{text}</>;
 
@@ -19,8 +24,13 @@ function InlineLinks({ text }: { text: string }) {
       nodes.push(label);
     } else if (href.startsWith('/') || href.startsWith('#')) {
       nodes.push(
-        <Link key={key} to={href} className="underline underline-offset-4 hover:text-primary">
+        <Link
+          key={key}
+          to={href}
+          className="inline-flex flex-wrap items-baseline gap-x-1 underline underline-offset-4 hover:text-primary"
+        >
           {label}
+          {inEnglish && isNorwegianBlogHref(href) ? <InNorwegianLabel /> : null}
         </Link>
       );
     } else if (isExternalHref(href)) {

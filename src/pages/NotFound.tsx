@@ -1,5 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from '@/lib/localized-router';
+import { Link, useLocation, useNavigate } from '@/lib/localized-router';
+import { localeFromPath } from '@/lib/locale-path';
+import { isNorwegianBlogHref } from '@/lib/norwegianBlogHref';
+import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { ArrowLeft } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -15,6 +18,8 @@ const SUGGESTED_LINKS = [
 export default function NotFound() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isEnglish = localeFromPath(pathname) === 'en';
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -41,7 +46,10 @@ export default function NotFound() {
                 to={link.to}
                 className="inline-flex min-h-12 items-center rounded-xl border border-border bg-card px-5 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-foreground transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                {t(link.key, link.fallback)}
+                <span className="inline-flex flex-wrap items-baseline justify-center gap-x-2 gap-y-0.5">
+                  {t(link.key, link.fallback)}
+                  {isEnglish && isNorwegianBlogHref(link.to) ? <InNorwegianLabel /> : null}
+                </span>
               </Link>
             ))}
           </nav>

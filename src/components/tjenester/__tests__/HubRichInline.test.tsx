@@ -1,7 +1,14 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { HubRichInline } from "@/components/tjenester/HubRichInline";
+
+vi.mock("react-i18next", () => ({
+  useTranslation: () => ({
+    t: (key: string, fallback?: string) => fallback ?? key,
+    i18n: { language: "no", changeLanguage: vi.fn() },
+  }),
+}));
 
 function renderInline(text: string) {
   return render(
@@ -18,7 +25,7 @@ describe("HubRichInline", () => {
     renderInline("See [casen](/caser/altinn) for more.");
     const link = screen.getByRole("link", { name: "casen" });
     expect(link).toHaveAttribute("href", "/caser/altinn");
-    expect(link.className).toBe("");
+    expect(link.className).toContain("inline-flex");
   });
 
   it("renders external https links with target and rel", () => {

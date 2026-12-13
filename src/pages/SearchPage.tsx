@@ -5,6 +5,7 @@ import { Link, useSearchParams } from '@/lib/localized-router';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { searchSite, suggestedResults, type SearchKind, type SearchResult } from '@/lib/search/siteIndex';
+import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 
 /**
  * Search results for the English site.
@@ -137,7 +138,15 @@ export default function SearchPage() {
               )}
               <ResultList id="results-suggested" heading={searched ? 'Try one of these' : 'Start here'} results={suggestions} />
               <p className="mt-10 text-sm text-muted-foreground">
-                Our articles are written in Norwegian. <Link to="/blogg" className="text-primary underline underline-offset-4">Search the articles</Link>.
+                Our articles are written in Norwegian.{' '}
+                <Link
+                  to="/blogg"
+                  className="inline-flex flex-wrap items-baseline gap-x-1 text-primary underline underline-offset-4"
+                >
+                  Search the articles
+                  <InNorwegianLabel />
+                </Link>
+                .
               </p>
             </div>
           )}

@@ -5,6 +5,8 @@ import { useMenuItems } from '@/hooks/use-menu-items';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
 import { localeFromPath, stripLocale } from '@/lib/locale-path';
+import { isNorwegianBlogHref } from '@/lib/norwegianBlogHref';
+import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { useTheme } from 'next-themes';
 
 /** Two-digit index, so the drawer reads like a parts list rather than a list. */
@@ -113,6 +115,21 @@ const Navbar = () => {
   const isActive = (href: string) =>
     href === '/' ? here === '/' : here === href || here.startsWith(`${href}/`);
   const searchHref = isEnglish ? '/search' : '/blogg';
+
+  const navItemLabel = (name: string, href: string) => (
+    <>
+      {name}
+      {isEnglish && isNorwegianBlogHref(href) ? (
+        <>
+          {' '}
+          <span className="normal-case tracking-normal">
+            <InNorwegianLabel />
+          </span>
+        </>
+      ) : null}
+    </>
+  );
+
   return (
     <>
       <nav
@@ -152,7 +169,7 @@ const Navbar = () => {
                         : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
-                    {item.name}
+                    {navItemLabel(item.name, item.href)}
                     {/* Underline draws in from the left on hover; the active
                         item keeps it. Replaces a border-colour swap that read
                         the same as every other hover on the page. */}
@@ -263,7 +280,9 @@ const Navbar = () => {
                   >
                     {ordinal(index)}
                   </span>
-                  <span className="text-2xl font-semibold tracking-tight">{item.name}</span>
+                  <span className="text-2xl font-semibold tracking-tight">
+                    {navItemLabel(item.name, item.href)}
+                  </span>
                   <ArrowRight className="ml-auto w-4 h-4 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
                 </Link>
               ))}
