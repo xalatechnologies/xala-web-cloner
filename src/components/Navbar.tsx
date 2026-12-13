@@ -418,6 +418,7 @@ const Navbar = () => {
           <div
             ref={drawerPanelRef}
             id={MOBILE_DRAWER_ID}
+            data-testid="nav-drawer"
             role="dialog"
             aria-modal="true"
             aria-label={isEnglish ? 'Mobile menu' : 'Mobilmeny'}
@@ -435,7 +436,10 @@ const Navbar = () => {
               </button>
             </div>
 
-            <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-8">
+            <div
+              data-testid="nav-drawer-scroll"
+              className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-8"
+            >
               <p className="mb-8 eyebrow">
                 Xala Technologies
               </p>
