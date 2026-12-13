@@ -11,7 +11,7 @@
     "services": "Tjenester",
     "servicesDescription": "Komplett spektrum av teknologitjenester for moderne bedrifter",
     "products": "Produkter",
-    "productsDescription": "Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist og Digiskjema",
+    "productsDescription": "Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain og Digiskjema",
     "cases": "Caser",
     "casesDescription": "Utforsk våre vellykkede prosjektimplementeringer",
     "workProcessDescription": "Vår strukturerte tilnærming fra idé til implementering",
@@ -133,7 +133,7 @@
     },
     "products": {
       "title": "Våre kjerneprodukter",
-      "description": "Seks produkter. Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist og Digiskjema, bygget av de samme delene vi bruker i kundeprosjekter.",
+      "description": "Ni produkter. Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain og Digiskjema, bygget av de samme delene vi bruker i kundeprosjekter.",
       "viewAll": "Se alle produkter",
       "available": "Tilgjengelig",
       "beta": "Beta",
@@ -258,7 +258,7 @@
       "status": "Kommer"
     },
     "title": "Våre kjerneprodukter",
-    "description": "Seks produkter. Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist og Digiskjema, bygget av de samme delene vi bruker i kundeprosjekter.",
+    "description": "Ni produkter. Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain og Digiskjema, bygget av de samme delene vi bruker i kundeprosjekter.",
     "comingSoon": "Kommer",
     "readMore": "Les mer"
   },
@@ -694,6 +694,9 @@
     "ctaCases": "Se kundecaser"
   },
   "pricesPage": {
+    "productsTitle": "Produktene har egne priser",
+    "productsBody": "Event Manager og Rentivu har egne priser og gratis prøveperiode, på eventmanager.no og rentivu.com. Portaler og tilpasninger prises etter kartlegging, som beskrevet over.",
+    "productsLink": "Se produktene",
     "eyebrow": "Priser",
     "title": "Hva koster et saksbehandlingssystem?",
     "description": "Det finnes ingen fast prisliste. Prisen følger omfanget: hvilke sakstyper dere trenger, hvilke nasjonale felleskomponenter løsningen skal snakke med, og om dere kjøper utvikling, forvaltning eller begge deler.",
@@ -807,13 +810,13 @@
   },
   "servicesPage": {
     "eyebrow": "Tjenester",
-    "title": "Saksbehandlingssystem og fagsystem som skal stå i mange år",
-    "description": "Vi bygger saksbehandlingssystemer, portaler og integrasjoner for offentlig sektor og næringsliv, og vi forvalter dem videre etter lansering.",
+    "title": "Vi bygger, kobler og forvalter systemer som skal stå i mange år",
+    "description": "Saksbehandling, SaaS-utvikling, integrasjon, modernisering, automatisering og drift. For offentlig sektor og næringsliv, levert og forvaltet av samme team.",
     "nextTitle": "Videre herfra",
     "next": {
       "process": {
         "title": "Slik vi jobber",
-        "blurb": "Fem etapper, og hva hver av dem gir dere."
+        "blurb": "Seks etapper, og hva hver av dem gir dere."
       },
       "cases": {
         "title": "Kundecaser",
@@ -828,8 +831,8 @@
   },
   "productsPage": {
     "eyebrow": "Produkter",
-    "title": "Seks produkter for kommune og næringsliv",
-    "description": "Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist og Digiskjema. Bygget av de samme delene vi bruker i kundeprosjekter, og forvaltet på samme måte.",
+    "title": "Ni produkter for kommune og næringsliv",
+    "description": "Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain og Digiskjema. Bygget av de samme delene vi bruker i kundeprosjekter, og forvaltet på samme måte.",
     "ctaTitle": "Passer noe av dette til dere?",
     "ctaDescription": "Produktene tilpasses. Fortell oss hva dere trenger, så sier vi om det er en tilpasning eller et prosjekt.",
     "ctaContact": "Kontakt oss",

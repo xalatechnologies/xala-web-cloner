@@ -27,10 +27,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
-      - name: Build and preview (production chunks)
-        run: |
-          pnpm build
-          pnpm preview --host 127.0.0.1 --port 8080 &
+      - run: pnpm build
+      - name: Start production preview
+        run: pnpm preview --host 127.0.0.1 --port 8080 &
       - name: Wait for the app
         run: npx --yes wait-on "$BASE_URL" --timeout 120000
       - name: Run Playwright specs

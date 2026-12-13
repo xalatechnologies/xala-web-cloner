@@ -498,6 +498,22 @@
     height: 2rem;
   }
 
+  /* Service detail H1 beside an icon: shrink in flex without global page-heading changes. */
+  .service-detail-heading {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 639px) {
+    .service-detail-heading {
+      font-size: clamp(1.625rem, 6vw, 2.25rem);
+    }
+  }
+
+  .service-detail-heading .inline-block {
+    max-width: 100%;
+    vertical-align: top;
+  }
+
   /* The page h1. One size, everywhere. */
   .page-heading {
     @apply font-bold tracking-tight text-foreground;
