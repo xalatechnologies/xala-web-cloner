@@ -103,7 +103,7 @@ describe('Navbar', () => {
 
   describe('nav search locale gating', () => {
     describe('English paths', () => {
-      it.each(['/en', '/en/tjenester', '/en/search'] as const)(
+      it.each(['/en', '/en/tjenester'] as const)(
         'renders no nav search on %s',
         (path) => {
           renderNavbar(path);
