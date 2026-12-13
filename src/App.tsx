@@ -36,7 +36,6 @@ const KarrierePage = lazyRoute(() => import('./pages/KarrierePage'));
 const CaseStudyDetailPage = lazyRoute(() => import('./pages/CaseStudyDetailPage'));
 const BloggPage = lazyRoute(() => import('./pages/BloggPage'));
 const BloggPostPage = lazyRoute(() => import('./pages/BloggPostPage'));
-const SearchPage = lazyRoute(() => import('./pages/SearchPage'));
 const NotFound = lazyRoute(() => import('./pages/NotFound'));
 
 // All trackers, including gtag, mount only after the visitor accepts cookies.
@@ -94,8 +93,6 @@ const pageRoutes = (prefix: '' | '/en') => (
                 <Route path={`${prefix}/personvern`} element={<Navigate to="/privacy" replace />} />
                 <Route path={`${prefix}/terms`} element={<Terms />} />
                 <Route path={`${prefix}/cookies`} element={<CookiesPolicy />} />
-                {/* English-only: Norwegian searches at /blogg, which also covers the articles. */}
-                {prefix === '/en' && <Route path="/en/search" element={<SearchPage />} />}
                 <Route path={`${prefix}/*`} element={<NotFound />} />
               </>
 );

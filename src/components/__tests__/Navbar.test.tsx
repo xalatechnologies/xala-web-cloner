@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { vi, describe, it, expect } from 'vitest';
 import Navbar from '../Navbar';
@@ -90,10 +90,11 @@ describe('Navbar', () => {
     // "Hjem" only exists inside the drawer, so it is an unambiguous marker
     // that the drawer mounted.
     expect(screen.getByRole('link', { name: 'Hjem' })).toHaveAttribute('href', HOME);
+    expect(within(screen.getByRole('dialog')).getByRole('button', { name: 'Lukk meny' })).toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: 'Søk på nettstedet i navigasjonen' })).toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: 'Søk på nettstedet i menyen' })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByLabelText('Lukk meny'));
+    fireEvent.click(within(screen.getByRole('dialog')).getByLabelText('Lukk meny'));
 
     expect(screen.queryByRole('link', { name: 'Hjem' })).not.toBeInTheDocument();
   });
@@ -132,7 +133,7 @@ describe('Navbar', () => {
 
   describe('nav search locale gating', () => {
     describe('English paths', () => {
-      it.each(['/en', '/en/tjenester', '/en/search'] as const)(
+      it.each(['/en', '/en/tjenester'] as const)(
         'renders no nav search on %s',
         (path) => {
           renderNavbar(path);

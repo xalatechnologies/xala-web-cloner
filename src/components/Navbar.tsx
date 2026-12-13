@@ -8,6 +8,7 @@ import { localeFromPath, stripLocale } from '@/lib/locale-path';
 import { isNorwegianBlogHref } from '@/lib/norwegianBlogHref';
 import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { useTheme } from 'next-themes';
+import { focusableElementsIn } from '@/lib/focusable';
 
 /** Two-digit index, so the drawer reads like a parts list rather than a list. */
 const ordinal = (index: number) => String(index + 1).padStart(2, '0');
@@ -23,9 +24,6 @@ const SEARCH_PLACEHOLDER = 'Søk på nettstedet';
 const DRAWER_SEARCH_LABEL = 'Søk på nettstedet i menyen';
 const MOBILE_DRAWER_ID = 'nav-mobile-drawer';
 
-const FOCUSABLE_SELECTOR =
-  'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -39,8 +37,6 @@ const Navbar = () => {
   const isEnglish = localeFromPath(location.pathname) === 'en';
   // English pages ship without nav search (#283); Norwegian hands off to /blogg.
   const showNavSearch = !isEnglish;
-  // Nav search is hidden on /search, which has its own field.
-  const onSearchPage = stripLocale(location.pathname) === '/search';
   const navigate = useNavigate();
   const { data: menuItems } = useMenuItems();
 
@@ -72,7 +68,25 @@ const Navbar = () => {
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
-  useEffect(() => { setIsOpen(false); }, [location.pathname]);
+  const drawerWasOpenRef = useRef(false);
+  useEffect(() => {
+    drawerWasOpenRef.current = isOpen;
+  }, [isOpen]);
+
+  useEffect(() => {
+    const wasOpen = drawerWasOpenRef.current;
+    setIsOpen(false);
+    if (!wasOpen) return;
+    requestAnimationFrame(() => {
+      const heading = document.querySelector<HTMLElement>('main h1');
+      if (heading) {
+        if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+        return;
+      }
+      menuButtonRef.current?.focus();
+    });
+  }, [location.pathname]);
 
   const closeMenu = useCallback(() => {
     setIsOpen(false);
@@ -88,10 +102,7 @@ const Navbar = () => {
     const panel = drawerPanelRef.current;
     if (!panel) return;
 
-    const focusables = () =>
-      [...panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)].filter(
-        (el) => !el.hasAttribute('disabled') && el.tabIndex !== -1
-      );
+    const focusables = () => focusableElementsIn(panel);
 
     const focusFirst = () => {
       const nodes = focusables();
@@ -239,7 +250,7 @@ const Navbar = () => {
                     to={item.href}
                     aria-current={isActive(item.href) ? 'page' : undefined}
                     data-nav-desktop-link={item.href}
-                    className={`group relative whitespace-nowrap px-1.5 py-2 lg:px-2 xl:px-2.5 2xl:px-3 min-[1440px]:px-4 min-[1440px]:py-2.5 text-[11px] 2xl:text-xs min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] 2xl:tracking-[0.1em] min-[1440px]:tracking-[0.12em] rounded-md transition-colors duration-200 ${
+                    className={`group relative whitespace-nowrap px-1.5 py-2 lg:px-2 xl:px-2.5 min-[1440px]:px-4 min-[1440px]:py-2.5 text-[11px] min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.12em] rounded-md transition-colors duration-200 ${
                       item.href === '/om-oss' ? 'hidden min-[1100px]:inline-flex' : ''
                     } ${item.href === '/karriere' ? 'hidden min-[1280px]:inline-flex' : ''} ${FOCUS} ${
                       isActive(item.href)
@@ -264,24 +275,23 @@ const Navbar = () => {
 
             {/* Right: search + controls + CTA */}
             <div
-              className="col-start-2 row-start-1 flex shrink-0 items-center justify-self-end gap-1 sm:gap-2 lg:col-start-3"
+              className="col-start-2 row-start-1 flex min-w-0 max-w-full shrink items-center justify-self-end justify-end gap-1 sm:gap-2 lg:col-start-3"
               data-testid="nav-controls"
             >
               {showNavSearch &&
-                !onSearchPage &&
                 searchForm(
                   'nav-sok',
-                  'relative hidden 2xl:block w-44 2xl:w-48 min-[1440px]:w-52',
+                  'relative hidden min-[1680px]:block min-w-0 w-36 shrink min-[1920px]:w-52',
                   SEARCH_LABEL,
                   SEARCH_PLACEHOLDER
                 )}
 
-              {/* lg–1439: icon only — the full field steals width from the link row. */}
-              {showNavSearch && !onSearchPage && (
+              {/* lg–1679: icon hands off to /blogg; full field only when the right column fits. */}
+              {showNavSearch && (
                 <Link
                   to="/blogg"
                   aria-label="Søk på nettstedet"
-                  className={`hidden lg:inline-flex 2xl:hidden items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
+                  className={`hidden lg:inline-flex min-[1680px]:hidden items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
                 >
                   <Search aria-hidden className="h-4 w-4" />
                 </Link>
@@ -300,7 +310,7 @@ const Navbar = () => {
               {contactItem && (
                 <Link
                   to={contactItem.href}
-                  className={`group hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 ml-0.5 px-2.5 xl:px-3.5 min-[1440px]:gap-2 min-[1440px]:px-5 py-2.5 text-[11px] 2xl:text-xs min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.1em] rounded-lg bg-primary text-primary-foreground transition-all duration-200 hover:shadow-[0_0_28px_hsl(var(--primary)/0.35)] ${FOCUS}`}
+                  className={`group hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 ml-0.5 px-2.5 xl:px-3.5 min-[1440px]:gap-2 min-[1440px]:px-5 py-2.5 text-[11px] min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.1em] rounded-lg bg-primary text-primary-foreground transition-all duration-200 hover:shadow-[0_0_28px_hsl(var(--primary)/0.35)] ${FOCUS}`}
                 >
                   {contactItem.name}
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -349,9 +359,15 @@ const Navbar = () => {
             aria-label={isEnglish ? 'Mobile menu' : 'Mobilmeny'}
             className="relative z-10 flex flex-col h-full"
           >
-            <div className="flex items-center justify-between px-6 py-6">
-              {/* The header renders above the drawer and owns the mark, so the drawer keeps only a spacer. */}
-              <div className="h-11" aria-hidden="true" />
+            <div className="flex items-center justify-end gap-2 px-6 py-6">
+              <button
+                type="button"
+                onClick={closeMenu}
+                className={`inline-flex items-center justify-center min-h-11 min-w-11 rounded-md text-foreground hover:bg-accent transition-colors ${FOCUS}`}
+                aria-label={t('nav.closeMenu', 'Lukk meny')}
+              >
+                <X className="w-6 h-6" aria-hidden />
+              </button>
             </div>
 
             <div className="flex-1 flex flex-col justify-center px-8">
@@ -359,7 +375,7 @@ const Navbar = () => {
                 Xala Technologies
               </p>
 
-              {showNavSearch && !onSearchPage && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
+              {showNavSearch && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
 
               {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item, index) => (
                 <Link
