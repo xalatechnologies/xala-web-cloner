@@ -147,27 +147,16 @@ export function useDesktopNavOverflow(
         }
       }
 
-      const finishMeasure = () => {
-        setOverflowReady(header, true);
-      };
-
       setIfChanged(chosen);
-      finishMeasure();
 
       requestAnimationFrame(() => {
         const liveControlsLeft = firstVisibleControlLeft(controls);
         const liveLastRight = lastBarContentRight(center);
-        if (liveControlsLeft === null || liveLastRight === null) {
-          finishMeasure();
-          return;
+        if (liveControlsLeft !== null && liveLastRight !== null) {
+          const liveGap = liveControlsLeft - liveLastRight;
+          if (liveGap < MIN_CLEARANCE_PX) setIfChanged(allInMer);
         }
-        const liveGap = liveControlsLeft - liveLastRight;
-        if (liveGap >= MIN_CLEARANCE_PX) {
-          finishMeasure();
-          return;
-        }
-        setIfChanged(allInMer);
-        finishMeasure();
+        setOverflowReady(header, true);
       });
     };
 

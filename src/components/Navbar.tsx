@@ -10,8 +10,11 @@ import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { useTheme } from 'next-themes';
 import { focusableElementsIn } from '@/lib/focusable';
 import {
+  clearDrawerHeadingFocusPending,
   consumeDrawerHeadingFocusPending,
+  isSameDrawerDestination,
   markDrawerHeadingFocusPending,
+  scheduleMainHeadingFocus,
 } from '@/lib/drawer-heading-focus';
 import { useDesktopNavOverflow } from '@/hooks/use-desktop-nav-overflow';
 import { NavMoreMenu, type NavMoreMenuItem } from '@/components/nav/NavMoreMenu';
@@ -84,10 +87,18 @@ const Navbar = () => {
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
-  const onDrawerNavigate = useCallback(() => {
-    markDrawerHeadingFocusPending();
-    setIsOpen(false);
-  }, []);
+  const onDrawerLinkActivate = useCallback(
+    (href: string) => {
+      setIsOpen(false);
+      if (isSameDrawerDestination(href, location.pathname)) {
+        clearDrawerHeadingFocusPending();
+        scheduleMainHeadingFocus(() => menuButtonRef.current?.focus());
+        return;
+      }
+      markDrawerHeadingFocusPending();
+    },
+    [location.pathname],
+  );
 
   useEffect(() => {
     setIsMoreOpen(false);
@@ -95,24 +106,7 @@ const Navbar = () => {
 
     if (!consumeDrawerHeadingFocusPending()) return;
 
-    const focusPageHeading = () => {
-      const heading = document.querySelector<HTMLElement>('main h1');
-      if (!heading) return false;
-      heading.setAttribute('tabindex', '-1');
-      heading.focus({ preventScroll: true });
-      return document.activeElement === heading;
-    };
-
-    const started = performance.now();
-    const tryFocus = () => {
-      if (focusPageHeading()) return;
-      if (performance.now() - started < 2500) {
-        requestAnimationFrame(tryFocus);
-        return;
-      }
-      menuButtonRef.current?.focus();
-    };
-    requestAnimationFrame(tryFocus);
+    scheduleMainHeadingFocus(() => menuButtonRef.current?.focus());
   }, [location.pathname]);
 
   const closeMenu = useCallback(() => {
@@ -455,7 +449,7 @@ const Navbar = () => {
                   <Link
                     key={item.id}
                     to={item.href}
-                    onClick={onDrawerNavigate}
+                    onClick={() => onDrawerLinkActivate(item.href)}
                     aria-current={isActive(item.href) ? 'page' : undefined}
                     className={`group flex items-baseline gap-4 py-3 border-b border-border/40 transition-colors ${FOCUS} ${
                       isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
@@ -482,7 +476,7 @@ const Navbar = () => {
               {contactItem && (
                 <Link
                   to={contactItem.href}
-                  onClick={onDrawerNavigate}
+                  onClick={() => onDrawerLinkActivate(contactItem.href)}
                   className={`flex items-center justify-center gap-2 w-full py-4 text-sm font-semibold uppercase tracking-[0.1em] rounded-xl bg-primary text-primary-foreground ${FOCUS}`}
                 >
                   {contactItem.name}

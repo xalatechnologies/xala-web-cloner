@@ -6,6 +6,23 @@ const VIEWPORTS = [
   { width: 768, label: '768' },
 ] as const;
 
+async function expectH1Focused(page: import('@playwright/test').Page) {
+  await expect.poll(async () =>
+    page.evaluate(() => {
+      const heading = document.querySelector('main h1');
+      return heading?.getAttribute('tabindex') === '-1' && document.activeElement === heading;
+    }),
+  ).toBe(true);
+}
+
+async function expectH1NotFocused(page: import('@playwright/test').Page) {
+  await expect.poll(async () =>
+    page.evaluate(
+      () => document.activeElement !== document.querySelector('main h1'),
+    ),
+  ).toBe(true);
+}
+
 for (const route of ROUTES) {
   for (const { width, label } of VIEWPORTS) {
     test(`drawer: Escape, focus trap, focus return at ${label}px on ${route}`, async ({ page }) => {
@@ -53,11 +70,30 @@ for (const route of ROUTES) {
 }
 
 const DRAWER_FOCUS_PAGES = [
-  { startPath: '/tjenester', locale: 'no' as const, linkName: 'Blogg' as const },
-  { startPath: '/blogg', locale: 'no' as const, linkName: 'Tjenester' as const },
-  { startPath: '/en/tjenester', locale: 'en' as const, linkName: 'Products' as const },
-  // /en/blogg redirects to /blogg; EN readers open Blog from /en instead.
-  { startPath: '/en', locale: 'en' as const, linkHref: '/blogg' as const },
+  {
+    startPath: '/tjenester',
+    locale: 'no' as const,
+    linkName: 'Blogg' as const,
+    expectPath: /\/blogg\/?$/,
+  },
+  {
+    startPath: '/blogg',
+    locale: 'no' as const,
+    linkName: 'Tjenester' as const,
+    expectPath: /\/tjenester\/?$/,
+  },
+  {
+    startPath: '/en/tjenester',
+    locale: 'en' as const,
+    linkName: 'Products' as const,
+    expectPath: /\/en\/produkter\/?$/,
+  },
+  {
+    startPath: '/en',
+    locale: 'en' as const,
+    linkHref: '/blogg' as const,
+    expectPath: /\/blogg\/?$/,
+  },
 ] as const;
 
 for (const pageCase of DRAWER_FOCUS_PAGES) {
@@ -76,12 +112,60 @@ for (const pageCase of DRAWER_FOCUS_PAGES) {
     await navLink.click();
 
     await expect(dialog).toBeHidden();
-
-    await expect.poll(async () =>
-      page.evaluate(() => {
-        const heading = document.querySelector('main h1');
-        return heading?.getAttribute('tabindex') === '-1' && document.activeElement === heading;
-      }),
-    ).toBe(true);
+    await expect(page).toHaveURL(pageCase.expectPath);
+    await expectH1Focused(page);
   });
 }
+
+const SAME_ROUTE_TAPS = [
+  { path: '/tjenester', locale: 'no' as const, linkName: 'Tjenester' as const },
+  { path: '/blogg', locale: 'no' as const, linkName: 'Blogg' as const },
+  { path: '/', locale: 'no' as const, linkName: 'Hjem' as const },
+  { path: '/en/tjenester', locale: 'en' as const, linkName: 'Services' as const },
+] as const;
+
+for (const same of SAME_ROUTE_TAPS) {
+  test(`same-route drawer link focuses h1 at 390x800 on ${same.path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(same.path);
+
+    const openLabel = same.locale === 'en' ? 'Open menu' : 'Åpne meny';
+    await page.getByRole('button', { name: openLabel, exact: true }).click();
+
+    const dialog = page.getByTestId('nav-drawer');
+    await dialog.getByRole('link', { name: same.linkName, exact: true }).click();
+    await expect(dialog).toBeHidden();
+    if (same.path === '/') {
+      await expect(page).toHaveURL(/\/$/);
+    } else {
+      await expect(page).toHaveURL(new RegExp(`${same.path.replace(/\//g, '\\/')}\\/?$`));
+    }
+    await expectH1Focused(page);
+  });
+}
+
+test('same-route drawer tap does not steal focus on the next in-page navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/tjenester');
+
+  await page.getByRole('button', { name: 'Åpne meny', exact: true }).click();
+  await page.getByTestId('nav-drawer').getByRole('link', { name: 'Tjenester', exact: true }).click();
+  await expectH1Focused(page);
+
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Karriere' }).click();
+  await expect(page).toHaveURL(/\/karriere\/?$/);
+  await expectH1NotFocused(page);
+});
+
+test('same-route drawer tap does not focus h1 after reload', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/tjenester');
+
+  await page.getByRole('button', { name: 'Åpne meny', exact: true }).click();
+  await page.getByTestId('nav-drawer').getByRole('link', { name: 'Tjenester', exact: true }).click();
+  await expectH1Focused(page);
+
+  await page.reload();
+  await page.waitForLoadState('load');
+  await expectH1NotFocused(page);
+});
