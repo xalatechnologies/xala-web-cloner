@@ -1,10 +1,15 @@
 import { Fragment, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "@/lib/localized-router";
+import { InNorwegianLabel } from "@/components/InNorwegianLabel";
 import { isAllowedHref, isExternalHref } from "@/lib/markdownLinkHref";
+import { isNorwegianBlogHref } from "@/lib/norwegianBlogHref";
 import { parseMarkdownLinks } from "@/lib/markdownLinks";
 
 /** Hub prose links — bare Link / <a>, matching main before CaseStudyRichInline. */
 export function HubRichInline({ text }: { text: string }) {
+  const { i18n } = useTranslation();
+  const inEnglish = i18n.language?.toLowerCase().startsWith("en");
   const links = parseMarkdownLinks(text);
   if (!links.length) return <Fragment>{text}</Fragment>;
 
@@ -18,7 +23,13 @@ export function HubRichInline({ text }: { text: string }) {
     if (!isAllowedHref(href)) {
       nodes.push(link.label);
     } else if (href.startsWith("/") || href.startsWith("#")) {
-      nodes.push(<Link key={key} to={href}>{link.label}</Link>);
+      const labelled = inEnglish && isNorwegianBlogHref(href);
+      nodes.push(
+        <Link key={key} to={href} className={labelled ? "inline-flex flex-wrap items-baseline gap-x-1" : undefined}>
+          {link.label}
+          {labelled ? <InNorwegianLabel /> : null}
+        </Link>,
+      );
     } else if (isExternalHref(href)) {
       nodes.push(
         <a key={key} href={href} target="_blank" rel="noopener noreferrer">

@@ -71,10 +71,20 @@ function Band({
   );
 }
 
-function SectionHead({ id, index, title }: { id: string; index: number; title: string }) {
+function SectionHead({
+  id,
+  index,
+  title,
+  onMuted = false,
+}: {
+  id: string;
+  index: number;
+  title: string;
+  onMuted?: boolean;
+}) {
   return (
     <div className="mb-10 max-w-3xl md:mb-14">
-      <p className="eyebrow mb-4" aria-hidden="true">
+      <p className={`eyebrow mb-4 ${onMuted ? '!text-foreground' : ''}`} aria-hidden="true">
         {String(index).padStart(2, '0')}
       </p>
       <h2 id={id} className="section-heading">
@@ -231,7 +241,7 @@ function Portals({ section, ui }: { section: HubSection; ui: Ui }) {
   const other = rest.filter((p) => !PORTAL.test(p));
   return (
     <Band id="hub-portals" tone="muted">
-      <SectionHead id="hub-portals" index={2} title={section.heading} />
+      <SectionHead id="hub-portals" index={2} title={section.heading} onMuted />
       <Prose text={intro} className="-mt-6 mb-10 md:-mt-8" />
       <ul className="grid gap-5 lg:grid-cols-3">
         {cards.map(([, title, href, body]) => (
@@ -268,7 +278,7 @@ function CaseSpotlight({ section, ui }: { section: HubSection; ui: Ui }) {
     <Band id="hub-case">
       <div className="grid gap-10 rounded-3xl bg-secondary p-8 text-secondary-foreground md:p-14 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div>
-          <p className="eyebrow mb-4 !text-secondary-foreground/70" aria-hidden="true">
+          <p className="eyebrow mb-4 !text-secondary-foreground" aria-hidden="true">
             03
           </p>
           <h2 id="hub-case" className="section-heading !text-secondary-foreground">
@@ -304,7 +314,7 @@ function Integrations({ section, ui }: { section: HubSection; ui: Ui }) {
   const [, only, owner, principles] = section.paragraphs ?? [];
   return (
     <Band id="hub-integrations" tone="muted">
-      <SectionHead id="hub-integrations" index={4} title={section.heading} />
+      <SectionHead id="hub-integrations" index={4} title={section.heading} onMuted />
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {ui.systems.map((name) => (
           <li
