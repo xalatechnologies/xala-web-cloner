@@ -53,16 +53,17 @@ for (const route of ROUTES) {
 }
 
 const DRAWER_FOCUS_PAGES = [
-  { path: '/tjenester', locale: 'no' as const, linkName: 'Blogg' as const },
-  { path: '/blogg', locale: 'no' as const, linkName: 'Tjenester' as const },
-  { path: '/en/tjenester', locale: 'en' as const, linkName: 'Products' as const },
-  { path: '/en/blogg', locale: 'en' as const, linkHref: '/produkter' as const },
+  { startPath: '/tjenester', locale: 'no' as const, linkName: 'Blogg' as const },
+  { startPath: '/blogg', locale: 'no' as const, linkName: 'Tjenester' as const },
+  { startPath: '/en/tjenester', locale: 'en' as const, linkName: 'Products' as const },
+  // /en/blogg redirects to /blogg; EN readers open Blog from /en instead.
+  { startPath: '/en', locale: 'en' as const, linkHref: '/blogg' as const },
 ] as const;
 
 for (const pageCase of DRAWER_FOCUS_PAGES) {
-  test(`drawer link focuses main h1 at 390x800 on ${pageCase.path}`, async ({ page }) => {
+  test(`drawer link focuses main h1 at 390x800 from ${pageCase.startPath}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
-    await page.goto(pageCase.path);
+    await page.goto(pageCase.startPath);
 
     const openLabel = pageCase.locale === 'en' ? 'Open menu' : 'Åpne meny';
     await page.getByRole('button', { name: openLabel, exact: true }).click();
