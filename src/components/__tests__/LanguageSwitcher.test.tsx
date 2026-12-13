@@ -12,24 +12,13 @@ function renderAt(pathname: string, search = '') {
 }
 
 describe('LanguageSwitcher search targets (XWEB-226 follow-up)', () => {
-  it('sends English visitors on /blogg to /en, not a removed /en/search', () => {
+  it('sends English visitors on /blogg to plain /en', () => {
     renderAt('/blogg');
     expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en');
   });
 
-  it('carries ?q= from /blogg when switching to English', () => {
+  it('does not carry ?q= to /en when /blogg has an active search', () => {
     renderAt('/blogg', '?q=licensing');
-    expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en?q=licensing');
-  });
-
-  it('maps a legacy /search path to /blogg for Norwegian', () => {
-    renderAt('/search', '?q=altinn');
-    expect(screen.getByRole('link', { name: 'Norsk' })).toHaveAttribute('href', '/blogg?q=altinn');
-  });
-
-  it('maps bare /search to /en for English instead of /en/search', () => {
-    renderAt('/search', '?q=contact');
-    expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en?q=contact');
-    expect(screen.getByRole('link', { name: 'Norsk' })).toHaveAttribute('href', '/blogg?q=contact');
+    expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en');
   });
 });

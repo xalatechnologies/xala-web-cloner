@@ -1,15 +1,12 @@
 import { Link, useLocation } from 'react-router-dom';
-import { hasEnglishTwin, localeFromPath, stripLocale, switchLocalePath } from '@/lib/locale-path';
+import { hasEnglishTwin, localeFromPath, switchLocalePath } from '@/lib/locale-path';
 import type { SiteLocale } from '@/lib/locale-path';
 
 /**
- * Where a language link goes. Blog search carries ?q= across — /blogg?q=x on
- * Norwegian maps to /en?q=x when switching to English (there is no English
- * search page). A page with no twin sends English visitors to the English home.
+ * Where a language link goes. Norwegian-only pages (the blog) send English
+ * visitors to the English home; everything else uses the normal locale twin.
  */
 function targetFor(pathname: string, locale: SiteLocale): string {
-  const bare = stripLocale(pathname);
-  if (bare === '/search') return locale === 'no' ? '/blogg' : '/en';
   if (hasEnglishTwin(pathname)) return switchLocalePath(pathname, locale);
   return locale === 'en' ? '/en' : pathname;
 }
@@ -27,16 +24,13 @@ const OPTIONS: { locale: SiteLocale; label: string; name: string }[] = [
 const LanguageSwitcher = ({ className = '' }: { className?: string }) => {
   const { pathname, search } = useLocation();
   const current = localeFromPath(pathname);
-  const isSearch = ['/search', '/blogg'].includes(stripLocale(pathname));
-  const query = new URLSearchParams(search).get('q') ?? '';
 
   return (
     <nav aria-label="Language" data-lang-exempt className={`inline-flex items-center gap-0.5 rounded-full border border-border/70 bg-background/60 p-0.5 ${className}`}>
       {OPTIONS.map(({ locale, label, name }) => {
         const active = locale === current;
         const target = targetFor(pathname, locale);
-        // The active link keeps the page as it is; a search carries only its query across.
-        const carried = active ? search : isSearch && query ? `?q=${encodeURIComponent(query)}` : '';
+        const carried = active ? search : '';
         return (
           <Link
             key={locale}

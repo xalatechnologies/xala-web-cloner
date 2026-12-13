@@ -16,8 +16,14 @@ test.describe('English search page removed (XWEB-226 follow-up)', () => {
   });
 
   test('Norwegian /blogg search still returns results', async ({ page }) => {
-    await page.goto('/blogg?q=licensing');
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByRole('searchbox').first()).toBeVisible();
+    await page.goto('/blogg');
+    const search = page.getByRole('searchbox', { name: 'Søk i artikler og sider' });
+    await search.fill('altinn');
+    await search.press('Enter');
+    await expect(page).toHaveURL(/\/blogg\?q=altinn/);
+    await expect(page.getByText(/\d+ av \d+ artikler/)).toBeVisible();
+    const articleLinks = page.locator('main ol a[href^="/blogg/"]');
+    await expect(articleLinks.first()).toBeVisible();
+    expect(await articleLinks.count()).toBeGreaterThan(0);
   });
 });
