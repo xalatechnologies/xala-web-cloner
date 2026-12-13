@@ -84,7 +84,6 @@ function overviewHtml(lang: HubLang): string {
 /** Hub prose below the static shell header, nav and lede, in either language. */
 export function tjenesterHubBodyHtmlFor(lang: HubLang): string {
   const html = `${overviewHtml(lang)}
-<p class="lead">${escapeHtml(tjenesterHub(lang).lead)}</p>
 ${sectionsHtml(lang)}
 ${nextStepsHtml(lang)}`;
   // Internal links stay inside the language the reader is in.
