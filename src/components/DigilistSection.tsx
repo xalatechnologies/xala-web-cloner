@@ -133,11 +133,17 @@ export default function DigilistSection() {
             href="https://digilist.no"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-primary-foreground transition-all hover:shadow-[0_0_32px_hsl(var(--primary)/0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            data-print-external-link
+            className="inline-flex min-h-12 rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            {t('digilist.visit', 'Besøk digilist.no')}
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            <span className="sr-only">{t('common.newTab', '(åpnes i ny fane)')}</span>
+            <span
+              data-print-primary-ink
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-primary-foreground transition-all hover:shadow-[0_0_32px_hsl(var(--primary)/0.35)]"
+            >
+              {t('digilist.visit', 'Besøk digilist.no')}
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">{t('common.newTab', '(åpnes i ny fane)')}</span>
+            </span>
           </a>
           <Link
             to="/produkter"
