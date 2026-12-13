@@ -31,7 +31,7 @@ const Navbar = () => {
   const isEnglish = localeFromPath(location.pathname) === 'en';
   // English pages ship without nav search (#283); Norwegian hands off to /blogg.
   const showNavSearch = !isEnglish;
-  // The English results page has its own field; nav search stays hidden there too.
+  // Nav search is hidden on /search, which has its own field.
   const onSearchPage = stripLocale(location.pathname) === '/search';
   const navigate = useNavigate();
   const { data: menuItems } = useMenuItems();
