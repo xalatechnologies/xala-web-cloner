@@ -43,9 +43,9 @@ const UniversalHead = ({ canonicalUrl, language = 'no', alternates }: UniversalH
 
     {/* Each language names itself and the other; x-default is Norwegian, the
         market language. A page with no English twin lists only itself. */}
-    <link rel="alternate" hrefLang="nb-NO" href={alternates?.nb ?? canonicalUrl} />
+    {alternates && <link rel="alternate" hrefLang="nb-NO" href={alternates.nb} />}
     {alternates?.en && <link rel="alternate" hrefLang="en" href={alternates.en} />}
-    <link rel="alternate" hrefLang="x-default" href={alternates?.nb ?? canonicalUrl} />
+    {alternates && <link rel="alternate" hrefLang="x-default" href={alternates.nb} />}
 
     {/* Without a card type, X renders a bare link with no image.
         property= matches the static shell so Helmet replaces it. */}

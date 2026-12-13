@@ -906,6 +906,23 @@ function main(): void {
     );
   }
 
+  // English search results. Not in the sitemap and noindex, but it must exist
+  // as a file or nginx answers the navbar's search with a 404.
+  write(
+    enOut("/search"),
+    renderBody(
+      renderHead(shell, {
+        title: "Search | Xala Technologies",
+        description: "Search Xala's products, services, case studies and pages.",
+        canonical: `${SITE_ORIGIN}/en/search`,
+        ogType: "website",
+        noIndex: true,
+        lang: "en",
+      }),
+      enPage("Search the site", "Products, services, case studies and pages."),
+    ),
+  );
+
   // Unknown paths return this file as HTTP 404. Writing the homepage shell
   // here is how first HTML advertised https://xala.no/ with the home title
   // and no noindex (XWEB-199).
