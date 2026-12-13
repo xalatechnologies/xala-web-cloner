@@ -1,15 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import * as ToastPrimitives from '@radix-ui/react-toast';
+import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { ToastClose } from '../toast';
+import { resolveCloseStates, type CloseVariant } from './toast-close-class-spec';
 
 /**
  * Toast close is a non-text control (WCAG 1.4.11). The icon and its focus ring
  * must hold ≥3:1 on the toast surface; we aim for 4.5:1 on the icon in dark.
- *
- * Colours come from design tokens in index.css, matching ToastClose utilities.
  */
 const indexCss = readFileSync(resolve(__dirname, '../../../index.css'), 'utf8');
-const toastSource = readFileSync(resolve(__dirname, '../toast.tsx'), 'utf8');
 
 type Hsl = [number, number, number];
 
@@ -61,82 +62,79 @@ function tokenRgb(theme: ThemeVars, name: string, alpha = 1, surface = 'backgrou
   return alpha >= 1 ? fg : over(fg, alpha, base);
 }
 
-/** Default toast: resting / hover icon on bg-background; focus ring on offset background. */
-const defaultCloseStates = (themeName: keyof typeof THEMES) => {
-  const isDark = themeName === 'dark';
-  return {
-    restingIcon: isDark
-      ? { fg: 'muted-foreground', alpha: 1 }
-      : { fg: 'foreground', alpha: 0.5 },
-    hoverIcon: { fg: 'foreground', alpha: 1 },
-    focusRing: { fg: 'ring', alpha: 1 },
-  };
-};
+function renderToastCloseClassName(variant: CloseVariant): string {
+  const groupClass = variant === 'destructive' ? 'group destructive' : 'group';
+  const { container } = render(
+    <ToastPrimitives.Provider>
+      <div className={groupClass}>
+        <ToastClose />
+      </div>
+    </ToastPrimitives.Provider>,
+  );
+  const button = container.querySelector('button[toast-close]');
+  if (!button) throw new Error('ToastClose button not rendered');
+  return button.className;
+}
 
-/** Destructive toast surface uses bg-destructive. */
-const destructiveCloseStates = (themeName: keyof typeof THEMES) => {
-  const isDark = themeName === 'dark';
-  return {
-    restingIcon: isDark
-      ? { fg: 'primary-foreground', alpha: 1 }
-      : { fg: 'destructive-foreground', alpha: 1 },
-    hoverIcon: isDark
-      ? { fg: 'primary-foreground', alpha: 1 }
-      : { fg: 'destructive-foreground', alpha: 1 },
-    focusRing: { fg: 'destructive-foreground', alpha: 1 },
-  };
-};
+const toastCloseClassName = renderToastCloseClassName('default');
+
+describe('ToastClose class contract', () => {
+  it('parses every theme/variant state from the rendered className', () => {
+    for (const theme of ['light', 'dark'] as const) {
+      for (const variant of ['default', 'destructive'] as const) {
+        expect(() => resolveCloseStates(toastCloseClassName, theme, variant)).not.toThrow();
+      }
+    }
+  });
+
+  it('fails when a required resting colour utility is removed', () => {
+    const stripped = toastCloseClassName
+      .replace('dark:text-muted-foreground', '')
+      .replace('text-foreground/50', '');
+    expect(() => resolveCloseStates(stripped, 'dark', 'default')).toThrow(/no text colour/);
+  });
+});
 
 describe.each(Object.keys(THEMES) as (keyof typeof THEMES)[])('ToastClose contrast (%s)', (themeName) => {
   const theme = THEMES[themeName];
 
+  const contrastIcon = (
+    variant: CloseVariant,
+    interaction: 'restingIcon' | 'hoverIcon',
+  ) => {
+    const states = resolveCloseStates(toastCloseClassName, themeName, variant);
+    const spec = states[interaction];
+    const surface = toRgb(theme[states.iconSurface]);
+    const icon = tokenRgb(theme, spec.token, spec.alpha, states.iconSurface);
+    return ratio(icon, surface);
+  };
+
   it('default variant icon meets non-text contrast on the toast surface', () => {
-    const states = defaultCloseStates(themeName);
-    const surface = toRgb(theme.background);
-    for (const state of [states.restingIcon, states.hoverIcon]) {
-      const icon = tokenRgb(theme, state.fg, state.alpha);
-      expect(ratio(icon, surface)).toBeGreaterThanOrEqual(3);
+    for (const interaction of ['restingIcon', 'hoverIcon'] as const) {
+      const value = contrastIcon('default', interaction);
+      expect(value).toBeGreaterThanOrEqual(3);
       if (themeName === 'dark') {
-        expect(ratio(icon, surface)).toBeGreaterThanOrEqual(4.5);
+        expect(value).toBeGreaterThanOrEqual(4.5);
       }
     }
   });
 
   it('default variant focus ring meets non-text contrast', () => {
-    const { focusRing } = defaultCloseStates(themeName);
-    const offset = toRgb(theme.background);
-    const ring = tokenRgb(theme, focusRing.fg, focusRing.alpha);
+    const states = resolveCloseStates(toastCloseClassName, themeName, 'default');
+    const offset = toRgb(theme[states.focusRingOffsetSurface]);
+    const ring = tokenRgb(theme, states.focusRing.token, states.focusRing.alpha);
     expect(ratio(ring, offset)).toBeGreaterThanOrEqual(3);
   });
 
   it('destructive variant icon and focus ring meet non-text contrast', () => {
-    const states = destructiveCloseStates(themeName);
-    const surface = toRgb(theme.destructive);
-    for (const state of [states.restingIcon, states.hoverIcon]) {
-      const icon = tokenRgb(theme, state.fg, state.alpha);
+    const states = resolveCloseStates(toastCloseClassName, themeName, 'destructive');
+    const surface = toRgb(theme[states.iconSurface]);
+    for (const interaction of ['restingIcon', 'hoverIcon'] as const) {
+      const spec = states[interaction];
+      const icon = tokenRgb(theme, spec.token, spec.alpha);
       expect(ratio(icon, surface)).toBeGreaterThanOrEqual(3);
     }
-    const ring = tokenRgb(theme, states.focusRing.fg, states.focusRing.alpha, 'destructive');
+    const ring = tokenRgb(theme, states.focusRing.token, states.focusRing.alpha);
     expect(ratio(ring, surface)).toBeGreaterThanOrEqual(3);
-  });
-});
-
-describe('ToastClose utilities', () => {
-  it('wires focus ring to semantic ring tokens', () => {
-    expect(toastSource).toMatch(/focus:ring-ring/);
-    expect(toastSource).toMatch(/focus:ring-offset-background/);
-    expect(toastSource).toMatch(/dark:text-muted-foreground/);
-    expect(toastSource).not.toMatch(/group-\[\.destructive\]:text-red-300/);
-  });
-});
-
-/** Documented baseline before the a11y fix (for PR reporting). */
-describe('ToastClose contrast regression baselines', () => {
-  it('records pre-fix dark default resting ratio (foreground/50 was too weak with currentColor focus ring)', () => {
-    const surface = toRgb(dark.background);
-    const beforeRest = over(toRgb(dark.foreground), 0.5, surface);
-    const afterRest = toRgb(dark['muted-foreground']);
-    expect(ratio(beforeRest, surface)).toBeLessThan(5.1);
-    expect(ratio(afterRest, surface)).toBeGreaterThanOrEqual(4.5);
   });
 });

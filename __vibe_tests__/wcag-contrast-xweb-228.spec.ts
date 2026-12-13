@@ -17,6 +17,43 @@ async function gotoThemed(page: import('@playwright/test').Page, theme: 'light' 
   await page.goto(path, { waitUntil: 'networkidle' });
 }
 
+async function fillKontaktForm(page: import('@playwright/test').Page) {
+  await page.getByLabel('Navn', { exact: false }).fill('Ola Nordmann');
+  await page.getByLabel('E-post', { exact: false }).fill('ola@example.com');
+  await page.getByLabel('Emne', { exact: false }).fill('Test');
+  await page.getByLabel('Melding', { exact: false }).fill('Lang nok melding for validering');
+}
+
+async function expectToastCloseContrast(
+  page: import('@playwright/test').Page,
+  theme: 'light' | 'dark',
+  variant: 'default' | 'destructive',
+) {
+  await gotoThemed(page, theme, '/kontakt');
+  if (variant === 'destructive') {
+    await page.route('**/api/contact', (route) => route.fulfill({ status: 500, body: 'fail' }));
+  } else {
+    await page.route('**/api/contact', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }),
+    );
+  }
+
+  await fillKontaktForm(page);
+  await page.getByRole('button', { name: /send/i }).click();
+
+  const toast =
+    variant === 'destructive'
+      ? page.locator('[data-state="open"].destructive').first()
+      : page.locator('[data-state="open"]:not(.destructive)').first();
+  await expect(toast).toBeVisible();
+  await toast.hover();
+
+  const close = toast.locator('button[toast-close]');
+  await expect(close).toBeVisible();
+  expect(await paintedTextContrast(page, close)).toBeGreaterThanOrEqual(3);
+  expect(await paintedFocusRingContrast(page, close)).toBeGreaterThanOrEqual(3);
+}
+
 test.describe('XWEB-228 contrast regressions (pixel-sampled)', () => {
   test('privacy cookies link in dark mode', async ({ page }) => {
     await gotoThemed(page, 'dark', '/privacy');
@@ -78,23 +115,19 @@ test.describe('XWEB-228 contrast regressions (pixel-sampled)', () => {
     expect(await paintedTextContrast(page, error)).toBeGreaterThanOrEqual(4.5);
   });
 
+  test('default toast close icon contrast in light', async ({ page }) => {
+    await expectToastCloseContrast(page, 'light', 'default');
+  });
+
+  test('default toast close icon contrast in dark', async ({ page }) => {
+    await expectToastCloseContrast(page, 'dark', 'default');
+  });
+
+  test('destructive toast close icon contrast in light', async ({ page }) => {
+    await expectToastCloseContrast(page, 'light', 'destructive');
+  });
+
   test('destructive toast close icon contrast in dark', async ({ page }) => {
-    await gotoThemed(page, 'dark', '/kontakt');
-    await page.route('**/api/contact', (route) => route.fulfill({ status: 500, body: 'fail' }));
-
-    await page.getByLabel('Navn', { exact: false }).fill('Ola Nordmann');
-    await page.getByLabel('E-post', { exact: false }).fill('ola@example.com');
-    await page.getByLabel('Emne', { exact: false }).fill('Test');
-    await page.getByLabel('Melding', { exact: false }).fill('Lang nok melding for validering');
-    await page.getByRole('button', { name: /send/i }).click();
-
-    const toast = page.locator('[data-state="open"].destructive').first();
-    await expect(toast).toBeVisible();
-    await toast.hover();
-
-    const close = toast.locator('button[toast-close]');
-    await expect(close).toBeVisible();
-    expect(await paintedTextContrast(page, close)).toBeGreaterThanOrEqual(3);
-    expect(await paintedFocusRingContrast(page, close)).toBeGreaterThanOrEqual(3);
+    await expectToastCloseContrast(page, 'dark', 'destructive');
   });
 });
