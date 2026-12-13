@@ -224,10 +224,6 @@ function HeroSection({ cs }: { cs: NonNullable<ReturnType<typeof caseStudyBySlug
             </h1>
             {cs.kortSvar && (
               <div id="kort-svar" className="mb-10 max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2 flex items-center gap-2">
-                  <span className="h-px w-6 bg-primary inline-block" />
-                  {t('caseStudy.sections.kortSvar.accent', 'Kort svar')}
-                </p>
                 <h2 className="text-2xl font-bold text-foreground tracking-tight leading-tight mb-4">
                   {t('caseStudy.sections.kortSvar.heading', 'Kort svar')}
                 </h2>
@@ -350,16 +346,21 @@ function HeroSection({ cs }: { cs: NonNullable<ReturnType<typeof caseStudyBySlug
               <MetaRow icon={<Building2 className="h-4 w-4" />} label={t('caseStudy.meta.client')} value={cs.client} />
               <div className="h-px bg-border" />
               {cs.sector && (
+                <MetaRow icon={<Layers className="h-4 w-4" />} label={t('caseStudy.meta.sector')} value={cs.sector} />
+              )}
+              {/* Sector and industry are often the same words; showing both is
+                  two rows saying one thing. Each row after the first carries
+                  its own divider, so hiding one never leaves a double line. */}
+              {cs.industry?.trim().toLowerCase() !== cs.sector?.trim().toLowerCase() && (
                 <>
-                  <MetaRow icon={<Layers className="h-4 w-4" />} label={t('caseStudy.meta.sector')} value={cs.sector} />
-                  <div className="h-px bg-border" />
+                  {cs.sector && <div className="h-px bg-border" />}
+                  <MetaRow
+                    icon={<Layers className="h-4 w-4" />}
+                    label={t('caseStudy.meta.industry')}
+                    value={cs.industry}
+                  />
                 </>
               )}
-              <MetaRow
-                icon={<Layers className="h-4 w-4" />}
-                label={t('caseStudy.meta.industry')}
-                value={cs.industry}
-              />
               {cs.deliveryModel && (
                 <>
                   <div className="h-px bg-border" />
