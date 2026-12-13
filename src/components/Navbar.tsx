@@ -126,14 +126,14 @@ const Navbar = () => {
             never loud. Anchors the bar to the top of the viewport. */}
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
-        <div className="mx-auto w-full max-w-[1440px] px-6 lg:px-10">
-          <div className="flex items-center justify-between gap-6">
-            <Link to="/" className={`flex-shrink-0 group rounded-md ${FOCUS}`} aria-label="Xala Technologies">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="flex min-w-0 items-center justify-between gap-2 sm:gap-4 lg:gap-6">
+            <Link to="/" className={`min-w-0 shrink group rounded-md ${FOCUS}`} aria-label="Xala Technologies">
               <img
                 src={logoSrc}
                 alt="Xala Technologies"
-                className={`w-auto transition-all duration-500 group-hover:brightness-110 ${
-                  scrolled ? 'h-11' : 'h-14'
+                className={`h-auto w-auto max-w-full transition-all duration-500 group-hover:brightness-110 ${
+                  scrolled ? 'h-9 sm:h-11' : 'h-10 sm:h-14'
                 }`}
               />
             </Link>
@@ -168,7 +168,7 @@ const Navbar = () => {
             </div>
 
             {/* Right: search + controls + CTA */}
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               {!onSearchPage && searchForm('nav-sok', 'relative hidden xl:block w-52', isEnglish ? 'Search the site in the navigation' : SEARCH_LABEL, isEnglish ? 'Search the site' : SEARCH_PLACEHOLDER)}
 
               {/* lg to xl: the field no longer fits beside the links, so
