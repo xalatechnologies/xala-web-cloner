@@ -62,7 +62,7 @@ export default function ArticleToc({
   if (headings.length < 2) return null;
 
   return (
-    <nav aria-label={label}>
+    <nav aria-label={label} data-article-toc>
       <p className="mb-4 eyebrow">{label}</p>
       <ul className="flex flex-col border-l border-border">
         {headings.map((heading) => {

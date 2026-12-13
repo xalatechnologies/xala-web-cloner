@@ -67,7 +67,7 @@ test('blog TOC and breadcrumb links are ≥44 on coarse', async ({ page }) => {
   await page.goto(BLOG_POST);
   await expectCoarsePointer(page);
 
-  const tocLink = page.locator('nav[aria-label="I denne artikkelen"] a').first();
+  const tocLink = page.locator('nav[data-article-toc] a').first();
   await expect(tocLink).toBeVisible();
   await expectMinTouchBox(tocLink, 'TOC link');
 

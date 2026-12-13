@@ -68,7 +68,7 @@
     min-width: var(--vl-control-comfortable);
   }
 
-  nav[aria-label='I denne artikkelen'] a:not([data-compact]) {
+  nav[data-article-toc] a:not([data-compact]) {
     display: flex;
     align-items: center;
     min-height: var(--vl-control-comfortable);

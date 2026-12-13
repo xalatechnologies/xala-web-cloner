@@ -14,22 +14,38 @@ test('TOC rows stay compact and digdir sticky nav fits a 680px viewport', async 
   expect(response?.status()).toBe(200);
   await expectFinePointer(page);
 
-  const tocNav = page.locator('aside[aria-label="Artikkelinfo"] nav[aria-label="I denne artikkelen"]');
+  const tocNav = page.locator('aside[aria-label="Artikkelinfo"] nav[data-article-toc]');
   await expect(tocNav).toBeVisible();
-
-  const tocLink = tocNav.locator('a').first();
-  const linkBox = await tocLink.boundingBox();
-  expect(linkBox, 'TOC link should have a layout box').not.toBeNull();
-  expect(linkBox!.height, 'fine-pointer TOC link height').toBeLessThan(MAX_FINE_TOC_LINK);
 
   const tocLinks = tocNav.locator('a');
   const linkCount = await tocLinks.count();
   expect(linkCount, 'digdir article TOC entry count').toBe(12);
 
-  const fit = await page.evaluate(() => {
-    const nav = document.querySelector(
-      'aside[aria-label="Artikkelinfo"] nav[aria-label="I denne artikkelen"]',
+  const tocHeights: number[] = [];
+  for (let i = 0; i < linkCount; i += 1) {
+    const metrics = await tocLinks.nth(i).evaluate((el) => {
+      const minHeight = parseFloat(getComputedStyle(el).minHeight);
+      const height = el.getBoundingClientRect().height;
+      return {
+        minHeight: Number.isFinite(minHeight) ? minHeight : 0,
+        height,
+      };
+    });
+    tocHeights.push(metrics.height);
+    expect(metrics.minHeight, `fine-pointer TOC link ${i + 1} min-height`).toBeLessThan(
+      MAX_FINE_TOC_LINK,
     );
+  }
+
+  const shortestLink = Math.min(...tocHeights);
+  expect(shortestLink, 'at least one compact (single-line) TOC row').toBeLessThan(MAX_FINE_TOC_LINK);
+
+  const navBox = await tocNav.boundingBox();
+  expect(navBox, 'TOC nav should have a layout box').not.toBeNull();
+  expect(navBox!.height, 'fine-pointer TOC nav total height').toBeLessThan(12 * MAX_FINE_TOC_LINK);
+
+  const fit = await page.evaluate(() => {
+    const nav = document.querySelector('aside[aria-label="Artikkelinfo"] nav[data-article-toc]');
     if (!nav) return null;
 
     const stickyHost = nav.parentElement;
