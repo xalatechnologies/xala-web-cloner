@@ -129,24 +129,80 @@ canvas {
     --card-foreground: 0 0% 0%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 0%;
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 25%;
+    --muted: 0 0% 100%;
+    --muted-foreground: 0 0% 20%;
+    --surface: 0 0% 100%;
     --border: 0 0% 70%;
     --border-strong: 0 0% 40%;
     --elevated: 0 0% 100%;
+    --primary: 0 0% 15%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 0% 25%;
+    --destructive-foreground: 0 0% 100%;
     --shadow-sm: none;
     --shadow-md: none;
     --shadow-lg: none;
+    --hero-gradient: none;
+    --highlight-gradient: none;
+    --footer-gradient: none;
   }
 
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: economy;
+    print-color-adjust: economy;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  img,
+  picture,
+  video,
+  svg,
+  canvas {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
   body {
-    background: #fff;
-    color: #000;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Drop decorative section washes and gradients; keep figures and photos.
+     Gradient-filled text uses background-image as the glyph fill — give it a
+     solid ink colour instead of stripping it to transparent. */
+  .bg-clip-text,
+  .gradient-text {
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+    background: none !important;
+    background-image: none !important;
+  }
+
+  *:not(img):not(picture):not(video):not(svg):not(canvas):not(.bg-clip-text):not(
+      .gradient-text
+    ) {
+    background-image: none !important;
   }
 
   nav,
   footer,
-  [data-print-hidden] {
+  [data-print-hidden],
+  [data-sonner-toaster],
+  [data-radix-toast-viewport],
+  [data-radix-dialog-overlay],
+  [role="alertdialog"],
+  .toaster,
+  /* Viewport-fixed chrome: cookie banner, loaders, chat/fab, mobile drawer */
+  .fixed.inset-0,
+  .fixed.bottom-0 {
     display: none !important;
   }
 
