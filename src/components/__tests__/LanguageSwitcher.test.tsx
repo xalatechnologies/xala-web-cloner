@@ -26,4 +26,14 @@ describe('LanguageSwitcher search targets (XWEB-226 follow-up)', () => {
     renderAt('/en/search');
     expect(screen.getByRole('link', { name: 'Norsk' })).toHaveAttribute('href', '/blogg');
   });
+
+  it('sends English visitors on legacy /search to plain /en', () => {
+    renderAt('/search');
+    expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en');
+  });
+
+  it('does not carry ?q= to /en from legacy /search', () => {
+    renderAt('/search', '?q=licensing');
+    expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en');
+  });
 });

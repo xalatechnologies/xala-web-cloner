@@ -3,12 +3,16 @@ import { hasEnglishTwin, localeFromPath, stripLocale, switchLocalePath } from '@
 import type { SiteLocale } from '@/lib/locale-path';
 
 /**
- * Where a language link goes. Removed /search twins send Norwegian visitors to
- * /blogg; Norwegian-only pages send English visitors to the English home.
+ * Where a language link goes. Legacy /search URLs are gone: Norwegian visitors
+ * go to /blogg, English visitors to plain /en (never /en/search).
  */
 function targetFor(pathname: string, locale: SiteLocale): string {
   const bare = stripLocale(pathname);
-  if (bare === '/search') return locale === 'no' ? '/blogg' : pathname;
+  if (bare === '/search') {
+    if (locale === 'no') return '/blogg';
+    if (localeFromPath(pathname) === 'en') return pathname;
+    return '/en';
+  }
   if (hasEnglishTwin(pathname)) return switchLocalePath(pathname, locale);
   return locale === 'en' ? '/en' : pathname;
 }
@@ -35,7 +39,9 @@ const LanguageSwitcher = ({ className = '' }: { className?: string }) => {
         const active = locale === current;
         const target = targetFor(pathname, locale);
         const carried =
-          active ? search : barePath === '/search' && query ? `?q=${encodeURIComponent(query)}` : '';
+          active ? search : barePath === '/search' && locale === 'no' && query
+            ? `?q=${encodeURIComponent(query)}`
+            : '';
         return (
           <Link
             key={locale}
