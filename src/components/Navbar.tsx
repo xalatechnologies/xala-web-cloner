@@ -107,7 +107,12 @@ const Navbar = () => {
     </form>
   );
 
-  const isActive = (href: string) => location.pathname === href;
+  // A section stays lit on its detail pages (/produkter/x lights Produkter),
+  // and in English (/en/tjenester lights Tjenester).
+  const here = stripLocale(location.pathname);
+  const isActive = (href: string) =>
+    href === '/' ? here === '/' : here === href || here.startsWith(`${href}/`);
+  const searchHref = isEnglish ? '/search' : '/blogg';
   return (
     <>
       <nav
@@ -134,14 +139,14 @@ const Navbar = () => {
             </Link>
 
             {/* Centre: nav links */}
-            <div className="hidden lg:flex items-center justify-center flex-1">
-              <div className="flex items-center gap-1">
+            <div className="hidden lg:flex items-center justify-center flex-1 min-w-0">
+              <div className="flex items-center gap-0.5 xl:gap-1">
                 {navItems.map((item) => (
                   <Link
                     key={item.id}
                     to={item.href}
                     aria-current={isActive(item.href) ? 'page' : undefined}
-                    className={`group relative px-4 py-2.5 text-[13px] font-semibold uppercase tracking-[0.14em] rounded-md transition-colors duration-200 ${FOCUS} ${
+                    className={`group relative whitespace-nowrap px-3 xl:px-4 py-2.5 text-[13px] font-semibold uppercase tracking-[0.12em] rounded-md transition-colors duration-200 ${FOCUS} ${
                       isActive(item.href)
                         ? 'text-foreground'
                         : 'text-muted-foreground hover:text-foreground'
@@ -153,7 +158,7 @@ const Navbar = () => {
                         the same as every other hover on the page. */}
                     <span
                       aria-hidden
-                      className={`absolute bottom-1 left-4 right-4 h-[2px] origin-left bg-primary transition-transform duration-300 ease-out ${
+                      className={`absolute bottom-1 left-3 right-3 xl:left-4 xl:right-4 h-[2px] origin-left bg-primary transition-transform duration-300 ease-out ${
                         isActive(item.href) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                       }`}
                     />
@@ -164,7 +169,19 @@ const Navbar = () => {
 
             {/* Right: search + controls + CTA */}
             <div className="flex items-center gap-2">
-              {!onSearchPage && searchForm('nav-sok', 'relative hidden md:block w-44 lg:w-52', isEnglish ? 'Search the site in the navigation' : SEARCH_LABEL, isEnglish ? 'Search the site' : SEARCH_PLACEHOLDER)}
+              {!onSearchPage && searchForm('nav-sok', 'relative hidden xl:block w-52', isEnglish ? 'Search the site in the navigation' : SEARCH_LABEL, isEnglish ? 'Search the site' : SEARCH_PLACEHOLDER)}
+
+              {/* lg to xl: the field no longer fits beside the links, so
+                  search collapses to an icon that opens the results page. */}
+              {!onSearchPage && (
+                <Link
+                  to={searchHref}
+                  aria-label={isEnglish ? 'Search the site' : 'Søk på nettstedet'}
+                  className={`hidden lg:inline-flex xl:hidden items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
+                >
+                  <Search aria-hidden className="h-4 w-4" />
+                </Link>
+              )}
 
               <LanguageSwitcher />
 
@@ -179,7 +196,7 @@ const Navbar = () => {
               {contactItem && (
                 <Link
                   to={contactItem.href}
-                  className={`group hidden lg:inline-flex items-center gap-2 ml-1 px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.1em] rounded-lg bg-primary text-primary-foreground transition-all duration-200 hover:shadow-[0_0_28px_hsl(var(--primary)/0.35)] ${FOCUS}`}
+                  className={`group hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-2 ml-1 px-4 xl:px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.1em] rounded-lg bg-primary text-primary-foreground transition-all duration-200 hover:shadow-[0_0_28px_hsl(var(--primary)/0.35)] ${FOCUS}`}
                 >
                   {contactItem.name}
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -233,6 +250,7 @@ const Navbar = () => {
                 <Link
                   key={item.id}
                   to={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
                   className={`group flex items-baseline gap-4 py-3 border-b border-border/40 transition-colors ${FOCUS} ${
                     isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
                   }`}
