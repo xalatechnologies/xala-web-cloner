@@ -383,9 +383,11 @@ const Navbar = () => {
                 ref={menuButtonRef}
                 type="button"
                 onClick={toggleMenu}
-                aria-label={isOpen ? t('nav.closeMenu', 'Lukk meny') : t('nav.openMenu', 'Åpne meny')}
+                aria-label={t('nav.openMenu', 'Åpne meny')}
                 aria-expanded={isOpen}
                 aria-controls={MOBILE_DRAWER_ID}
+                aria-hidden={isOpen}
+                tabIndex={isOpen ? -1 : undefined}
                 className={`lg:hidden ${isOpen ? 'hidden' : 'inline-flex'} items-center justify-center min-h-11 min-w-11 rounded-md text-foreground hover:bg-accent transition-colors ${FOCUS}`}
               >
                 <Menu className="w-6 h-6" />
@@ -407,7 +409,7 @@ const Navbar = () => {
 
       {/* Mobile drawer */}
       {isOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-[60] lg:hidden">
           <div
             className="absolute inset-0 bg-background/95 backdrop-blur-xl"
             onClick={closeMenu}
@@ -419,11 +421,12 @@ const Navbar = () => {
             role="dialog"
             aria-modal="true"
             aria-label={isEnglish ? 'Mobile menu' : 'Mobilmeny'}
-            className="relative z-10 flex flex-col h-full"
+            className="relative z-10 flex h-full min-h-0 flex-col"
           >
-            <div className="flex items-center justify-end gap-2 px-6 py-6">
+            <div className="flex shrink-0 items-center justify-end gap-2 px-6 pb-2 pt-[max(1rem,env(safe-area-inset-top))]">
               <button
                 type="button"
+                data-testid="nav-drawer-close"
                 onClick={closeMenu}
                 className={`inline-flex items-center justify-center min-h-11 min-w-11 rounded-md text-foreground hover:bg-accent transition-colors ${FOCUS}`}
                 aria-label={t('nav.closeMenu', 'Lukk meny')}
@@ -432,7 +435,7 @@ const Navbar = () => {
               </button>
             </div>
 
-            <div className="flex-1 flex flex-col justify-center px-8">
+            <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-8">
               <p className="mb-8 eyebrow">
                 Xala Technologies
               </p>
@@ -464,7 +467,7 @@ const Navbar = () => {
               ))}
             </div>
 
-            <div className="px-8 pb-10 space-y-4">
+            <div className="shrink-0 px-8 pb-10 space-y-4">
               {contactItem && (
                 <Link
                   to={contactItem.href}
