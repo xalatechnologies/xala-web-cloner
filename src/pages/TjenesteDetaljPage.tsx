@@ -17,6 +17,7 @@ import { allPosts } from '@/lib/blog';
 import { findPost } from '@/lib/blog/posts';
 import { BLOG_PATH, ORG_ID, SITE_ORIGIN } from '@/lib/blog/seo';
 import { HubRichInline } from '@/components/tjenester/HubRichInline';
+import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 
 type Language = 'no' | 'en' | 'ar';
 
@@ -368,7 +369,7 @@ export default function TjenesteDetaljPage() {
                         aria-hidden="true"
                       />
                       <span lang="nb" data-lang-exempt className="underline-offset-4 group-hover:underline">{post.title}</span>
-                      {language === 'en' && <span className="text-xs text-muted-foreground">(in Norwegian)</span>}
+                      {language === 'en' && <InNorwegianLabel />}
                     </Link>
                   </li>
                 ))}

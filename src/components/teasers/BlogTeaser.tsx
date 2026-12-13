@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { Section } from '@/components/ui/section';
 import PostCard from '@/components/blog/PostCard';
+import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { allPosts } from '@/lib/blog';
 import { publishedPosts } from '@/lib/blog/posts';
 
@@ -77,7 +78,7 @@ export default function BlogTeaser() {
         }`}
       >
         {posts.map((post) => (
-          <PostCard key={`${post.lang}/${post.slug}`} post={post} />
+          <PostCard key={`${post.lang}/${post.slug}`} post={post} labelNorwegianOnly={lang === 'en'} />
         ))}
       </div>
 
@@ -86,8 +87,15 @@ export default function BlogTeaser() {
           to="/blogg"
           className="group inline-flex items-center gap-2 rounded-xl border border-border bg-card px-8 py-4 text-sm font-semibold uppercase tracking-[0.1em] text-foreground transition-all duration-200 hover:border-primary/50 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          {t('teasers.blog.viewAll', 'Se alle fagartikler')}
-          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          <span className="inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            {t('teasers.blog.viewAll', 'Se alle fagartikler')}
+            {lang === 'en' ? (
+              <span className="normal-case tracking-normal">
+                <InNorwegianLabel />
+              </span>
+            ) : null}
+          </span>
+          <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
         </Link>
       </div>
     </Section>

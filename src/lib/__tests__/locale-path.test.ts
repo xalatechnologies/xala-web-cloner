@@ -50,4 +50,8 @@ describe('route rules with /en', () => {
     expect(alternatesFor('/en/om-oss')).toEqual({ nb: 'https://xala.no/om-oss', en: 'https://xala.no/en/om-oss' });
     expect(alternatesFor('/blogg/x')).toEqual({ nb: 'https://xala.no/blogg/x' });
   });
+
+  it('treats removed /en/search like any unknown English path', () => {
+    expect(resolveRoute('/en/search').pageId).toBe('notFound');
+  });
 });

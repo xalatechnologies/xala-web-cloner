@@ -45,8 +45,6 @@ export const ROUTE_RULES: RouteRule[] = [
   { pattern: /^\/karriere\/?$/, pageId: 'careers' },
   { pattern: /^\/blogg\/?$/, pageId: 'blog', selfManaged: true },
   { pattern: /^\/blogg\/[^/]+\/?$/, pageId: 'blogPost', ogType: 'article', selfManaged: true },
-  // English site search: results, not content. The page sets its own noindex.
-  { pattern: /^\/search\/?$/, pageId: 'blog', noIndex: true, selfManaged: true },
   { pattern: /^\/privacy\/?$/, pageId: 'privacy' },
   // Alias: same copy as /privacy, but canonicalFor rewrites the URL.
   { pattern: /^\/personvern\/?$/, pageId: 'privacy' },
@@ -91,8 +89,6 @@ export function canonicalFor(pathname: string): string {
  * English twin exists (the blog). Never advertises a language that is absent.
  */
 export function alternatesFor(pathname: string): { nb: string; en?: string } | undefined {
-  // English-only search results: no Norwegian twin to point at, and noindex anyway.
-  if (/^\/search\/?$/.test(stripLocale(pathname))) return undefined;
   const bare = canonicalFor(stripLocale(pathname)).slice(SITE_ORIGIN.length) || '/';
   const nb = canonicalFor(bare);
   return hasEnglishTwin(bare) ? { nb, en: canonicalFor(switchLocalePath(bare, 'en')) } : { nb };
