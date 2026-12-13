@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import * as chunkReload from '@/lib/chunk-reload';
 import RouteErrorBoundary, { RELOAD_KEY } from '../RouteErrorBoundary';
 
 /**
@@ -65,7 +66,8 @@ describe('RouteErrorBoundary', () => {
       )
     ).not.toThrow();
 
-    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Laster siden' })).toBeInTheDocument();
+    expect(screen.queryByText('Ops!')).not.toBeInTheDocument();
   });
 
   it('reloads the document once for a chunk a deploy has replaced', () => {
@@ -76,11 +78,11 @@ describe('RouteErrorBoundary', () => {
     );
 
     expect(reload).toHaveBeenCalledTimes(1);
-    expect(window.sessionStorage.getItem(RELOAD_KEY)).toBe('1');
+    expect(Number(window.sessionStorage.getItem(RELOAD_KEY))).not.toBeNaN();
   });
 
   it('does not reload a second time, so a chunk that is truly gone cannot loop', () => {
-    window.sessionStorage.setItem(RELOAD_KEY, '1');
+    window.sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
 
     render(
       <RouteErrorBoundary>
@@ -89,7 +91,21 @@ describe('RouteErrorBoundary', () => {
     );
 
     expect(reload).not.toHaveBeenCalled();
-    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Ops!');
+    expect(screen.queryByRole('status', { name: 'Laster siden' })).not.toBeInTheDocument();
+  });
+
+  it('falls back to Ops when reload is refused while recovering', () => {
+    vi.spyOn(chunkReload, 'tryReloadForStaleChunk').mockReturnValue(false);
+
+    render(
+      <RouteErrorBoundary>
+        <Boom message={CHUNK_ERROR} />
+      </RouteErrorBoundary>
+    );
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Ops!');
+    expect(screen.queryByRole('status', { name: 'Laster siden' })).not.toBeInTheDocument();
   });
 
   it('shows a page with somewhere to go for any other error', () => {

@@ -48,7 +48,7 @@
         },
         "work-process": {
             "id": "work-process-no",
-            "title": "Fem etapper",
+            "title": "Seks etapper",
             "description": "Hver etappe avsluttes med noe dere kan se på og ta stilling til, ikke en statusrapport."
         },
         "teams": {
@@ -114,7 +114,7 @@
         },
         "work-process": {
             "id": "work-process-en",
-            "title": "Five stages",
+            "title": "Six stages",
             "description": "Each stage ends with something you can look at and decide on, not a status report."
         },
         "teams": {
@@ -180,7 +180,7 @@
         },
         "work-process": {
             "id": "work-process-ar",
-            "title": "خمس مراحل",
+            "title": "ست مراحل",
             "description": "تنتهي كل مرحلة بشيء يمكنكم الاطلاع عليه واتخاذ قرار بشأنه، لا بتقرير حالة."
         },
         "teams": {

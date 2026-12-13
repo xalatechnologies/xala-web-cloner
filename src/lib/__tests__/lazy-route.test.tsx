@@ -3,7 +3,8 @@ import { resolve } from 'node:path';
 import { Component, Suspense, type ReactNode } from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { clearReloadFlag, lazyRoute } from '../lazy-route';
+import { clearChunkReloadFlag } from '../chunk-reload';
+import { lazyRoute } from '../lazy-route';
 
 /**
  * Guards the recovery path for a code-split route whose chunk is gone.
@@ -19,7 +20,7 @@ import { clearReloadFlag, lazyRoute } from '../lazy-route';
 const reload = vi.fn();
 
 beforeEach(() => {
-  clearReloadFlag();
+  clearChunkReloadFlag();
   reload.mockClear();
   Object.defineProperty(window, 'location', {
     configurable: true,
@@ -28,7 +29,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  clearReloadFlag();
+  clearChunkReloadFlag();
 });
 
 /** What a 404 on a chunk actually throws in the browser. */

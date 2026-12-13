@@ -22,7 +22,7 @@ export default function ContactTeaser() {
   const { t } = useTranslation();
 
   return (
-    <Section tone="default" size="md" labelledBy="contact-teaser-heading">
+    <Section tone="default" size="md" pageTail labelledBy="contact-teaser-heading">
       <div className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-14 md:px-16 md:py-20">
         {/* A single warm wash in the corner, so the card has depth without
             becoming a coloured panel. */}

@@ -71,7 +71,7 @@ export const TJENESTER_HUB_NEXT_STEPS = [
     titleKey: "servicesPage.next.process.title",
     blurbKey: "servicesPage.next.process.blurb",
     fallbackTitle: "Slik vi jobber",
-    fallbackBlurb: "Fem etapper, og hva hver av dem gir dere.",
+    fallbackBlurb: "Seks etapper, og hva hver av dem gir dere.",
   },
   {
     to: "/caser",

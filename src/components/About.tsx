@@ -3,6 +3,7 @@ import { useSection } from '@/hooks/use-section';
 import AboutFeatureCard from './about/AboutFeatureCard';
 import { useAboutFeatures } from '@/hooks/use-about-features';
 import { Skeleton } from './ui/skeleton';
+import { COMPANY_ORG_NUMBER } from '@/lib/companyIdentity';
 
 interface AboutProps {
   /**
@@ -31,7 +32,7 @@ interface AboutProps {
  */
 const FACTS = [
   { key: 'about.facts.founded', value: '2018', fallback: 'Etablert' },
-  { key: 'about.facts.orgnr', value: '920 972 454', fallback: 'Organisasjonsnummer' },
+  { key: 'about.facts.orgnr', value: COMPANY_ORG_NUMBER, fallback: 'Organisasjonsnummer' },
   { key: 'about.facts.location', value: 'Billingstad, Asker', fallback: 'Hovedkontor' },
   { key: 'about.facts.certification', value: 'ISO 27001', fallback: 'Sertifisering' },
 ] as const;

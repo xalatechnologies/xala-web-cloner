@@ -26,7 +26,7 @@ export default function NotFound() {
       <Navbar />
 
       <main id="main" className="flex flex-1 items-center justify-center px-4 pb-16 pt-32">
-        <div className="space-y-8 text-center">
+        <div className="space-y-8 text-center" data-print-page-tail>
           <h1 className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-9xl font-bold text-transparent">
             404
           </h1>
