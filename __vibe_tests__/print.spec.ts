@@ -399,37 +399,53 @@ test('external link URL suffix wraps within a few lines in print', async ({ page
   expect(layout.linkHeight / layout.lineHeight).toBeLessThan(3);
 });
 
-for (const { path, label } of [
-  { path: '/', label: 'homepage' },
-  { path: '/en', label: 'English homepage' },
-  { path: '/blogg/ki-pa-gamle-vaner-holder-ikke', label: 'blog post' },
-] as const) {
-  for (const { format, label: formatLabel } of PRINT_FORMATS) {
-    test(`${label} ${formatLabel} PDF has no blank or company-only pages (${path})`, async ({
-      page,
-    }) => {
-      await withConsent(page);
-      await page.goto(path);
-      await page.waitForSelector('[data-print-company]', { state: 'attached', timeout: 15_000 });
-      await emulatePrint(page);
+const PDF_SPARSE_ROUTES = [
+  { path: '/', label: 'homepage', themes: ['light', 'dark'] as const },
+  { path: '/en', label: 'English homepage', themes: ['light'] as const },
+  { path: '/blogg/ki-pa-gamle-vaner-holder-ikke', label: 'blog post', themes: ['light', 'dark'] as const },
+  { path: '/kontakt', label: 'kontakt', themes: ['light'] as const },
+  { path: '/tjenester/integrasjoner', label: 'service integrasjoner', themes: ['light'] as const },
+  { path: '/this-route-does-not-exist', label: '404', themes: ['light'] as const },
+] as const;
 
-      const layoutHeight = await page.evaluate(() => document.documentElement.scrollHeight);
-      expect(
-        layoutHeight,
-        'viewport-height wrappers must not inflate print document height',
-      ).toBeLessThan(15_000);
+async function expectNoSparsePdfPages(
+  page: import('@playwright/test').Page,
+  path: string,
+  format: 'A4' | 'Letter',
+) {
+  const layoutHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  expect(
+    layoutHeight,
+    'viewport-height wrappers must not inflate print document height',
+  ).toBeLessThan(10_000);
 
-      const pdf = await page.pdf({ format, printBackground: true });
-      const { pageCount, texts, blanks } = await analyzePdfPages(pdf, ORGANIZATION);
+  const pdf = await page.pdf({ format, printBackground: true });
+  const { pageCount, texts, blanks } = await analyzePdfPages(pdf);
 
-      expect(texts.length, `text layer should cover all ${pageCount} pages`).toBe(pageCount);
-      expect(
-        blanks,
-        `blank or company-only pages: ${blanks
-          .map((b) => `#${b.index} «${b.text.slice(0, 80)}»`)
-          .join('; ')}`,
-      ).toEqual([]);
-    });
+  expect(texts.length, `text layer should cover all ${pageCount} pages`).toBe(pageCount);
+  expect(
+    blanks,
+    `sparse or blank pages on ${path} (${format}): ${blanks
+      .map((b) => `#${b.index} «${b.text.slice(0, 80)}»`)
+      .join('; ')}`,
+  ).toEqual([]);
+}
+
+for (const { path, label, themes } of PDF_SPARSE_ROUTES) {
+  for (const theme of themes) {
+    for (const { format, label: formatLabel } of PRINT_FORMATS) {
+      test(`${label} ${formatLabel} PDF has no sparse trailing pages (${path}, ${theme})`, async ({
+        page,
+      }) => {
+        await withTheme(page, theme);
+        await withConsent(page);
+        await page.goto(path);
+        if (theme === 'dark') await page.reload();
+        await page.waitForSelector('[data-print-company]', { state: 'attached', timeout: 15_000 });
+        await emulatePrint(page);
+        await expectNoSparsePdfPages(page, path, format);
+      });
+    }
   }
 }
 

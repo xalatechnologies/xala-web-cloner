@@ -87,7 +87,12 @@ export function PageCTA({
   const { t } = useTranslation();
 
   return (
-    <section aria-labelledby={id} className="border-t border-border bg-muted/40 py-14 md:py-20">
+    <section
+      aria-labelledby={id}
+      data-print-page-tail
+      data-print-company-group
+      className="border-t border-border bg-muted/40 py-14 md:py-20"
+    >
       <div className="container mx-auto grid gap-8 px-4 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
           <p className="eyebrow">

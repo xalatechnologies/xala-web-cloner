@@ -237,25 +237,109 @@ canvas {
     flex: none !important;
   }
 
-  /* Scroll-reveal and motion keep opacity 0 in print but still reserve height. */
-  main section {
+  /* Scroll-reveal sections and hero motion, not hover-only chrome. */
+  main section[data-scroll-reveal] {
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;
     filter: none !important;
   }
 
-  main section * {
+  #home[data-scroll-reveal] .relative.z-10,
+  #home[data-scroll-reveal] .relative.z-10 * {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
   }
 
+  main svg.opacity-0,
+  main [class*="group-hover:opacity"].absolute,
+  main .absolute.inset-0.scale-150.rounded-xl,
+  #contact .absolute.inset-0.overflow-hidden {
+    display: none !important;
+  }
+
+  main section.relative.overflow-hidden {
+    overflow: visible !important;
+  }
+
+  main section {
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
+  }
+
+  #home {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  [data-print-page-tail] {
+    padding-bottom: 0.25rem !important;
+  }
+
+  [data-print-company-group] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  [data-print-page-tail] .grid.md\:grid-cols-3 {
+    display: none !important;
+  }
+
+  [data-print-page-tail] .rounded-3xl {
+    padding: 0.75rem 1rem !important;
+  }
+
+  [data-print-page-tail] .mt-12,
+  [data-print-page-tail] .mt-10 {
+    margin-top: 0.5rem !important;
+  }
+
+  [data-print-page-tail] .md\:py-20,
+  [data-print-page-tail] .py-14 {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
   [data-print-company] {
     break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 !important;
+    padding-top: 0.25rem !important;
+    color: #333 !important;
+  }
+
+  [data-print-page-tail] [data-print-company] {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  main > [data-print-company] {
     break-before: avoid;
     page-break-before: avoid;
-    color: #333 !important;
+  }
+
+  #contact {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+
+  #contact .flex-1.min-w-0 {
+    display: none !important;
+  }
+
+  main[class*='pt-20'] {
+    padding-top: 0.5rem !important;
+  }
+
+  main.flex.items-center.justify-center {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    padding-top: 2rem !important;
+  }
+
+  main article .lg\:grid-cols-\[minmax\(0\,1fr\)_18rem\] {
+    display: block !important;
   }
 
   a.bg-primary.text-primary-foreground,
@@ -293,9 +377,6 @@ canvas {
     white-space: normal;
   }
 
-  h1,
-  h2,
-  h3,
   table,
   figure {
     break-inside: avoid;

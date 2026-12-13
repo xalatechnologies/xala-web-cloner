@@ -100,6 +100,7 @@ export default function VideoHero({ videoSrc = '/videos/xala.mp4', poster = '/he
      */
     <section
       id="home"
+      data-scroll-reveal
       className="relative min-h-[88vh] flex items-center justify-center overflow-hidden pt-32 pb-20"
     >
       {/* Background */}

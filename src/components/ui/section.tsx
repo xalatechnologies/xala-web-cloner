@@ -39,6 +39,8 @@ interface SectionProps {
   styled?: boolean;
   /** Fade-and-rise on scroll. Disabled automatically for reduced motion. */
   reveal?: boolean;
+  /** Keep the legal print line on the same sheet as this section’s closing CTA. */
+  pageTail?: boolean;
   className?: string;
   /** id of the heading that names this section, for screen readers. */
   labelledBy?: string;
@@ -57,6 +59,7 @@ export const Section = ({
   size = 'md',
   styled = false,
   reveal = true,
+  pageTail = false,
   className,
   labelledBy,
   container = true,
@@ -68,6 +71,8 @@ export const Section = ({
     <section
       ref={ref}
       id={id}
+      data-print-page-tail={pageTail ? true : undefined}
+      data-scroll-reveal={animate ? '' : undefined}
       aria-labelledby={labelledBy}
       className={cn(
         'relative overflow-hidden',
