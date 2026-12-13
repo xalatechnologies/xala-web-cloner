@@ -284,6 +284,7 @@
     }
   },
   "contact": {
+    "eyebrow": "Contact",
     "title": "Contact Us",
     "subtitle": "We would love to hear from you",
     "form": {

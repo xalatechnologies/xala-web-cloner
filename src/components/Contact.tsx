@@ -14,18 +14,19 @@ const Contact = () => {
   // transparent, so they are dropped rather than re-coloured.
   return (
     <>
-      <section id="contact" className="relative py-24 overflow-hidden bg-background hero-gradient">
+      <section id="contact" className="relative pb-24 pt-14 md:pt-20 overflow-hidden bg-background hero-gradient">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -left-1/4 -top-1/4 w-1/2 h-1/2 bg-primary/10 rounded-full blur-3xl animate-float-1"></div>
           <div className="absolute -right-1/4 -bottom-1/4 w-1/2 h-1/2 bg-primary/10 rounded-full blur-3xl animate-float-2"></div>
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 animate-fade-in">
-            <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
+        <div className="relative container mx-auto px-4">
+          <div className="mb-12 animate-fade-in md:mb-16">
+            <p className="eyebrow mb-5">{t('contact.eyebrow', 'Kontakt')}</p>
+            <h1 className="page-heading">
               {section?.title || t('contact.title')}
             </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            <p className="mt-6 max-w-2xl section-lead">
               {section?.description || t('contact.description')}
             </p>
           </div>

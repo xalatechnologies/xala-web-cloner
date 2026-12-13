@@ -60,6 +60,14 @@
 /* ── Text resilience ──────────────────────────────────────────────────
    Long identifiers, URLs and translated strings wrap instead of overflowing,
    and the layout survives 200% text, 400% zoom and text-spacing overrides. */
+/* Hyphenate only long compounds ("arkitektur-prinsipper"). The browser's
+   default splits short words too ("bru-ker", "vær-ende"), which reads as a
+   typo in a lead paragraph. Headings still break long Norwegian compounds on a
+   phone, where they need to. */
+* {
+  hyphenate-limit-chars: 10 4 4;
+}
+
 body {
   overflow-wrap: break-word;
   -webkit-text-size-adjust: 100%;

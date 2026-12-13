@@ -14,7 +14,10 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      // Same 16px edge the page headers use (px-4), so cards and headings
+      // share one left edge. It was 32px, which left every container-based
+      // section 16px inside its own page title.
+      padding: "1rem",
       screens: {
         "2xl": "1400px",
       },
