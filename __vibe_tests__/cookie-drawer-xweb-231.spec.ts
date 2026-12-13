@@ -39,7 +39,7 @@ function headerMenuButton(page: Page, label: string) {
 }
 
 function mobileDrawer(page: Page) {
-  return page.locator('div.fixed.inset-0.z-40.lg\\:hidden');
+  return page.getByTestId('nav-drawer');
 }
 
 async function openDrawerWithCookieBanner(page: Page, path: string, menuLabel: string) {
@@ -94,12 +94,9 @@ for (const { path, menuLabel, closeLabel, declineLabel, acceptLabel, kontaktHref
       const drawer = mobileDrawer(page);
       await expect(drawer).toBeVisible();
 
-      const navScroll = drawer.locator('div.min-h-0.flex-1.overflow-y-auto').first();
+      const navScroll = page.getByTestId('nav-drawer-scroll');
       const navLinks = navScroll.locator('a[href]');
-      const contactCta = drawer
-        .locator('div.shrink-0')
-        .filter({ has: page.locator(`a[href="${kontaktHref}"]`) })
-        .locator(`a[href="${kontaktHref}"]`);
+      const contactCta = drawer.locator(`a[href="${kontaktHref}"]`);
 
       const navCount = await navLinks.count();
       expect(navCount, 'drawer should list every nav item in the scroll region').toBeGreaterThanOrEqual(6);

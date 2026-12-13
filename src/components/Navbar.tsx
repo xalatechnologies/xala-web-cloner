@@ -257,13 +257,16 @@ const Navbar = () => {
             className="absolute inset-0 bg-background/95 backdrop-blur-xl"
             onClick={() => setIsOpen(false)}
           />
-          <div className="relative z-10 flex h-full min-h-0 flex-col">
+          <div className="relative z-10 flex h-full min-h-0 flex-col" data-testid="nav-drawer">
             <div className="flex shrink-0 items-center justify-between px-6 py-6">
               {/* The header renders above the drawer and owns the mark, so the drawer keeps only a spacer. */}
               <div className="h-11" aria-hidden="true" />
             </div>
 
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8">
+            <div
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8"
+              data-testid="nav-drawer-scroll"
+            >
               <div className="flex min-h-full flex-col justify-center py-2">
                 <p className="mb-8 eyebrow">
                   Xala Technologies
