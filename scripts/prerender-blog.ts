@@ -39,6 +39,7 @@ import {
   stripRelatedArticles,
 } from "../src/lib/blog/toc";
 import { getPageSEO } from "../src/components/seo/seoContent";
+import { faqAnswerPlain } from "../src/lib/faqAnswerPlain";
 import { CANONICAL_ALIASES, resolveRoute } from "../src/components/seo/routeRules";
 import { SERVICES_PAGE_HEADING, staticRouteVisibleHeading } from "../src/lib/staticRouteHeading";
 import { escapeHtml } from "../src/lib/escapeHtml";
@@ -313,7 +314,9 @@ function staticRouteHtml(heading: string, description: string, links: NavLink[],
   const page =
     "min-height:100vh;background:#0b0b0d;color:#f5f5f4;font-family:Inter,system-ui,sans-serif;" +
     "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:3rem 1.5rem;text-align:center";
-  const h1 = "font-size:clamp(1.75rem,5vw,3rem);font-weight:700;line-height:1.15;margin:0";
+  const h1 =
+    "font-size:clamp(1.75rem,5vw,3rem);font-weight:700;line-height:1.15;margin:0" +
+    (heading.includes("saksbehandlings-system") ? ";hyphens:manual;-webkit-hyphens:manual" : "");
   const lead = "margin:0;max-width:52ch;color:#a1a1aa;line-height:1.6";
   const navStyle = "display:flex;flex-wrap:wrap;gap:0.25rem 1.5rem;justify-content:center;margin-top:0.5rem";
   const linkStyle = "color:#d6a15e;text-decoration:none;font-size:0.95rem";
@@ -539,6 +542,7 @@ function main(): void {
           canonical,
           twinPath: route.path,
           ogType: "website",
+          keywords: route.path === "/tjenester" ? copy.keywords : undefined,
           jsonLd: webPageJsonLd(route.path, copy),
           extraJsonLd,
         }),
@@ -645,7 +649,7 @@ function main(): void {
               mainEntity: copy.faq.map((item) => ({
                 "@type": "Question",
                 name: item.question,
-                acceptedAnswer: { "@type": "Answer", text: item.answer },
+                acceptedAnswer: { "@type": "Answer", text: faqAnswerPlain(item.answer) },
               })),
             },
           ],
@@ -695,7 +699,7 @@ function main(): void {
                   mainEntity: faq.map((item) => ({
                     "@type": "Question",
                     name: item.question,
-                    acceptedAnswer: { "@type": "Answer", text: item.answer },
+                    acceptedAnswer: { "@type": "Answer", text: faqAnswerPlain(item.answer) },
                   })),
                 },
               ]
@@ -744,6 +748,7 @@ function main(): void {
             description: copy.description,
             canonical,
             ogType: "website",
+            keywords: route.path === "/tjenester" ? copy.keywords : undefined,
             jsonLd: webPageJsonLd(withLocale(route.path, "en"), copy),
             extraJsonLd:
               route.path === "/faq"
@@ -843,7 +848,7 @@ function main(): void {
                 mainEntity: copy.faq.map((item) => ({
                   "@type": "Question",
                   name: item.question,
-                  acceptedAnswer: { "@type": "Answer", text: item.answer },
+                  acceptedAnswer: { "@type": "Answer", text: faqAnswerPlain(item.answer) },
                 })),
               },
             ],
@@ -893,7 +898,7 @@ function main(): void {
                     mainEntity: faq.map((item) => ({
                       "@type": "Question",
                       name: item.question,
-                      acceptedAnswer: { "@type": "Answer", text: item.answer },
+                      acceptedAnswer: { "@type": "Answer", text: faqAnswerPlain(item.answer) },
                     })),
                   },
                 ]

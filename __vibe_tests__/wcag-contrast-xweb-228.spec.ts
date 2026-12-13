@@ -104,11 +104,14 @@ test.describe('XWEB-228 contrast regressions (pixel-sampled)', () => {
     }
   });
 
-  test('tjenester hub proof figure and caser badge in dark', async ({ page }) => {
+  test('tjenester proof numeral and caser badge in dark', async ({ page }) => {
     await gotoThemed(page, 'dark', '/tjenester');
-    const figure = page.locator('main dl').first().locator('dd').first();
-    await expect(figure).toBeVisible();
-    expect(await paintedTextContrast(page, figure)).toBeGreaterThanOrEqual(4.5);
+    // The numbered hub sections (the old "03") are gone. The proof strip is the
+    // numeral on /tjenester now; it has to stay readable in dark mode.
+    const numeral = page.locator('dl').filter({ hasText: 'kundecaser' }).locator('dd').first();
+    await expect(numeral).toBeVisible();
+    await expect(numeral).toHaveText(/^\d+$/);
+    expect(await paintedTextContrast(page, numeral)).toBeGreaterThanOrEqual(4.5);
 
     await page.goto('/caser', { waitUntil: 'networkidle' });
     await expectHtmlTheme(page, 'dark');

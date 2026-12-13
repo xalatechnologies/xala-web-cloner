@@ -56,7 +56,7 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
       description:
         'Saksbehandling, SaaS-utvikling, integrasjon, modernisering, automatisering og drift. For offentlig sektor og næringsliv.',
       keywords:
-        'saksbehandlingssystem, tilskuddsportal, bevillingsportal, integrasjon Altinn, Maskinporten, modernisering fagsystem, automatisering saksbehandling, systemutvikling offentlig sektor'
+        'saksbehandlingsplattform, SaaS-applikasjonsutvikling, systemintegrasjon, modernisering av fagsystemer, automatisering og AI, forvaltning drift og sikkerhet, offentlig sektor, næringsliv'
     },
     products: {
       title: 'Ni produkter for kommune og næringsliv | Xala',
@@ -184,11 +184,11 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
         'software development, custom software, AI development, cloud solutions, system integration, cybersecurity, Asker, Norway, public sector'
     },
     services: {
-      title: 'Services | Xala Technologies',
+      title: 'Development, integration and operations | Xala',
       description:
         'Case management, SaaS development, system integration, modernisation, automation and operations. For the public sector and business.',
       keywords:
-        'case management system, grant portal, licensing portal, Altinn integration, Maskinporten, legacy modernisation, caseworking automation, public sector software Norway'
+        'case management platform, SaaS application development, system integration, legacy modernisation, automation and AI, operations and security, public sector, business'
     },
     products: {
       title: 'Nine products for municipalities and business | Xala',
