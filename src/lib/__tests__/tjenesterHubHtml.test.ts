@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { TJENESTER_HUB_LEAD } from "@/data/tjenester-hub-content";
 import no from "@/i18n/locales/no.json";
 import { tjenesterHubBodyHtml, tjenesterHubLede } from "@/lib/tjenesterHubHtml";
 import { escapeHtml } from "@/lib/escapeHtml";
@@ -20,16 +19,16 @@ describe("tjenesterHubBodyHtml", () => {
 
     expect(() => tjenesterHubBodyHtml()).not.toThrow();
     expect(html).not.toMatch(/<h1/);
-    expect(html).toContain(`<p class="lead">${escapeHtml(TJENESTER_HUB_LEAD)}</p>`);
     expect(tjenesterHubLede()).toBe(no.servicesPage.description);
   });
 
   it("includes the shared hub sections and FAQ copy", () => {
     const html = tjenesterHubBodyHtml();
 
-    expect(html).toContain("Haugen er ikke mottak");
+    expect(html).toContain("Portaler vi har bygget");
+    expect(html).toContain("tjenester-oversikt");
     expect(html).toContain("Vanlige spørsmål");
-    expect(html).toContain(escapeHtml("Hva er et saksbehandlingssystem?"));
+    expect(html).toContain(escapeHtml("Hva gjør Xala?"));
     expect(html).toContain('href="/produkter/bevillingsportal"');
     expect(html).toContain('target="_blank" rel="noopener noreferrer"');
   });

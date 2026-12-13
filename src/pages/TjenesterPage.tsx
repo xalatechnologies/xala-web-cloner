@@ -36,7 +36,7 @@ export default function TjenesterPage() {
 
         <ServicesOverview />
 
-        <HubHero lead={hub.lead} />
+        <HubHero />
         </div>
 
         <TjenesterHub />

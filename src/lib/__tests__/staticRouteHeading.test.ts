@@ -16,7 +16,7 @@ describe('static route visible H1 vs document title', () => {
 
     expect(SERVICES_PAGE_HEADING).toBe('Vi bygger, kobler og forvalter systemer som skal stå i mange år');
     expect(no.servicesPage.title).toBe(SERVICES_PAGE_HEADING);
-    expect(seoTitle).toBe('Saksbehandlingssystem og fagsystem | Xala');
+    expect(seoTitle).toBe('Systemutvikling, integrasjon og drift | Xala');
     expect(staticRouteVisibleHeading('/tjenester', seoTitle)).toBe(SERVICES_PAGE_HEADING);
     expect(staticRouteVisibleHeading('/tjenester', seoTitle)).not.toBe(seoTitle.split(' | ')[0]);
   });

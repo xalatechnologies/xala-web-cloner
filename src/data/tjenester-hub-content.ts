@@ -4,9 +4,6 @@
  * Inline links use markdown: [label](/path) or [label](https://…).
  */
 
-export const TJENESTER_HUB_LEAD =
-  "Innbyggeren sender. Saksbehandleren åpner saken. Loggen er der. Vedtaket er et menneske.";
-
 export interface HubDefinitionItem {
   question: string;
   answer: string;
@@ -20,16 +17,6 @@ export interface HubSection {
 
 export const TJENESTER_HUB_SECTIONS: HubSection[] = [
   {
-    heading: "Haugen er ikke mottak",
-    paragraphs: [
-      "Dokumentsenteret åpner innboksen. Ti e-poster. Tre vedlegg som heter «søknad.pdf». Noen spør: hva gjelder dette?",
-      "E-post er ikke mottak. Haugen er ikke saken.",
-      "SvarInn, eDialog og skjemaet i portalen skal lande på saken. Med metadata. Hva det gjelder. Hvem som sendte. Når. Da slutter dokumentsenteret å gjette.",
-      "SvarUt er når svaret går ut. Det er ikke døra inn.",
-      "Innbyggeren sender inn. Saksbehandleren har kontroll og revisjonslogg. Saken ligger i fagsystemet og i Noark.",
-    ],
-  },
-  {
     heading: "Portaler vi har bygget",
     paragraphs: [
       "To av portalene er levert i Nordre Follo, og de kan spre til neste kommune. Den tredje, Redusert foreldrebetaling, er et produkt vi har bygget. Xala kjører ikke SFO-portalen.",
@@ -40,54 +27,17 @@ export const TJENESTER_HUB_SECTIONS: HubSection[] = [
     ],
   },
   {
-    heading: "Vårt bidrag i Nordre Follo",
-    paragraphs: [
-      "Nordre Follo kommune trengte digitale portaler for tilskuddssøknader og bevillinger, i stedet for manuelle prosesser.",
-      "Xala bidro med arkitektur, kravanalyse, utvikling og testing av Tilskuddsportal og Bevillingsportal, bygget i React og .NET.",
-      "Nordre Follo kommune har tilskuddsportal og bevillingsportal. Det er leveransen vi kan stå inne for. Ikke flere kommuner. Ikke et kronerbeløp.",
-      "Les [casen](/caser/nordre-follo-tilskuddsportal-bevillingsportal). Flere oppdrag ligger under [kundecaser](/caser).",
-    ],
-  },
-  {
-    heading: "Integrasjoner vi faktisk kobler",
-    paragraphs: [
-      "Saken kan kobles til ID-porten, Maskinporten, Altinn, Folkeregisteret og Noark 5.",
-      "Det er de fem. Ikke en lang liste over alt som finnes.",
-      "Kommunen eier saken. Xala eier ikke Altinn. Vi har bidratt der.",
-      "Digdir har prinsipper for hvordan det offentlige skal bygge digitale tjenester. To av dem er særlig viktige for saksbehandlingssystemer: [prinsipp 4](https://www.digdir.no/digital-samhandling/prinsipp-4-del-og-gjenbruk-data/1061) (del og gjenbruk data) og [prinsipp 5](https://www.digdir.no/digital-samhandling/prinsipp-5-del-og-gjenbruk-losninger/1062) (del og gjenbruk løsninger). Vi følger dem. Automatisering, brukeropplevelse, universell utforming, Digdirs veiledere, NSM sine grunnprinsipper og EUs direktiv om cybersikkerhet er standarder vi bygger inn fra start. Les mer på [/transparens](/transparens).",
-    ],
-  },
-  {
-    heading: "Når KI er med i saksbehandlingen",
-    paragraphs: [
-      "KI kan skrive et utkast. Den fatter ikke vedtaket. Data blir i fagsystemet.",
-      "Hvis kunstig intelligens er med i løsningen, skal dere kunne svare på tre ting:",
-    ],
-    definitionList: [
-      { question: "Ble KI brukt her?", answer: "Ja eller nei." },
-      {
-        question: "Hvordan?",
-        answer:
-          "Klassifisering, oppsummering, søk, oversettelse, generering av utkast. Eksempel: «KI foreslår kategori. Saksbehandleren bestemmer.»",
-      },
-      {
-        question: "Hvilke logger ligger i saken?",
-        answer: "Hvem spurte. Hva KI svarte. Hva saksbehandleren valgte. Det er ikke valgfritt å logge.",
-      },
-    ],
-  },
-  {
     heading: "Vanlige spørsmål",
     definitionList: [
       {
-        question: "Hva er et saksbehandlingssystem?",
+        question: "Hva gjør Xala?",
         answer:
-          "Fagsystemet inneholder faglogikken for det vedtaket handler om — skjenkelovens krav, tilskuddets vilkår, opptaksreglene for barnehagen. Saksbehandlingssystemet er flyten rundt vedtaket: hvem som så hva, når hen gjorde det, hva som ligger i historikken. Ofte er de to delene i samme løsning.",
+          "Vi bygger, kobler og forvalter systemer for offentlig sektor og næringsliv: saksbehandling, SaaS-applikasjoner, integrasjon, modernisering av fagsystemer, automatisering og AI, og drift. Det samme teamet kan bygge og forvalte løsningen etter lansering.",
       },
       {
-        question: "Er e-post det samme som mottak?",
+        question: "Hvem har dere jobbet for?",
         answer:
-          "Nei. E-post er en haug. Mottak er strukturert. SvarInn og eDialog er innkommende meldinger med metadata. SvarUt er når svaret går ut fra kommunen til innbyggeren.",
+          "For kommuner og statlige etater, og for selskaper innen helse, transport, energi, finans og telecom, og internasjonale organisasjoner. Se [kundecaser](/caser).",
       },
       {
         question: "Hvilke portaler har Xala bygget?",
@@ -95,9 +45,14 @@ export const TJENESTER_HUB_SECTIONS: HubSection[] = [
           "Tre: [Bevillingsportal](/produkter/bevillingsportal) (søknad om skjenke- og salgsbevilling) og [Tilskuddsportal](/produkter/tilskuddsportal) (tilskuddssøknad til kommune), begge levert i Nordre Follo, og [Redusert foreldrebetaling](/produkter/redusert-foreldrebetaling) (søknad om moderasjon). Digilist er i drift som booking- og utleieløsning, og søknader som krever behandling går der gjennom en saksflyt med sporbare vedtak og Noark-arkivering.",
       },
       {
-        question: "Hvilke integrasjoner bygger dere?",
+        question: "Hvilke egne produkter har dere?",
         answer:
-          "Vi kobler til ID-porten, Maskinporten, Altinn, Folkeregisteret og Noark 5. Det er de fem. Vi eier ikke Altinn, men vi har bidratt der. Vi følger Digdirs [prinsipp 4](https://www.digdir.no/digital-samhandling/prinsipp-4-del-og-gjenbruk-data/1061) (del og gjenbruk data) og [prinsipp 5](https://www.digdir.no/digital-samhandling/prinsipp-5-del-og-gjenbruk-losninger/1062) (del og gjenbruk løsninger).",
+          "Digilist, Event Manager, Rentivu og Norchain er i drift, og Digiskjema kommer. Se alle på [produktsiden](/produkter).",
+      },
+      {
+        question: "Forvalter dere det dere bygger?",
+        answer:
+          "Ja. Driftbarhet, universell utforming og sikkerhet er designvalg fra start, ikke noe som kommer etterpå. Les mer om [forvaltning og drift](/tjenester/forvaltning-og-drift).",
       },
     ],
   },
@@ -134,20 +89,7 @@ export const TJENESTER_HUB_NEXT_STEPS = [
 ] as const;
 
 /** English edition of the hub. Same shape, same links (localised at render). */
-export const TJENESTER_HUB_LEAD_EN =
-  "The citizen submits. The caseworker opens the case. The log is there. The decision is made by a person.";
-
 export const TJENESTER_HUB_SECTIONS_EN: HubSection[] = [
-  {
-    heading: "A pile of email is not intake",
-    paragraphs: [
-      "The document centre opens the inbox. Ten emails. Three attachments all called “application.pdf”. Someone asks: what is this about?",
-      "Email is not intake. A pile is not a case.",
-      "SvarInn, eDialog and the form in the portal should land on the case, with metadata: what it concerns, who sent it, when. Then the document centre stops guessing.",
-      "SvarUt is for when the reply goes out. It is not the door in.",
-      "The citizen submits. The caseworker has control and an audit log. The case lives in the case system and in Noark.",
-    ],
-  },
   {
     heading: "Portals we have built",
     paragraphs: [
@@ -159,54 +101,17 @@ export const TJENESTER_HUB_SECTIONS_EN: HubSection[] = [
     ],
   },
   {
-    heading: "Our part in Nordre Follo",
-    paragraphs: [
-      "Nordre Follo municipality needed digital portals for grant applications and licences, instead of manual processes.",
-      "Xala contributed architecture, requirements analysis, development and testing of the Tilskuddsportal and Bevillingsportal, built in React and .NET.",
-      "Nordre Follo municipality has a grant portal and a licensing portal. That is the delivery we can stand behind. Not more municipalities. Not a figure in kroner.",
-      "Read the [case](/caser/nordre-follo-tilskuddsportal-bevillingsportal). More engagements are under [client cases](/caser).",
-    ],
-  },
-  {
-    heading: "Integrations we actually connect",
-    paragraphs: [
-      "A case can be connected to ID-porten, Maskinporten, Altinn, the National Population Register and Noark 5.",
-      "Those are the five. Not a long list of everything that exists.",
-      "The municipality owns the case. Xala does not own Altinn; we have contributed there.",
-      "Digdir has principles for how the public sector should build digital services. Two matter most for case systems: [principle 4](https://www.digdir.no/digital-samhandling/prinsipp-4-del-og-gjenbruk-data/1061) (share and reuse data) and [principle 5](https://www.digdir.no/digital-samhandling/prinsipp-5-del-og-gjenbruk-losninger/1062) (share and reuse solutions). We follow them. Automation, user experience, universal design, Digdir's guidance, NSM's basic principles and the EU cybersecurity directive are standards we build in from the start. Read more at [/transparens](/transparens).",
-    ],
-  },
-  {
-    heading: "When AI is part of case handling",
-    paragraphs: [
-      "AI can write a draft. It does not make the decision. Data stays in the case system.",
-      "If artificial intelligence is part of the solution, you should be able to answer three things:",
-    ],
-    definitionList: [
-      { question: "Was AI used here?", answer: "Yes or no." },
-      {
-        question: "How?",
-        answer:
-          "Classification, summarisation, search, translation, drafting. Example: “AI suggests a category. The caseworker decides.”",
-      },
-      {
-        question: "Which logs are in the case?",
-        answer: "Who asked. What the AI answered. What the caseworker chose. Logging is not optional.",
-      },
-    ],
-  },
-  {
     heading: "Frequently asked questions",
     definitionList: [
       {
-        question: "What is a case management system?",
+        question: "What does Xala do?",
         answer:
-          "The line-of-business system holds the domain logic of the decision: the licensing act's requirements, the grant's conditions, the nursery admission rules. The case management system is the flow around the decision: who saw what, when they did it, what is in the history. Often the two are the same solution.",
+          "We build, connect and run systems for the public sector and business: case management, SaaS applications, integration, modernisation of line-of-business systems, automation and AI, and operations. The same team can build the solution and run it after launch.",
       },
       {
-        question: "Is email the same as intake?",
+        question: "Who have you worked for?",
         answer:
-          "No. Email is a pile. Intake is structured. SvarInn and eDialog are incoming messages with metadata. SvarUt is when the reply goes from the municipality to the citizen.",
+          "Municipalities and state agencies, companies in healthcare, transport, energy, finance and telecom, and international organisations. See the [client cases](/caser).",
       },
       {
         question: "Which portals has Xala built?",
@@ -214,9 +119,14 @@ export const TJENESTER_HUB_SECTIONS_EN: HubSection[] = [
           "Three: [Bevillingsportal](/produkter/bevillingsportal) (applications for alcohol serving and sales licences) and [Tilskuddsportal](/produkter/tilskuddsportal) (grant applications to a municipality), both delivered in Nordre Follo, and [Redusert foreldrebetaling](/produkter/redusert-foreldrebetaling) (applications for fee reductions). Digilist is in production as a booking and venue-hire solution, and applications that need processing go through a case flow there, with traceable decisions and Noark archiving.",
       },
       {
-        question: "Which integrations do you build?",
+        question: "Which products of your own do you have?",
         answer:
-          "We connect to ID-porten, Maskinporten, Altinn, the National Population Register and Noark 5. Those are the five. We do not own Altinn, but we have contributed there. We follow Digdir's [principle 4](https://www.digdir.no/digital-samhandling/prinsipp-4-del-og-gjenbruk-data/1061) (share and reuse data) and [principle 5](https://www.digdir.no/digital-samhandling/prinsipp-5-del-og-gjenbruk-losninger/1062) (share and reuse solutions).",
+          "Digilist, Event Manager, Rentivu and Norchain are in production, and Digiskjema is coming. See them all on the [products page](/produkter).",
+      },
+      {
+        question: "Do you run what you build?",
+        answer:
+          "Yes. Operability, universal design and security are design choices from the start, not something added afterwards. Read more about [operations and security](/tjenester/forvaltning-og-drift).",
       },
     ],
   },
@@ -231,6 +141,6 @@ export const TJENESTER_HUB_CTA_EN = {
 /** The edition for a language: Norwegian is the default. */
 export function tjenesterHub(language: "no" | "en") {
   return language === "en"
-    ? { lead: TJENESTER_HUB_LEAD_EN, sections: TJENESTER_HUB_SECTIONS_EN, cta: TJENESTER_HUB_CTA_EN }
-    : { lead: TJENESTER_HUB_LEAD, sections: TJENESTER_HUB_SECTIONS, cta: TJENESTER_HUB_CTA };
+    ? { sections: TJENESTER_HUB_SECTIONS_EN, cta: TJENESTER_HUB_CTA_EN }
+    : { sections: TJENESTER_HUB_SECTIONS, cta: TJENESTER_HUB_CTA };
 }
