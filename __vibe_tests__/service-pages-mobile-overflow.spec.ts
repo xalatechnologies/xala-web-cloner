@@ -82,21 +82,24 @@ async function measureServiceH1(page: import('@playwright/test').Page): Promise<
           if (!segment) continue;
 
           const start = tokenStart + within;
-          const wordRange = document.createRange();
-          wordRange.setStart(node, start);
-          wordRange.setEnd(node, start + segment.length);
-          const rects = Array.from(wordRange.getClientRects());
-          const tops = new Set(rects.map((rect) => Math.round(rect.top)));
-          if (segment.length >= 2 && tops.size > 1) {
-            midWordSegments.push(segment);
-          }
-
+          // The letter after a soft hyphen has a 0-width caret plus a decoy
+          // rect on the previous line. The widest rect is the painted glyph.
+          const tops = new Set<number>();
           for (let i = 0; i < segment.length; i += 1) {
             const charRange = document.createRange();
             charRange.setStart(node, start + i);
             charRange.setEnd(node, start + i + 1);
-            const rect = charRange.getClientRects()[0];
-            if (rect) addToLine(rect.top, segment[i] ?? '');
+            const rects = [...charRange.getClientRects()];
+            const rect = rects.reduce<(typeof rects)[number] | null>(
+              (best, rc) => (!best || rc.width >= best.width ? rc : best),
+              null,
+            );
+            if (!rect || rect.width <= 0) continue;
+            tops.add(Math.round(rect.top));
+            addToLine(rect.top, segment[i] ?? '');
+          }
+          if (segment.length >= 2 && tops.size > 1) {
+            midWordSegments.push(segment);
           }
 
           within += segment.length;
