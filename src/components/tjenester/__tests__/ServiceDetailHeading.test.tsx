@@ -7,7 +7,7 @@ describe('ServiceDetailHeading', () => {
     const shy = '\u00AD';
     render(<ServiceDetailHeading title={`System${shy}integrasjon for kommuner`} />);
     const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading.textContent?.replaceAll(shy, '')).toBe('Systemintegrasjon for kommuner');
+    expect(heading.textContent?.split(shy).join('')).toBe('Systemintegrasjon for kommuner');
     expect(heading.querySelectorAll('span.block').length).toBeGreaterThan(0);
   });
 });
