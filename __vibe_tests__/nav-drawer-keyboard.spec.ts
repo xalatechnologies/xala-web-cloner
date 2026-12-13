@@ -51,3 +51,36 @@ for (const route of ROUTES) {
     });
   }
 }
+
+const DRAWER_FOCUS_PAGES = [
+  { path: '/tjenester', locale: 'no' as const, linkName: 'Blogg' as const },
+  { path: '/blogg', locale: 'no' as const, linkName: 'Tjenester' as const },
+  { path: '/en/tjenester', locale: 'en' as const, linkName: 'Products' as const },
+  { path: '/en/blogg', locale: 'en' as const, linkHref: '/produkter' as const },
+] as const;
+
+for (const pageCase of DRAWER_FOCUS_PAGES) {
+  test(`drawer link focuses main h1 at 390x800 on ${pageCase.path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(pageCase.path);
+
+    const openLabel = pageCase.locale === 'en' ? 'Open menu' : 'Åpne meny';
+    await page.getByRole('button', { name: openLabel, exact: true }).click();
+
+    const dialog = page.getByTestId('nav-drawer');
+    const navLink =
+      'linkHref' in pageCase
+        ? dialog.locator(`a[href="${pageCase.linkHref}"]`).first()
+        : dialog.getByRole('link', { name: pageCase.linkName, exact: true });
+    await navLink.click();
+
+    await expect(dialog).toBeHidden();
+
+    await expect.poll(async () =>
+      page.evaluate(() => {
+        const heading = document.querySelector('main h1');
+        return heading?.getAttribute('tabindex') === '-1' && document.activeElement === heading;
+      }),
+    ).toBe(true);
+  });
+}

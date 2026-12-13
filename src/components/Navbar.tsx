@@ -9,6 +9,10 @@ import { isNorwegianBlogHref } from '@/lib/norwegianBlogHref';
 import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { useTheme } from 'next-themes';
 import { focusableElementsIn } from '@/lib/focusable';
+import {
+  consumeDrawerHeadingFocusPending,
+  markDrawerHeadingFocusPending,
+} from '@/lib/drawer-heading-focus';
 import { useDesktopNavOverflow } from '@/hooks/use-desktop-nav-overflow';
 import { NavMoreMenu, type NavMoreMenuItem } from '@/components/nav/NavMoreMenu';
 import { NAV_FOCUS as FOCUS } from '@/components/nav/nav-focus';
@@ -80,23 +84,23 @@ const Navbar = () => {
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
-  const drawerWasOpenRef = useRef(false);
-  useEffect(() => {
-    drawerWasOpenRef.current = isOpen;
-  }, [isOpen]);
+  const onDrawerNavigate = useCallback(() => {
+    markDrawerHeadingFocusPending();
+    setIsOpen(false);
+  }, []);
 
   useEffect(() => {
     setIsMoreOpen(false);
-    const wasOpen = drawerWasOpenRef.current;
     setIsOpen(false);
-    if (!wasOpen) return;
+
+    if (!consumeDrawerHeadingFocusPending()) return;
 
     const focusPageHeading = () => {
       const heading = document.querySelector<HTMLElement>('main h1');
       if (!heading) return false;
-      if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+      heading.setAttribute('tabindex', '-1');
       heading.focus({ preventScroll: true });
-      return true;
+      return document.activeElement === heading;
     };
 
     const started = performance.now();
@@ -409,7 +413,7 @@ const Navbar = () => {
 
       {/* Mobile drawer */}
       {isOpen && (
-        <div className="fixed inset-0 z-[60] lg:hidden">
+        <div className="fixed inset-0 z-[60] min-h-0 lg:hidden">
           <div
             className="absolute inset-0 bg-background/95 backdrop-blur-xl"
             onClick={closeMenu}
@@ -438,23 +442,25 @@ const Navbar = () => {
 
             <div
               data-testid="nav-drawer-scroll"
-              className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-8"
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8"
             >
-              <p className="mb-8 eyebrow">
-                Xala Technologies
-              </p>
+              <div className="min-h-full">
+                <p className="mb-8 eyebrow">
+                  Xala Technologies
+                </p>
 
-              {showNavSearch && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
+                {showNavSearch && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
 
-              {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item, index) => (
-                <Link
-                  key={item.id}
-                  to={item.href}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
-                  className={`group flex items-baseline gap-4 py-3 border-b border-border/40 transition-colors ${FOCUS} ${
-                    isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
-                  }`}
-                >
+                {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item, index) => (
+                  <Link
+                    key={item.id}
+                    to={item.href}
+                    onClick={onDrawerNavigate}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                    className={`group flex items-baseline gap-4 py-3 border-b border-border/40 transition-colors ${FOCUS} ${
+                      isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
+                    }`}
+                  >
                   {/* aria-hidden: decorative numbering, and without it the
                       accessible name of the link becomes "01 Hjem". */}
                   <span
@@ -467,14 +473,16 @@ const Navbar = () => {
                     {navItemLabel(item.name, item.href, 'drawer')}
                   </span>
                   <ArrowRight className="ml-auto w-4 h-4 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
-                </Link>
-              ))}
+                  </Link>
+                ))}
+              </div>
             </div>
 
-            <div className="shrink-0 px-8 pb-10 space-y-4">
+            <div className="shrink-0 space-y-4 px-8 pt-2 pb-[max(2.5rem,env(safe-area-inset-bottom,0px))]">
               {contactItem && (
                 <Link
                   to={contactItem.href}
+                  onClick={onDrawerNavigate}
                   className={`flex items-center justify-center gap-2 w-full py-4 text-sm font-semibold uppercase tracking-[0.1em] rounded-xl bg-primary text-primary-foreground ${FOCUS}`}
                 >
                   {contactItem.name}

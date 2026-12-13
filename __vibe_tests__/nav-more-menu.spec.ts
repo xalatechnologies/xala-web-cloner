@@ -58,12 +58,19 @@ test('More disclosure: same pattern on /en when overflow menu is shown', async (
   await runDisclosureTest(page, 'More');
 });
 
+async function waitForNavOverflowSettled(page: import('@playwright/test').Page) {
+  await expect(page.locator('nav[data-site-header][data-nav-overflow-ready="true"]')).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+  await expect(page.locator('nav[data-site-header][data-nav-overflow-ready="true"]')).toBeVisible();
+}
+
 test('Mer visible at natural NO 1024px and 1100px', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('nav[data-site-header]').waitFor({ state: 'visible' });
+
   for (const width of [1024, 1100] as const) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    await page.locator('nav[data-site-header]').waitFor({ state: 'visible' });
-    await page.waitForTimeout(300);
+    await waitForNavOverflowSettled(page);
     await expect(page.getByRole('button', { name: 'Mer' })).toBeVisible();
     const gaps = await measureDesktopNavGaps(page);
     expect(gaps?.gapBeforeControls).toBeGreaterThanOrEqual(MIN_CLEARANCE_PX);

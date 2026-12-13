@@ -57,23 +57,35 @@ export function useDesktopNavOverflow(
       setOverflowedHrefs((prev) => (sameHrefs(prev, next) ? prev : next));
     };
 
+    const setOverflowReady = (header: HTMLElement | null, ready: boolean) => {
+      if (!header) return;
+      if (ready) header.setAttribute('data-nav-overflow-ready', 'true');
+      else header.removeAttribute('data-nav-overflow-ready');
+    };
+
     const measure = () => {
+      const header = document.querySelector<HTMLElement>('[data-site-header]');
       if (window.innerWidth < lg) {
+        setOverflowReady(header, false);
         setIfChanged([]);
         return;
       }
 
-      const header = document.querySelector<HTMLElement>('[data-site-header]');
+      setOverflowReady(header, false);
       const logo = header?.querySelector<HTMLElement>('a[aria-label="Xala Technologies"]');
       const controls = header?.querySelector<HTMLElement>('[data-testid="nav-controls"]');
       const grid = header?.querySelector<HTMLElement>('[data-nav-grid]');
       const center = header?.querySelector<HTMLElement>('[data-testid="nav-center-links"]');
       const row = header?.querySelector<HTMLElement>('[data-nav-measure-row]');
-      if (!header || !logo || !controls || !grid || !row || !center) return;
+      if (!header || !logo || !controls || !grid || !row || !center) {
+        setOverflowReady(header, false);
+        return;
+      }
 
       const eligible = NAV_OVERFLOW_HREFS.filter((href) => navItems.some((i) => i.href === href));
       if (eligible.length === 0) {
         setIfChanged([]);
+        setOverflowReady(header, true);
         return;
       }
 
@@ -93,6 +105,7 @@ export function useDesktopNavOverflow(
       const primaryWidth = primary.reduce((sum, item) => sum + widthFor(item.href), 0);
       if (primaryWidth === 0) {
         setIfChanged([]);
+        setOverflowReady(header, true);
         return;
       }
 
@@ -134,15 +147,27 @@ export function useDesktopNavOverflow(
         }
       }
 
+      const finishMeasure = () => {
+        setOverflowReady(header, true);
+      };
+
       setIfChanged(chosen);
+      finishMeasure();
 
       requestAnimationFrame(() => {
         const liveControlsLeft = firstVisibleControlLeft(controls);
         const liveLastRight = lastBarContentRight(center);
-        if (liveControlsLeft === null || liveLastRight === null) return;
+        if (liveControlsLeft === null || liveLastRight === null) {
+          finishMeasure();
+          return;
+        }
         const liveGap = liveControlsLeft - liveLastRight;
-        if (liveGap >= MIN_CLEARANCE_PX) return;
+        if (liveGap >= MIN_CLEARANCE_PX) {
+          finishMeasure();
+          return;
+        }
         setIfChanged(allInMer);
+        finishMeasure();
       });
     };
 
