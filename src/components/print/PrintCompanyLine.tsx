@@ -16,7 +16,7 @@ export function PrintCompanyLine() {
   return (
     <p
       data-print-company
-      className="hidden px-4 pb-8 pt-6 text-center text-sm text-muted-foreground print:block"
+      className="hidden px-4 pb-6 pt-4 text-center text-sm text-muted-foreground print:block"
     >
       {ORGANIZATION} · {orgLabel} {COMPANY_ORG_NUMBER} · {COMPANY_CONTACT.email} ·{' '}
       <span dir="ltr">{COMPANY_CONTACT.phone}</span> · {COMPANY_CONTACT.address}

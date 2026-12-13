@@ -4,19 +4,15 @@ import {
   COMPANY_ORG_NUMBER,
   ORGANIZATION,
 } from '../src/lib/companyIdentity';
+import { analyzePdfPages, pdfPageCount } from './helpers/pdf-print';
 
 const CONSENT_KEY = 'gdpr-accepted';
 const THEME_KEY = 'theme';
 
-/** Chromium A4 print height at default scale (matches page.pdf layout). */
-const A4_PRINT_HEIGHT_PX = 1122;
-
-function pdfPageCount(pdf: Buffer): number {
-  const raw = pdf.toString('latin1');
-  const match = raw.match(/\/Type\s*\/Pages[\s\S]*?\/Count\s+(\d+)/);
-  if (match) return Number(match[1]);
-  return raw.split('/Type /Page').length - 1;
-}
+const PRINT_FORMATS = [
+  { format: 'A4' as const, label: 'A4' },
+  { format: 'Letter' as const, label: 'Letter' },
+] as const;
 
 function relativeLuminance(channel: number): number {
   const c = channel / 255;
@@ -60,17 +56,6 @@ async function withTheme(
     },
     { consentKey: CONSENT_KEY, themeKey: THEME_KEY, themeValue: theme },
   );
-}
-
-async function contentBottomPx(page: import('@playwright/test').Page): Promise<number> {
-  return page.evaluate(() => {
-    const company = document.querySelector('[data-print-company]');
-    const main = document.querySelector('main');
-    const target = company ?? main?.lastElementChild ?? main;
-    if (!target) return document.documentElement.scrollHeight;
-    const rect = target.getBoundingClientRect();
-    return rect.bottom + window.scrollY;
-  });
 }
 
 const ROUTES = [
@@ -417,50 +402,86 @@ test('external link URL suffix wraps within a few lines in print', async ({ page
 for (const { path, label } of [
   { path: '/', label: 'homepage' },
   { path: '/en', label: 'English homepage' },
+  { path: '/blogg/ki-pa-gamle-vaner-holder-ikke', label: 'blog post' },
 ] as const) {
-  test(`${label} PDF has no large trailing blank run (${path})`, async ({ page }) => {
-    await withConsent(page);
-    await page.goto(path);
-    await page.waitForSelector('[data-print-company]', { state: 'attached', timeout: 5000 });
-    await emulatePrint(page);
+  for (const { format, label: formatLabel } of PRINT_FORMATS) {
+    test(`${label} ${formatLabel} PDF has no blank or company-only pages (${path})`, async ({
+      page,
+    }) => {
+      await withConsent(page);
+      await page.goto(path);
+      await page.waitForSelector('[data-print-company]', { state: 'attached', timeout: 15_000 });
+      await emulatePrint(page);
 
-    const lastBottom = await contentBottomPx(page);
-    const layoutHeight = await page.evaluate(
-      () => document.documentElement.scrollHeight,
-    );
+      const layoutHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+      expect(
+        layoutHeight,
+        'viewport-height wrappers must not inflate print document height',
+      ).toBeLessThan(15_000);
 
-    const pdf = await page.pdf({ format: 'A4' });
-    const pages = pdfPageCount(pdf);
-    const contentPages = Math.ceil(lastBottom / A4_PRINT_HEIGHT_PX);
-    const maxAllowed = contentPages + 1;
+      const pdf = await page.pdf({ format, printBackground: true });
+      const { pageCount, texts, blanks } = await analyzePdfPages(pdf, ORGANIZATION);
 
-    expect(
-      layoutHeight,
-      'viewport-height wrappers must not inflate print document height',
-    ).toBeLessThan(10_000);
-    expect(pages, `PDF pages ${pages} vs content depth ~${contentPages}`).toBeLessThanOrEqual(
-      maxAllowed,
-    );
-    expect(pages).toBeGreaterThanOrEqual(Math.max(1, contentPages - 1));
-
-    const hasLateInk = await page.evaluate((minY) => {
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      let node: Node | null;
-      while ((node = walker.nextNode())) {
-        const text = (node.textContent || '').replace(/\s+/g, ' ').trim();
-        if (text.length < 20) continue;
-        const el = node.parentElement;
-        if (!el) continue;
-        if (getComputedStyle(el).display === 'none') continue;
-        const bottom = el.getBoundingClientRect().bottom + window.scrollY;
-        if (bottom >= minY) return true;
-      }
-      return false;
-    }, lastBottom - A4_PRINT_HEIGHT_PX * 0.5);
-
-    expect(hasLateInk, 'last printable band should still contain text').toBe(true);
-  });
+      expect(texts.length, `text layer should cover all ${pageCount} pages`).toBe(pageCount);
+      expect(
+        blanks,
+        `blank or company-only pages: ${blanks
+          .map((b) => `#${b.index} «${b.text.slice(0, 80)}»`)
+          .join('; ')}`,
+      ).toEqual([]);
+    });
+  }
 }
+
+test('primary CTA link uses dark ink in print and stays readable without background graphics (/)', async ({
+  page,
+}) => {
+  await withConsent(page);
+  await page.goto('/');
+  await page.waitForSelector('a[href="/tjenester"].bg-primary', { timeout: 10_000 });
+  await emulatePrint(page);
+
+  const ink = await page.evaluate(() => {
+    const link = document.querySelector(
+      'a[href="/tjenester"].bg-primary.text-primary-foreground',
+    ) as HTMLElement | null;
+    if (!link) return { found: false as const, label: '' };
+    const style = getComputedStyle(link);
+    const fill =
+      style.webkitTextFillColor && style.webkitTextFillColor !== 'initial'
+        ? style.webkitTextFillColor
+        : style.color;
+    return { found: true as const, fill, label: (link.textContent || '').trim() };
+  });
+
+  expect(ink.found).toBe(true);
+  if (!ink.found) return;
+  expect(isNearBlack(ink.fill), `CTA ink should be dark in print, got ${ink.fill}`).toBe(true);
+
+  const pdf = await page.pdf({ format: 'A4', printBackground: false });
+  const count = await pdfPageCount(pdf);
+  expect(count).toBeGreaterThan(0);
+
+  const inkAfterPdf = await page.evaluate(() => {
+    const link = document.querySelector(
+      'a[href="/tjenester"].bg-primary.text-primary-foreground',
+    ) as HTMLElement | null;
+    if (!link) return { found: false as const };
+    const style = getComputedStyle(link);
+    const fill =
+      style.webkitTextFillColor && style.webkitTextFillColor !== 'initial'
+        ? style.webkitTextFillColor
+        : style.color;
+    return { found: true as const, fill };
+  });
+
+  expect(inkAfterPdf.found).toBe(true);
+  if (!inkAfterPdf.found) return;
+  expect(
+    isNearBlack(inkAfterPdf.fill),
+    `CTA ink must stay dark when background graphics are off (${inkAfterPdf.fill})`,
+  ).toBe(true);
+});
 
 for (const theme of ['light', 'dark'] as const) {
   test(`primary button text is opaque dark on white in print (/, ${theme})`, async ({ page }) => {

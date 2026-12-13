@@ -179,6 +179,8 @@ canvas {
     color: #000 !important;
   }
 
+  /* Dark-theme screen tokens can paint through the page box when backgrounds
+     are enabled in the print dialog; exact color-adjust keeps margins white. */
   html {
     background-color: #fff !important;
     color-scheme: light !important;
@@ -229,25 +231,41 @@ canvas {
   }
 
   .min-h-screen,
-  main.flex-1 {
+  main.flex-1,
+  .min-h-\[88vh\] {
     min-height: auto !important;
     flex: none !important;
   }
 
-  [class*="min-h-["] {
-    min-height: auto !important;
+  /* Scroll-reveal and motion keep opacity 0 in print but still reserve height. */
+  main section {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  main section * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 
   [data-print-company] {
     break-inside: avoid;
+    break-before: avoid;
+    page-break-before: avoid;
     color: #333 !important;
   }
 
+  a.bg-primary.text-primary-foreground,
+  button.bg-primary.text-primary-foreground,
   [data-print-primary-ink] {
     background: #fff !important;
     color: #000 !important;
     -webkit-text-fill-color: #000 !important;
     border: 1px solid #000 !important;
+    box-shadow: none !important;
   }
 
   [data-print-external-link] {

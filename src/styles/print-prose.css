@@ -75,4 +75,14 @@
     color: #374151 !important;
     border-color: #e5e7eb !important;
   }
+
+  a.bg-primary.text-primary-foreground,
+  button.bg-primary.text-primary-foreground,
+  [data-print-primary-ink] {
+    background: #fff !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+    border: 1px solid #000 !important;
+    box-shadow: none !important;
+  }
 }
