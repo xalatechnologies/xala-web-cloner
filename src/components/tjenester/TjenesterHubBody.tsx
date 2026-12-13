@@ -30,11 +30,9 @@ function HubDefinitionList({ items }: { items: HubDefinitionItem[] }) {
 
 /** Shared /tjenester hub prose — same copy the static prerender writes. */
 export default function TjenesterHubBody() {
-  const { lead, sections } = tjenesterHub(useLocale());
+  const { sections } = tjenesterHub(useLocale());
   return (
     <>
-      <p className="lead">{lead}</p>
-
       {sections.map((section) => (
         <Fragment key={section.heading}>
           <h2>{section.heading}</h2>

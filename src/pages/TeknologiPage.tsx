@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
-import Technologies from '../components/Technologies';
+import TechnologyStack from '../components/technologies/TechnologyStack';
 import Footer from '../components/Footer';
 import { PageCTA, PageHeader } from '../components/layouts/PageFrame';
 
@@ -20,7 +20,7 @@ export default function TeknologiPage() {
           )}
         />
 
-        <Technologies headingLevel="h2" />
+        <TechnologyStack />
 
         <PageCTA
           id="teknologi-cta"
