@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useLocale } from '@/lib/localized-router';
+import { withLocale } from '@/lib/locale-path';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { resolveIcon } from '@/lib/icons';
@@ -78,6 +79,7 @@ interface ServicePage {
 export default function TjenesteDetaljPage() {
   const { slug = '' } = useParams<{ slug: string }>();
   const { t, i18n } = useTranslation();
+  const locale = useLocale();
 
   const language: Language = useMemo(() => {
     const lang = i18n.language?.toLowerCase() ?? 'no';
@@ -90,7 +92,7 @@ export default function TjenesteDetaljPage() {
   if (!page) return <NotFound />;
 
   const copy = page[language] ?? page.no;
-  const url = `${SITE_ORIGIN}/tjenester/${page.slug}`;
+  const url = `${SITE_ORIGIN}${withLocale(`/tjenester/${page.slug}`, locale)}`;
   const Icon = resolveIcon(page.icon, 'CircleDot');
 
   const pageMap = servicePages as Record<string, ServicePage>;
@@ -365,7 +367,8 @@ export default function TjenesteDetaljPage() {
                         className="h-4 w-4 shrink-0 translate-y-0.5 text-primary transition-transform group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
-                      <span className="underline-offset-4 group-hover:underline">{post.title}</span>
+                      <span lang="nb" data-lang-exempt className="underline-offset-4 group-hover:underline">{post.title}</span>
+                      {language === 'en' && <span className="text-xs text-muted-foreground">(in Norwegian)</span>}
                     </Link>
                   </li>
                 ))}

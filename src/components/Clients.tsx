@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useSection } from '@/hooks/use-section';
 import clientsData from '@/data/clients.json';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import { ArrowRight } from 'lucide-react';
 import ClientLogo from './clients/ClientLogo';
 import { caserEntries } from '@/data/caser-page-entries';

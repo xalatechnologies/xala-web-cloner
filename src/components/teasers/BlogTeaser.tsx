@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { Section } from '@/components/ui/section';
@@ -24,14 +24,19 @@ const MAX_POSTS = 3;
 export default function BlogTeaser() {
   const { t, i18n } = useTranslation();
 
+  const lang = i18n.language?.toLowerCase().startsWith('en') ? 'en' : 'no';
+
   const posts = useMemo(() => {
-    const lang = i18n.language?.toLowerCase().startsWith('en') ? 'en' : 'no';
     // Fall back to Norwegian rather than showing an empty section: the posts
     // are written in Norwegian first and a translation may not exist yet.
     const loaded = allPosts();
     const forLang = publishedPosts(loaded, lang);
     return (forLang.length ? forLang : publishedPosts(loaded, 'no')).slice(0, MAX_POSTS);
-  }, [i18n.language]);
+  }, [lang]);
+
+  // Articles fall back to Norwegian; say so rather than let English visitors
+  // meet Norwegian cards unannounced.
+  const isNorwegianFallback = lang === 'en' && posts.some((post) => post.lang !== 'en');
 
   if (!posts.length) return null;
 
@@ -56,7 +61,13 @@ export default function BlogTeaser() {
         Column count follows the post count. A single post in a three-column
         grid reads as two missing posts; on its own row it reads as one article.
       */}
+      {isNorwegianFallback && (
+        <p className="mt-6 text-sm text-muted-foreground">
+          {t('teasers.blog.norwegianOnly', 'Our articles are currently written in Norwegian.')}
+        </p>
+      )}
       <div
+        {...(isNorwegianFallback ? { lang: 'nb', 'data-lang-exempt': '' } : {})}
         className={`mt-12 grid gap-6 ${
           posts.length === 1
             ? 'mx-auto max-w-2xl grid-cols-1'

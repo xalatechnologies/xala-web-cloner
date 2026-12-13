@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link, Navigate, useLocale } from '@/lib/localized-router';
+import { withLocale } from '@/lib/locale-path';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft,
@@ -988,10 +989,11 @@ export default function CaseStudyDetailPage() {
   const rawCs = caseStudyBySlug(slug ?? '');
   const cs = useLocalizedCaseStudy(rawCs);
   const activeId = useActiveSection([...TOC_IDS]);
+  const locale = useLocale();
 
   if (!cs) return <Navigate to="/caser" replace />;
 
-  const pageUrl = `${SITE_ORIGIN}/caser/${slug}`;
+  const pageUrl = `${SITE_ORIGIN}${withLocale(`/caser/${slug}`, locale)}`;
   const faqSchema = caseStudyFaqJsonLd(pageUrl, cs);
 
   return (

@@ -142,3 +142,115 @@ export const TJENESTER_HUB_NEXT_STEPS = [
     fallbackBlurb: "Plattformene løsningene står på, og hvorfor.",
   },
 ] as const;
+
+/** English edition of the hub. Same shape, same links (localised at render). */
+export const TJENESTER_HUB_LEAD_EN =
+  "The citizen submits. The caseworker opens the case. The log is there. The decision is made by a person.";
+
+export const TJENESTER_HUB_SECTIONS_EN: HubSection[] = [
+  {
+    heading: "A pile of email is not intake",
+    paragraphs: [
+      "The document centre opens the inbox. Ten emails. Three attachments all called “application.pdf”. Someone asks: what is this about?",
+      "Email is not intake. A pile is not a case.",
+      "SvarInn, eDialog and the form in the portal should land on the case, with metadata: what it concerns, who sent it, when. Then the document centre stops guessing.",
+      "SvarUt is for when the reply goes out. It is not the door in.",
+      "The citizen submits. The caseworker has control and an audit log. The case lives in the case system and in Noark.",
+    ],
+  },
+  {
+    heading: "Portals in production",
+    paragraphs: [
+      "Three portals. They are delivered, and they can spread to the next municipality.",
+      "[Bevillingsportal](/produkter/bevillingsportal). Applications for alcohol serving and sales licences. Consultations run in parallel. The applicant sees an honest status. Noark from the start. The portal does not make the decision; the municipality exercises the judgement.",
+      "[Tilskuddsportal](/produkter/tilskuddsportal). The applicant can finish. The caseworker gets a complete basis for the decision. A queue, not an inbox. The portal does not make the decision.",
+      "[Redusert foreldrebetaling](/produkter/redusert-foreldrebetaling). Fetches the settlement into the case when it exists. The exception stays. A lasting drop is an assessment. Xala does not run the SFO portal.",
+      "Digilist is in production at [digilist.no](https://digilist.no). Venue booking, a different job from cases and decisions.",
+    ],
+  },
+  {
+    heading: "Nordre Follo",
+    paragraphs: [
+      "They do not stand at the counter with a folder. They send the grant application from home. On the licence, consultations run while they wait. The status is honest. No “we'll check and call you back”.",
+      "The caseworker opens one case, not three emails. The queue shows what is waiting. The log shows who saw what.",
+      "Nordre Follo municipality has a grant portal and a licensing portal. That is the delivery we can stand behind. Not more municipalities. Not a figure in kroner.",
+      "Read the [case](/caser/nordre-follo-tilskuddsportal-bevillingsportal). More engagements are under [client cases](/caser).",
+    ],
+  },
+  {
+    heading: "Integrations we actually connect",
+    paragraphs: [
+      "A case can be connected to ID-porten, Maskinporten, Altinn, the National Population Register and Noark 5.",
+      "Those are the five. Not a long list of everything that exists.",
+      "The municipality owns the case. Xala does not own Altinn; we have contributed there.",
+      "Digdir has principles for how the public sector should build digital services. Two matter most for case systems: [principle 4](https://www.digdir.no/digital-samhandling/prinsipp-4-del-og-gjenbruk-data/1061) (share and reuse data) and [principle 5](https://www.digdir.no/digital-samhandling/prinsipp-5-del-og-gjenbruk-losninger/1062) (share and reuse solutions). We follow them. Automation, user experience, universal design, Digdir's guidance, NSM's basic principles and the EU cybersecurity directive are standards we build in from the start. Read more at [/transparens](/transparens).",
+    ],
+  },
+  {
+    heading: "When AI is part of case handling",
+    paragraphs: [
+      "AI can write a draft. It does not make the decision. Data stays in the case system.",
+      "If artificial intelligence is part of the solution, you should be able to answer three things:",
+    ],
+    definitionList: [
+      { question: "Was AI used here?", answer: "Yes or no." },
+      {
+        question: "How?",
+        answer:
+          "Classification, summarisation, search, translation, drafting. Example: “AI suggests a category. The caseworker decides.”",
+      },
+      {
+        question: "Which logs are in the case?",
+        answer: "Who asked. What the AI answered. What the caseworker chose. Logging is not optional.",
+      },
+    ],
+  },
+  {
+    heading: "Frequently asked questions",
+    definitionList: [
+      {
+        question: "What is a case management system?",
+        answer:
+          "The line-of-business system holds the domain logic of the decision: the licensing act's requirements, the grant's conditions, the nursery admission rules. The case management system is the flow around the decision: who saw what, when they did it, what is in the history. Often the two are the same solution.",
+      },
+      {
+        question: "Is email the same as intake?",
+        answer:
+          "No. Email is a pile. Intake is structured. SvarInn and eDialog are incoming messages with metadata. SvarUt is when the reply goes from the municipality to the citizen.",
+      },
+      {
+        question: "Which portals does Xala run in production?",
+        answer:
+          "Three portals: [Bevillingsportal](/produkter/bevillingsportal) (applications for alcohol serving and sales licences), [Tilskuddsportal](/produkter/tilskuddsportal) (grant applications to a municipality) and [Redusert foreldrebetaling](/produkter/redusert-foreldrebetaling) (applications for fee reductions). Digilist is also in production, but it is a booking system, not a case management solution.",
+      },
+      {
+        question: "What have you delivered in Nordre Follo?",
+        answer:
+          "Nordre Follo municipality runs a grant portal and a licensing portal. The citizen applies from home. The caseworker opens one case with everything in it. The queue shows what is waiting. Read more about the delivery in the [case](/caser/nordre-follo-tilskuddsportal-bevillingsportal).",
+      },
+      {
+        question: "Which integrations do you build?",
+        answer:
+          "We connect to ID-porten, Maskinporten, Altinn, the National Population Register and Noark 5. Those are the five. We do not own Altinn, but we have contributed there. We follow Digdir's [principle 4](https://www.digdir.no/digital-samhandling/prinsipp-4-del-og-gjenbruk-data/1061) (share and reuse data) and [principle 5](https://www.digdir.no/digital-samhandling/prinsipp-5-del-og-gjenbruk-losninger/1062) (share and reuse solutions).",
+      },
+      {
+        question: "What do you do with AI in case handling?",
+        answer:
+          "AI can write a draft. It does not make the decision. Data stays in the case system. You should always be able to answer three things: Was AI used here? How? Which logs are in the case? Logging is not optional.",
+      },
+    ],
+  },
+];
+
+export const TJENESTER_HUB_CTA_EN = {
+  title: "See it in a case you know",
+  descriptionBefore: "Book a demo at ",
+  contactPath: "/kontakt",
+};
+
+/** The edition for a language: Norwegian is the default. */
+export function tjenesterHub(language: "no" | "en") {
+  return language === "en"
+    ? { lead: TJENESTER_HUB_LEAD_EN, sections: TJENESTER_HUB_SECTIONS_EN, cta: TJENESTER_HUB_CTA_EN }
+    : { lead: TJENESTER_HUB_LEAD, sections: TJENESTER_HUB_SECTIONS, cta: TJENESTER_HUB_CTA };
+}

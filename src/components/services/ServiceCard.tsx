@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import type { LucideIcon } from 'lucide-react';
 import { resolveIcon } from '@/lib/icons';
 import { ArrowRight } from 'lucide-react';

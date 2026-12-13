@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Cookie, Shield } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import { CONSENT_KEY, setConsent } from './consent';
 
 export function GDPRNotification() {

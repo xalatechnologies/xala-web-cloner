@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import { isAllowedHref, isExternalHref } from '@/lib/markdownLinkHref';
 import { parseMarkdownLinks } from '@/lib/markdownLinks';
 

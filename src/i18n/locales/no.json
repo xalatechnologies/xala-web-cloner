@@ -192,7 +192,8 @@
       "eyebrow": "Fagartikler",
       "title": "Det vi skriver om",
       "description": "Erfaringer fra prosjektene våre om arkitektur, modernisering og digitalisering av saksbehandling.",
-      "viewAll": "Se alle fagartikler"
+      "viewAll": "Se alle fagartikler",
+      "norwegianOnly": "Artiklene våre skrives foreløpig på norsk."
     }
   },
   "norchain": {

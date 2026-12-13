@@ -192,7 +192,8 @@
       "eyebrow": "Articles",
       "title": "What we write about",
       "description": "Lessons from our projects, architecture, modernisation and digitalising case handling.",
-      "viewAll": "See all articles"
+      "viewAll": "See all articles",
+      "norwegianOnly": "Our articles are currently written in Norwegian."
     }
   },
   "norchain": {
@@ -810,15 +811,15 @@
     "next": {
       "process": {
         "title": "How we work",
-        "blurb": "Five stages, and what each one gives you."
+        "blurb": "Five stages, and what each gives you."
       },
       "cases": {
-        "title": "Case studies",
+        "title": "Client cases",
         "blurb": "What we have delivered to government, health and municipalities."
       },
       "tech": {
         "title": "The technology we build on",
-        "blurb": "The platforms our solutions rest on, and why."
+        "blurb": "The platforms the solutions stand on, and why."
       }
     },
     "deepDiveTitle": "Go deeper"

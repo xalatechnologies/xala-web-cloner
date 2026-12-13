@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { resolveIcon } from '@/lib/icons';
 import type { LucideIcon } from 'lucide-react';

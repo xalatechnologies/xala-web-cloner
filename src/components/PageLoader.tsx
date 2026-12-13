@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { localeFromPath } from '@/lib/locale-path';
 
 /**
  * The same vectors the navbar uses, not the 6x PNGs.
@@ -41,7 +42,7 @@ export default function PageLoader() {
     <div
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-8 bg-background"
       role="status"
-      aria-label="Laster siden"
+      aria-label={localeFromPath(window.location.pathname) === 'en' ? 'Loading page' : 'Laster siden'}
     >
       <img
         src={logoSrc}

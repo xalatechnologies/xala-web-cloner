@@ -43,6 +43,8 @@ import { CANONICAL_ALIASES, resolveRoute } from "../src/components/seo/routeRule
 import { SERVICES_PAGE_HEADING, staticRouteVisibleHeading } from "../src/lib/staticRouteHeading";
 import { escapeHtml } from "../src/lib/escapeHtml";
 import no from "../src/i18n/locales/no.json";
+import en from "../src/i18n/locales/en.json";
+import { withLocale } from "../src/lib/locale-path";
 import {
   BLOG_PATH,
   ORGANIZATION,
@@ -78,7 +80,7 @@ import servicePages from "../src/data/service-pages.json";
 import faqData from "../src/data/faq.json";
 import { generateFAQSchema } from "../src/components/seo/sectionSchemas";
 import { servicePageHtml } from "../src/lib/servicePageHtml";
-import { tjenesterHubBodyHtml } from "../src/lib/tjenesterHubHtml";
+import { tjenesterHubBodyHtml, tjenesterHubBodyHtmlFor } from "../src/lib/tjenesterHubHtml";
 import { caseStudyPageHtml } from "../src/lib/caseStudyPageHtml";
 import { productPageHtml } from "../src/lib/productPageHtml";
 
@@ -128,6 +130,10 @@ interface HeadFields {
   articleTags?: string[];
   /** Unknown paths must not inherit the homepage index,follow. */
   noIndex?: boolean;
+  /** Language of the page. Norwegian unless stated. */
+  lang?: "no" | "en";
+  /** Path (Norwegian form, e.g. "/om-oss") to advertise hreflang for. Omit where there is no English twin. */
+  twinPath?: string;
 }
 
 /**
@@ -170,6 +176,10 @@ function renderHead(shell: string, fields: HeadFields): string {
   if (fields.keywords) replaceMeta("name", "keywords", fields.keywords);
   if (fields.noIndex) replaceMeta("name", "robots", "noindex, follow");
 
+  const lang = fields.lang ?? "no";
+  html = html.replace(/<html lang=["'][^"']*["']/i, `<html lang="${lang === "en" ? "en" : "nb-NO"}"`);
+  replaceMeta("property", "og:locale", lang === "en" ? "en_GB" : "nb_NO");
+
   html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, "");
   if (fields.canonical) {
     replaceMeta("property", "og:url", fields.canonical);
@@ -185,6 +195,15 @@ function renderHead(shell: string, fields: HeadFields): string {
     fields.canonical
       ? `<link rel="canonical" href="${escapeHtml(fields.canonical)}" data-rh="true" />`
       : "",
+    // Both languages name each other; x-default is Norwegian. Pages with no
+    // twin (the blog) list nothing here, so no unreciprocated hreflang exists.
+    ...(fields.twinPath
+      ? [
+          `<link rel="alternate" hreflang="nb-NO" href="${SITE_ORIGIN}${fields.twinPath === "/" ? "" : fields.twinPath}" data-rh="true" />`,
+          `<link rel="alternate" hreflang="en" href="${SITE_ORIGIN}${withLocale(fields.twinPath, "en")}" data-rh="true" />`,
+          `<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${fields.twinPath === "/" ? "" : fields.twinPath}" data-rh="true" />`,
+        ]
+      : []),
     `<link rel="alternate" type="application/rss+xml" title="${escapeHtml(getPageSEO("blog", "no").title)}" href="${SITE_ORIGIN}${BLOG_PATH}/rss.xml" />`,
     fields.publishedTime
       ? `<meta property="article:published_time" content="${fields.publishedTime}" data-rh="true" />`
@@ -248,6 +267,19 @@ const MAIN_NAV: NavLink[] = [
   { href: "/kontakt", label: "Kontakt" },
 ];
 
+const MAIN_NAV_EN: NavLink[] = [
+  { href: "/en/tjenester", label: "Services" },
+  { href: "/en/produkter", label: "Products" },
+  { href: "/en/caser", label: "Case studies" },
+  { href: "/blogg", label: "Articles (Norwegian)" },
+  { href: "/en/slik-vi-jobber", label: "How we work" },
+  { href: "/en/teknologi", label: "Technology" },
+  { href: "/en/om-oss", label: "About us" },
+  { href: "/en/karriere", label: "Careers" },
+  { href: "/en/faq", label: "FAQ" },
+  { href: "/en/kontakt", label: "Contact" },
+];
+
 interface ServicePageLink { slug: string; title: string }
 interface ProductLink { slug: string; title: string }
 interface CaseLink { slug: string; title: string }
@@ -277,7 +309,7 @@ interface CaseLink { slug: string; title: string }
  * sitemap is for and which is already working: thirteen of them moved from
  * "unknown to Google" to "discovered" within two hours of submission.
  */
-function staticRouteHtml(heading: string, description: string, links: NavLink[], body = ""): string {
+function staticRouteHtml(heading: string, description: string, links: NavLink[], body = "", navLabel = "Hovedmeny"): string {
   const page =
     "min-height:100vh;background:#0b0b0d;color:#f5f5f4;font-family:Inter,system-ui,sans-serif;" +
     "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:3rem 1.5rem;text-align:center";
@@ -287,7 +319,7 @@ function staticRouteHtml(heading: string, description: string, links: NavLink[],
   const linkStyle = "color:#d6a15e;text-decoration:none;font-size:0.95rem";
 
   const nav =
-    `<nav aria-label="Hovedmeny" style="${navStyle}">` +
+    `<nav aria-label="${escapeHtml(navLabel)}" style="${navStyle}">` +
     links.map((l) => `<a href="${escapeHtml(l.href)}" style="${linkStyle}">${escapeHtml(l.label)}</a>`).join("") +
     `</nav>`;
 
@@ -505,6 +537,7 @@ function main(): void {
           title: copy.title,
           description: copy.description,
           canonical,
+          twinPath: route.path,
           ogType: "website",
           jsonLd: webPageJsonLd(route.path, copy),
           extraJsonLd,
@@ -543,6 +576,7 @@ function main(): void {
           title: seo.title,
           description: seo.description,
           canonical: url,
+          twinPath: `/caser/${study.slug}`,
           ogType: "article",
           jsonLd: {
             "@context": "https://schema.org",
@@ -590,6 +624,7 @@ function main(): void {
           title: copy.metaTitle,
           description: copy.metaDescription,
           canonical: url,
+          twinPath: `/tjenester/${slug}`,
           ogType: "website",
           jsonLd: {
             "@context": "https://schema.org",
@@ -637,6 +672,7 @@ function main(): void {
           title: `${product.title} | ${ORGANIZATION}`,
           description: product.description,
           canonical: url,
+          twinPath: `/produkter/${product.slug}`,
           ogType: "website",
           jsonLd: {
             "@context": "https://schema.org",
@@ -669,6 +705,223 @@ function main(): void {
       ),
     );
   }
+
+
+  // ---------------------------------------------------------------------------
+  // English: the same routes under /en. Same reason as above — nginx serves
+  // `$uri/index.html`, so a route with no file is a genuine 404 to a crawler.
+  //
+  // The no-JS body is the heading, description and nav; the full English page
+  // is rendered by the bundle. The Norwegian long-form bodies are deliberately
+  // not reused here: Norwegian prose inside an English page is the defect this
+  // exists to avoid.
+  // ---------------------------------------------------------------------------
+  const enHead = (fields: Omit<HeadFields, "lang">, twinPath: string): string =>
+    renderHead(shell, { ...fields, lang: "en", twinPath });
+  const enPage = (heading: string, description: string, body = ""): string =>
+    staticRouteHtml(heading, description, MAIN_NAV_EN, body, "Main menu");
+  const enOut = (p: string) => path.join(DIST, "en", p.replace(/^\//, ""), "index.html");
+
+  for (const route of STATIC_ROUTES) {
+    const copy = getPageSEO(resolveRoute(route.path).pageId, "en");
+    const canonical = `${SITE_ORIGIN}${withLocale(route.path, "en")}`;
+    const heading = route.path === "/tjenester" ? en.servicesPage.title : copy.title.split(" | ")[0];
+    const inner =
+      route.path === "/tjenester"
+        ? enPage(heading, en.servicesPage.description, tjenesterHubBodyHtmlFor("en"))
+        : route.path === "/faq"
+          ? faqRouteHtml(heading, copy.description, faqData.en, MAIN_NAV_EN).replace(
+              'aria-label="Hovedmeny"',
+              'aria-label="Main menu"',
+            )
+          : enPage(heading, copy.description);
+    write(
+      enOut(route.path),
+      renderBody(
+        enHead(
+          {
+            title: copy.title,
+            description: copy.description,
+            canonical,
+            ogType: "website",
+            jsonLd: webPageJsonLd(withLocale(route.path, "en"), copy),
+            extraJsonLd:
+              route.path === "/faq"
+                ? [{ ...generateFAQSchema(faqData.en), "@id": `${SITE_ORIGIN}/en/faq#faq` }]
+                : [],
+          },
+          route.path,
+        ),
+        inner,
+      ),
+    );
+  }
+  // English twins of the aliases, copied for the same reason as above.
+  for (const [alias, target] of Object.entries(CANONICAL_ALIASES)) {
+    const source = enOut(target);
+    if (fs.existsSync(source)) write(enOut(alias), fs.readFileSync(source, "utf-8"));
+  }
+
+  for (const study of caseStudies) {
+    if (!study.slug) continue;
+    const url = `${SITE_ORIGIN}/en/caser/${study.slug}`;
+    const localized = localizeCaseStudy(study, "en");
+    const seo = localizedSeo(study, "en");
+    write(
+      enOut(`/caser/${study.slug}`),
+      renderBody(
+        enHead(
+          {
+            title: seo.title,
+            description: seo.description,
+            canonical: url,
+            ogType: "article",
+            jsonLd: {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Article",
+                  "@id": `${url}#article`,
+                  headline: localized.title,
+                  description: seo.description,
+                  inLanguage: "en",
+                  publisher: { "@id": ORG_ID },
+                  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+                  ...(localized.client ? { about: { "@type": "Organization", name: localized.client } } : {}),
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  "@id": `${url}#breadcrumb`,
+                  itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/en` },
+                    { "@type": "ListItem", position: 2, name: "Case studies", item: `${SITE_ORIGIN}/en/caser` },
+                    { "@type": "ListItem", position: 3, name: localized.title, item: url },
+                  ],
+                },
+              ],
+            },
+            extraJsonLd: [caseStudyFaqJsonLd(url, localized)].filter(
+              (block): block is Record<string, unknown> => Boolean(block),
+            ),
+          },
+          `/caser/${study.slug}`,
+        ),
+        enPage(localized.title, seo.description),
+      ),
+    );
+  }
+
+  for (const [slug, page] of Object.entries(servicePages)) {
+    const copy = (page as { en?: { metaTitle: string; metaDescription: string; title: string; faq: { question: string; answer: string }[] } }).en;
+    if (!copy) continue;
+    const url = `${SITE_ORIGIN}/en/tjenester/${slug}`;
+    write(
+      enOut(`/tjenester/${slug}`),
+      renderBody(
+        enHead(
+          {
+            title: copy.metaTitle,
+            description: copy.metaDescription,
+            canonical: url,
+            ogType: "website",
+            jsonLd: {
+              "@context": "https://schema.org",
+              "@type": "Service",
+              "@id": `${url}#service`,
+              name: copy.title,
+              description: copy.metaDescription,
+              url,
+              provider: { "@id": ORG_ID },
+              areaServed: { "@type": "Country", name: "Norway" },
+              serviceType: copy.title,
+            },
+            extraJsonLd: [
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "@id": `${url}#faq`,
+                mainEntity: copy.faq.map((item) => ({
+                  "@type": "Question",
+                  name: item.question,
+                  acceptedAnswer: { "@type": "Answer", text: item.answer },
+                })),
+              },
+            ],
+          },
+          `/tjenester/${slug}`,
+        ),
+        enPage(copy.title, copy.metaDescription),
+      ),
+    );
+  }
+
+  for (const norwegianProduct of productsData.no) {
+    if (!norwegianProduct.slug) continue;
+    const product = productsData.en.find((item) => item.id === norwegianProduct.id) ?? norwegianProduct;
+    const url = `${SITE_ORIGIN}/en/produkter/${norwegianProduct.slug}`;
+    const details = (detailsData as Record<string, { en?: { faq?: { question: string; answer: string }[] } }>)[
+      norwegianProduct.id
+    ];
+    const faq = details?.en?.faq ?? [];
+    write(
+      enOut(`/produkter/${norwegianProduct.slug}`),
+      renderBody(
+        enHead(
+          {
+            title: `${product.title} | ${ORGANIZATION}`,
+            description: product.description,
+            canonical: url,
+            ogType: "website",
+            jsonLd: {
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              "@id": `${url}#product`,
+              name: product.title,
+              description: product.description,
+              url,
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Web",
+              publisher: { "@id": ORG_ID },
+              ...(product.features?.length ? { featureList: product.features } : {}),
+            },
+            extraJsonLd: faq.length
+              ? [
+                  {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "@id": `${url}#faq`,
+                    mainEntity: faq.map((item) => ({
+                      "@type": "Question",
+                      name: item.question,
+                      acceptedAnswer: { "@type": "Answer", text: item.answer },
+                    })),
+                  },
+                ]
+              : undefined,
+          },
+          `/produkter/${norwegianProduct.slug}`,
+        ),
+        enPage(product.title, product.description),
+      ),
+    );
+  }
+
+  // English search results. Not in the sitemap and noindex, but it must exist
+  // as a file or nginx answers the navbar's search with a 404.
+  write(
+    enOut("/search"),
+    renderBody(
+      renderHead(shell, {
+        title: "Search | Xala Technologies",
+        description: "Search Xala's products, services, case studies and pages.",
+        canonical: `${SITE_ORIGIN}/en/search`,
+        ogType: "website",
+        noIndex: true,
+        lang: "en",
+      }),
+      enPage("Search the site", "Products, services, case studies and pages."),
+    ),
+  );
 
   // Unknown paths return this file as HTTP 404. Writing the homepage shell
   // here is how first HTML advertised https://xala.no/ with the home title
@@ -734,18 +987,24 @@ function main(): void {
     write(llmsPath, renderLlmsTxt(posts, llmsCaseStudies, llmsServices, llmsProducts));
   }
 
+  // English twins of everything but the blog, which has none.
+  const norwegianEntries = [
+    ...staticSitemapEntries(today),
+    ...caseStudySitemapEntries(caseStudySlugs, today),
+    ...serviceSitemapEntries(Object.keys(servicePages), today),
+    ...productSitemapEntries(
+      productsData.no.filter((p) => p.slug).map((p) => p.slug as string),
+      today,
+    ),
+  ];
+  const englishEntries = norwegianEntries.map((entry) => ({
+    ...entry,
+    loc: entry.loc === SITE_ORIGIN ? `${SITE_ORIGIN}/en` : entry.loc.replace(SITE_ORIGIN, `${SITE_ORIGIN}/en`),
+  }));
+
   write(
     path.join(DIST, "sitemap.xml"),
-    renderSitemap([
-      ...staticSitemapEntries(today),
-      ...caseStudySitemapEntries(caseStudySlugs, today),
-      ...serviceSitemapEntries(Object.keys(servicePages), today),
-      ...productSitemapEntries(
-        productsData.no.filter((p) => p.slug).map((p) => p.slug as string),
-        today,
-      ),
-      ...blogSitemapEntries(posts),
-    ]),
+    renderSitemap([...norwegianEntries, ...englishEntries, ...blogSitemapEntries(posts)]),
   );
 
   // robots.txt is a tracked file in public/ and Vite copies it into dist/ — one

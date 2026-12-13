@@ -1,8 +1,8 @@
 import { useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 import SEO from './SEO';
 import UniversalHead from './UniversalHead';
-import { canonicalFor, normalizeLanguage, resolveRoute } from './routeRules';
+import { alternatesFor, canonicalFor, normalizeLanguage, resolveRoute } from './routeRules';
+import { localeFromPath } from '@/lib/locale-path';
 
 /**
  * Gives every static route its head tags from one mount point.
@@ -21,20 +21,21 @@ import { canonicalFor, normalizeLanguage, resolveRoute } from './routeRules';
  */
 const RouteSEO = () => {
   const { pathname } = useLocation();
-  const { i18n } = useTranslation();
 
   const rule = resolveRoute(pathname);
   const canonicalUrl = canonicalFor(pathname);
+  const language = localeFromPath(pathname);
+  const alternates = alternatesFor(pathname);
 
   // Rendered before the early return: a self-managed page still needs these.
-  if (rule.selfManaged) return <UniversalHead canonicalUrl={canonicalUrl} />;
+  if (rule.selfManaged) return <UniversalHead canonicalUrl={canonicalUrl} language={language} alternates={alternates} />;
 
   return (
     <>
-      <UniversalHead canonicalUrl={canonicalUrl} />
+      <UniversalHead canonicalUrl={canonicalUrl} language={language} alternates={alternates} />
       <SEO
         pageId={rule.pageId}
-        language={normalizeLanguage(i18n.language)}
+        language={normalizeLanguage(language)}
         canonicalUrl={canonicalUrl}
         ogType={rule.ogType ?? 'website'}
         noIndex={rule.noIndex ?? false}

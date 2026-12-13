@@ -1,3 +1,4 @@
+import { declaredRoutes } from '@/test/declaredRoutes';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
@@ -9,7 +10,7 @@ const LANGUAGES: Language[] = ['no', 'en', 'ar'];
 /** The routes App.tsx actually registers, read from source so the two cannot drift. */
 function routesDeclaredInApp(): string[] {
   const app = readFileSync(resolve(__dirname, '../../../App.tsx'), 'utf8');
-  return [...app.matchAll(/path="([^"]+)"/g)].map((m) => m[1]);
+  return declaredRoutes();
 }
 
 /** Turns a route pattern into a concrete path a user could visit. */
