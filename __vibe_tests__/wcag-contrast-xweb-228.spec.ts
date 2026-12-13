@@ -104,15 +104,15 @@ test.describe('XWEB-228 contrast regressions (pixel-sampled)', () => {
     }
   });
 
-  test('tjenester 03 numeral and caser badge in dark', async ({ page }) => {
+  test('tjenester hub proof figure and caser badge in dark', async ({ page }) => {
     await gotoThemed(page, 'dark', '/tjenester');
-    const step = page.locator('#hub-case').locator('xpath=preceding-sibling::p[1]');
-    await expect(step).toHaveText('03');
-    expect(await paintedTextContrast(page, step)).toBeGreaterThanOrEqual(4.5);
+    const figure = page.locator('main dl').first().locator('dd').first();
+    await expect(figure).toBeVisible();
+    expect(await paintedTextContrast(page, figure)).toBeGreaterThanOrEqual(4.5);
 
     await page.goto('/caser', { waitUntil: 'networkidle' });
     await expectHtmlTheme(page, 'dark');
-    const badge = page.locator('span').filter({ hasText: /komplett case/i }).first();
+    const badge = page.getByText(/komplett case/i).first();
     await expect(badge).toBeVisible();
     expect(await paintedTextContrast(page, badge)).toBeGreaterThanOrEqual(4.5);
   });

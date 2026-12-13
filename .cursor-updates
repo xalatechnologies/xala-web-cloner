@@ -192,3 +192,4 @@ Chunk load recovery R3 follow-up (post PR #303)
 - Removed vite:preloadError preventDefault; RouteErrorBoundary no longer exports RELOAD_KEY
 - E2e covers plain and text/html 404 bodies, direct /caser permanent 404 with at most two document loads
 - pnpm test 1551 pass; chunk-load-recovery playwright 3/3 on preview
+- CI e2e: fixed stale wcag selectors after tjenester hub refactor; print rule for homepage contact teaser trailing sheet on /en
