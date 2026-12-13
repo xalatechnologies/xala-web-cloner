@@ -42,6 +42,16 @@ function mobileDrawer(page: Page) {
   return page.getByTestId('nav-drawer');
 }
 
+/** #298 hides the header toggle while open; use the in-drawer close when present. */
+async function closeMobileDrawer(page: Page, closeLabel: string) {
+  const inDrawerClose = page.getByTestId('nav-drawer-close');
+  if ((await inDrawerClose.count()) > 0) {
+    await inDrawerClose.click();
+    return;
+  }
+  await headerMenuButton(page, closeLabel).click();
+}
+
 async function openDrawerWithCookieBanner(page: Page, path: string, menuLabel: string) {
   await page.addInitScript((key) => {
     window.localStorage.removeItem(key);
@@ -118,7 +128,7 @@ for (const { path, menuLabel, closeLabel, declineLabel, acceptLabel, kontaktHref
         await expectCenterTappable(page, contactCta);
       }
 
-      await headerMenuButton(page, closeLabel).click();
+      await closeMobileDrawer(page, closeLabel);
       await expect(drawer).toBeHidden();
 
       const banner = page.locator('[data-print-hidden]');
