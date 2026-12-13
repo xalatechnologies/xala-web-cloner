@@ -121,6 +121,10 @@ canvas {
    Meaning must survive without background colours or the dark theme: print
    re-points the reference tokens to a light, high-contrast set. */
 @media print {
+  @page {
+    background: #fff;
+  }
+
   :root,
   :root.dark {
     --background: 0 0% 100%;
@@ -175,6 +179,18 @@ canvas {
     color: #000 !important;
   }
 
+  html {
+    background-color: #fff !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html.dark {
+    background-color: #fff !important;
+    color-scheme: light !important;
+  }
+
   /* Drop decorative section washes and gradients; keep figures and photos.
      Gradient-filled text uses background-image as the glyph fill — give it a
      solid ink colour instead of stripping it to transparent. */
@@ -196,7 +212,6 @@ canvas {
   footer,
   [data-print-hidden],
   [data-sonner-toaster],
-  [data-radix-toast-viewport],
   [data-radix-dialog-overlay],
   [role="alertdialog"],
   .toaster,
@@ -206,10 +221,58 @@ canvas {
     display: none !important;
   }
 
+  html,
+  body,
+  #root {
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  .min-h-screen,
+  main.flex-1 {
+    min-height: auto !important;
+    flex: none !important;
+  }
+
+  [class*="min-h-["] {
+    min-height: auto !important;
+  }
+
+  [data-print-company] {
+    break-inside: avoid;
+    color: #333 !important;
+  }
+
+  [data-print-primary-ink] {
+    background: #fff !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+    border: 1px solid #000 !important;
+  }
+
+  [data-print-external-link] {
+    display: inline !important;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    white-space: normal !important;
+  }
+
+  a[href^="http"]:not([href*="xala.no"]) {
+    display: inline !important;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    white-space: normal !important;
+  }
+
   a[href^="http"]:not([href*="xala.no"])::after {
     content: " (" attr(href) ")";
     font-size: 0.85em;
+    display: inline;
     overflow-wrap: anywhere;
+    word-break: break-all;
+    white-space: normal;
   }
 
   h1,

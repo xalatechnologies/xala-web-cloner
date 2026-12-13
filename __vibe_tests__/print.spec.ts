@@ -1,7 +1,77 @@
 import { expect, test } from '@playwright/test';
+import {
+  COMPANY_CONTACT,
+  COMPANY_ORG_NUMBER,
+  ORGANIZATION,
+} from '../src/lib/companyIdentity';
 
 const CONSENT_KEY = 'gdpr-accepted';
 const THEME_KEY = 'theme';
+
+/** Chromium A4 print height at default scale (matches page.pdf layout). */
+const A4_PRINT_HEIGHT_PX = 1122;
+
+function pdfPageCount(pdf: Buffer): number {
+  const raw = pdf.toString('latin1');
+  const match = raw.match(/\/Type\s*\/Pages[\s\S]*?\/Count\s+(\d+)/);
+  if (match) return Number(match[1]);
+  return raw.split('/Type /Page').length - 1;
+}
+
+function relativeLuminance(channel: number): number {
+  const c = channel / 255;
+  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
+
+function contrastRatio(fg: [number, number, number], bg: [number, number, number]): number {
+  const fgL =
+    0.2126 * relativeLuminance(fg[0]) +
+    0.7152 * relativeLuminance(fg[1]) +
+    0.0722 * relativeLuminance(fg[2]);
+  const bgL =
+    0.2126 * relativeLuminance(bg[0]) +
+    0.7152 * relativeLuminance(bg[1]) +
+    0.0722 * relativeLuminance(bg[2]);
+  const lighter = Math.max(fgL, bgL);
+  const darker = Math.min(fgL, bgL);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function rgbTriplet(rgb: string): [number, number, number] | null {
+  const match = rgb.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  if (!match) return null;
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+async function withConsent(page: import('@playwright/test').Page) {
+  await page.addInitScript((key) => {
+    window.localStorage.removeItem(key);
+  }, CONSENT_KEY);
+}
+
+async function withTheme(
+  page: import('@playwright/test').Page,
+  theme: 'light' | 'dark',
+) {
+  await page.addInitScript(
+    ({ consentKey, themeKey, themeValue }) => {
+      window.localStorage.removeItem(consentKey);
+      window.localStorage.setItem(themeKey, themeValue);
+    },
+    { consentKey: CONSENT_KEY, themeKey: THEME_KEY, themeValue: theme },
+  );
+}
+
+async function contentBottomPx(page: import('@playwright/test').Page): Promise<number> {
+  return page.evaluate(() => {
+    const company = document.querySelector('[data-print-company]');
+    const main = document.querySelector('main');
+    const target = company ?? main?.lastElementChild ?? main;
+    if (!target) return document.documentElement.scrollHeight;
+    const rect = target.getBoundingClientRect();
+    return rect.bottom + window.scrollY;
+  });
+}
 
 const ROUTES = [
   { path: '/', label: 'homepage' },
@@ -47,6 +117,8 @@ function isReadableOnWhite(rgb: string): boolean {
 
 async function emulatePrint(page: import('@playwright/test').Page) {
   await page.emulateMedia({ media: 'print' });
+  // Print styles can settle a tick after media emulation in headless Chromium.
+  await page.waitForTimeout(150);
 }
 
 async function expectPrintLayout(page: import('@playwright/test').Page) {
@@ -227,7 +299,7 @@ test('/kontakt contact details stay visible in print', async ({ page }) => {
 
   const details = await page.evaluate(() => {
     const needle = ['+47 966 65 001', 'info@xala.no', 'Olav Brunborgs vei 6, 1396 Billingstad'];
-   
+
     return needle.map((text) => {
       const el = Array.from(document.querySelectorAll('#contact *')).find(
         (node) => node.childElementCount === 0 && (node.textContent || '').trim() === text,
@@ -258,3 +330,238 @@ test('/kontakt contact details stay visible in print', async ({ page }) => {
     ).toBe(true);
   }
 });
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`company line hidden on screen and visible in print (/, ${theme})`, async ({ page }) => {
+    await withTheme(page, theme);
+    await page.goto('/');
+    if (theme === 'dark') await page.reload();
+    await page.waitForSelector('[data-print-company]', { state: 'attached', timeout: 5000 });
+
+    const onScreen = await page.evaluate(() => {
+      const el = document.querySelector('[data-print-company]');
+      if (!el) return { found: false as const };
+      const style = getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      return {
+        found: true as const,
+        display: style.display,
+        height: rect.height,
+        text: (el.textContent || '').trim(),
+      };
+    });
+
+    expect(onScreen.found).toBe(true);
+    if (!onScreen.found) return;
+    expect(onScreen.display, 'company line should not take screen layout').toBe('none');
+    expect(onScreen.height).toBe(0);
+    expect(onScreen.text).toContain(ORGANIZATION);
+    expect(onScreen.text).toContain(COMPANY_ORG_NUMBER);
+    expect(onScreen.text).toContain(COMPANY_CONTACT.email);
+
+    await emulatePrint(page);
+
+    const inPrint = await page.evaluate(() => {
+      const el = document.querySelector('[data-print-company]');
+      if (!el) return { found: false as const };
+      const style = getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      return {
+        found: true as const,
+        display: style.display,
+        height: rect.height,
+        text: (el.textContent || '').trim(),
+      };
+    });
+
+    expect(inPrint.found).toBe(true);
+    if (!inPrint.found) return;
+    expect(inPrint.display).not.toBe('none');
+    expect(inPrint.height).toBeGreaterThan(0);
+    expect(inPrint.text).toContain(COMPANY_CONTACT.phone);
+    expect(inPrint.text).toContain(COMPANY_CONTACT.address);
+  });
+}
+
+test('external link URL suffix wraps within a few lines in print', async ({ page }) => {
+  await withConsent(page);
+  await page.goto('/');
+  await page.waitForSelector('a[href="https://digilist.no"]', { timeout: 10000 });
+  await emulatePrint(page);
+
+  const layout = await page.evaluate(() => {
+    const link = document.querySelector(
+      'a[data-print-external-link][href="https://digilist.no"]',
+    ) as HTMLElement | null;
+    if (!link) return { found: false as const };
+    const style = getComputedStyle(link);
+    const lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2;
+    const after = getComputedStyle(link, '::after');
+    return {
+      found: true as const,
+      linkHeight: link.offsetHeight,
+      lineHeight,
+      afterWhiteSpace: after.whiteSpace,
+      afterWordBreak: after.wordBreak,
+      linkDisplay: style.display,
+    };
+  });
+
+  expect(layout.found).toBe(true);
+  if (!layout.found) return;
+  expect(['inline', 'block']).toContain(layout.linkDisplay);
+  expect(layout.afterWordBreak).toBe('break-all');
+  expect(layout.linkHeight / layout.lineHeight).toBeLessThan(3);
+});
+
+for (const { path, label } of [
+  { path: '/', label: 'homepage' },
+  { path: '/en', label: 'English homepage' },
+] as const) {
+  test(`${label} PDF has no large trailing blank run (${path})`, async ({ page }) => {
+    await withConsent(page);
+    await page.goto(path);
+    await page.waitForSelector('[data-print-company]', { state: 'attached', timeout: 5000 });
+    await emulatePrint(page);
+
+    const lastBottom = await contentBottomPx(page);
+    const layoutHeight = await page.evaluate(
+      () => document.documentElement.scrollHeight,
+    );
+
+    const pdf = await page.pdf({ format: 'A4' });
+    const pages = pdfPageCount(pdf);
+    const contentPages = Math.ceil(lastBottom / A4_PRINT_HEIGHT_PX);
+    const maxAllowed = contentPages + 1;
+
+    expect(
+      layoutHeight,
+      'viewport-height wrappers must not inflate print document height',
+    ).toBeLessThan(10_000);
+    expect(pages, `PDF pages ${pages} vs content depth ~${contentPages}`).toBeLessThanOrEqual(
+      maxAllowed,
+    );
+    expect(pages).toBeGreaterThanOrEqual(Math.max(1, contentPages - 1));
+
+    const hasLateInk = await page.evaluate((minY) => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node: Node | null;
+      while ((node = walker.nextNode())) {
+        const text = (node.textContent || '').replace(/\s+/g, ' ').trim();
+        if (text.length < 20) continue;
+        const el = node.parentElement;
+        if (!el) continue;
+        if (getComputedStyle(el).display === 'none') continue;
+        const bottom = el.getBoundingClientRect().bottom + window.scrollY;
+        if (bottom >= minY) return true;
+      }
+      return false;
+    }, lastBottom - A4_PRINT_HEIGHT_PX * 0.5);
+
+    expect(hasLateInk, 'last printable band should still contain text').toBe(true);
+  });
+}
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`primary button text is opaque dark on white in print (/, ${theme})`, async ({ page }) => {
+    await withTheme(page, theme);
+    await page.goto('/');
+    if (theme === 'dark') await page.reload();
+    await page.waitForSelector('a[href="https://digilist.no"]', { timeout: 10000 });
+    await emulatePrint(page);
+    await page.waitForFunction(
+      () => {
+        const el = document.querySelector(
+          'a[data-print-external-link][href="https://digilist.no"] [data-print-primary-ink]',
+        );
+        if (!el) return false;
+        const style = getComputedStyle(el);
+        const fill =
+          style.webkitTextFillColor && style.webkitTextFillColor !== 'initial'
+            ? style.webkitTextFillColor
+            : style.color;
+        return fill === 'rgb(0, 0, 0)';
+      },
+      undefined,
+      { timeout: 5000 },
+    );
+
+    const buttonInk = await page.evaluate(() => {
+      const btn = document.querySelector(
+        'a[data-print-external-link][href="https://digilist.no"] [data-print-primary-ink]',
+      ) as HTMLElement | null;
+      if (!btn) return { found: false as const };
+      const style = getComputedStyle(btn);
+      const fill =
+        style.webkitTextFillColor && style.webkitTextFillColor !== 'initial'
+          ? style.webkitTextFillColor
+          : style.color;
+      const parsed = fill.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      const opacity = parsed?.[4] === undefined ? 1 : Number(parsed[4]);
+      return { found: true as const, fill, opacity };
+    });
+
+    expect(buttonInk.found).toBe(true);
+    if (!buttonInk.found) return;
+    expect(buttonInk.opacity).toBeGreaterThanOrEqual(0.95);
+    const triplet = rgbTriplet(buttonInk.fill);
+    expect(triplet, `unexpected fill ${buttonInk.fill}`).not.toBeNull();
+    if (!triplet) return;
+    const ratio = contrastRatio(triplet, [255, 255, 255]);
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
+const DARK_BLOG_PROSE_SLUGS = [
+  'ki-pa-gamle-vaner-holder-ikke',
+  'hvem-eier-koden-i-en-kundeleveranse',
+  'responstid-per-hendelsestype',
+] as const;
+
+for (const slug of DARK_BLOG_PROSE_SLUGS) {
+  test(`dark theme blog prose prints with light ink on white (/blogg/${slug})`, async ({ page }) => {
+    await withTheme(page, 'dark');
+    await page.goto(`/blogg/${slug}`);
+    await page.reload();
+    await page.waitForSelector('main .prose', { timeout: 15_000 });
+
+    await emulatePrint(page);
+
+    const colors = await page.evaluate(() => {
+      const htmlBg = getComputedStyle(document.documentElement).backgroundColor;
+      const prose = document.querySelector('main .prose.prose-lg') ?? document.querySelector('main .prose');
+      const paragraph = prose?.querySelector('p');
+      const h2 = prose?.querySelector('h2');
+      const pick = (el: Element | null | undefined) => {
+        if (!el) return { found: false as const };
+        const style = getComputedStyle(el);
+        const fill =
+          style.webkitTextFillColor && style.webkitTextFillColor !== 'initial'
+            ? style.webkitTextFillColor
+            : style.color;
+        return { found: true as const, fill };
+      };
+      return {
+        htmlBg,
+        isDarkHtml: document.documentElement.classList.contains('dark'),
+        body: pick(paragraph),
+        h2: pick(h2),
+      };
+    });
+
+    expect(colors.isDarkHtml, 'screen theme should remain dark before print').toBe(true);
+    expect(isWhite(colors.htmlBg), `html background is ${colors.htmlBg}, expected white`).toBe(true);
+    expect(colors.body.found, 'blog prose should include a paragraph').toBe(true);
+    expect(colors.h2.found, 'blog prose should include an h2').toBe(true);
+    if (!colors.body.found || !colors.h2.found) return;
+
+    const bodyRgb = rgbTriplet(colors.body.fill);
+    const h2Rgb = rgbTriplet(colors.h2.fill);
+    expect(bodyRgb, `body ink ${colors.body.fill}`).not.toBeNull();
+    expect(h2Rgb, `h2 ink ${colors.h2.fill}`).not.toBeNull();
+    if (!bodyRgb || !h2Rgb) return;
+
+    expect(contrastRatio(bodyRgb, [255, 255, 255])).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(h2Rgb, [255, 255, 255])).toBeGreaterThanOrEqual(4.5);
+  });
+}

@@ -6,6 +6,7 @@ import { lazyRoute } from './lib/lazy-route';
 import { HelmetProvider } from 'react-helmet-async';
 import AppProviders from './components/providers/AppProviders';
 import { GDPRNotification } from './components/gdpr/GDPRNotification';
+import { PrintCompanyLine } from './components/print/PrintCompanyLine';
 import { ChatWidget } from './components/chat/ChatWidget';
 import ScrollToTop from './components/ScrollToTop';
 import PageLoader from './components/PageLoader';
@@ -120,6 +121,7 @@ const App = () => {
               </Routes>
               <GDPRNotification />
               <ChatWidget />
+              <PrintCompanyLine />
             </Suspense>
           </RouteErrorBoundary>
         </Router>

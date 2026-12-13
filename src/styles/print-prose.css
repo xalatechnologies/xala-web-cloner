@@ -1,0 +1,78 @@
+/* Loaded after Tailwind so print prose tokens beat dark:prose-invert. */
+@media print {
+  .prose {
+    --tw-prose-body: #374151 !important;
+    --tw-prose-headings: #111827 !important;
+    --tw-prose-lead: #4b5563 !important;
+    --tw-prose-links: #1f2937 !important;
+    --tw-prose-bold: #111827 !important;
+    --tw-prose-counters: #6b7280 !important;
+    --tw-prose-bullets: #d1d5db !important;
+    --tw-prose-hr: #e5e7eb !important;
+    --tw-prose-quotes: #111827 !important;
+    --tw-prose-quote-borders: #d1d5db !important;
+    --tw-prose-captions: #6b7280 !important;
+    --tw-prose-kbd: #111827 !important;
+    --tw-prose-code: #111827 !important;
+    --tw-prose-pre-code: #111827 !important;
+    --tw-prose-pre-bg: #f3f4f6 !important;
+    --tw-prose-th-borders: #d1d5db !important;
+    --tw-prose-td-borders: #e5e7eb !important;
+    --tw-prose-invert-body: #374151 !important;
+    --tw-prose-invert-headings: #111827 !important;
+    --tw-prose-invert-lead: #4b5563 !important;
+    --tw-prose-invert-links: #1f2937 !important;
+    --tw-prose-invert-bold: #111827 !important;
+    --tw-prose-invert-counters: #6b7280 !important;
+    --tw-prose-invert-bullets: #9ca3af !important;
+    --tw-prose-invert-hr: #d1d5db !important;
+    --tw-prose-invert-quotes: #111827 !important;
+    --tw-prose-invert-quote-borders: #d1d5db !important;
+    --tw-prose-invert-captions: #6b7280 !important;
+    --tw-prose-invert-kbd: #111827 !important;
+    --tw-prose-invert-code: #111827 !important;
+    --tw-prose-invert-pre-code: #111827 !important;
+    --tw-prose-invert-pre-bg: #f3f4f6 !important;
+    --tw-prose-invert-th-borders: #9ca3af !important;
+    --tw-prose-invert-td-borders: #d1d5db !important;
+    color: #374151 !important;
+  }
+
+  .prose
+    :where(p, li, td, th, blockquote, figcaption, strong, em, dt, dd):not(
+      :where([class~='not-prose'], [class~='not-prose'] *)
+    ) {
+    color: #374151 !important;
+  }
+
+  .prose
+    :where(h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+  }
+
+  .prose :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+    color: #1f2937 !important;
+  }
+
+  .prose
+    :where(blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+  }
+
+  .prose :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+    color: #111827 !important;
+  }
+
+  .prose :where(pre):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+    color: #111827 !important;
+    background-color: #f3f4f6 !important;
+  }
+
+  .prose
+    :where(thead th, tbody td, tbody th):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+    color: #374151 !important;
+    border-color: #e5e7eb !important;
+  }
+}
