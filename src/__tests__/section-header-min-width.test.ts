@@ -29,4 +29,14 @@ describe('section header shrink', () => {
       expect(body).toMatch(/-webkit-hyphens:\s*auto/);
     }
   });
+
+  it('lets page and subsection headings shrink and wrap in narrow flex rows', () => {
+    for (const className of ['page-heading', 'subsection-heading']) {
+      const body = componentRule(css, className);
+      expect(body).toMatch(/min-width:\s*0/);
+      expect(body).toMatch(/overflow-wrap:\s*anywhere/);
+      expect(body).toMatch(/(?<!-webkit-)hyphens:\s*auto/);
+      expect(body).toMatch(/-webkit-hyphens:\s*auto/);
+    }
+  });
 });

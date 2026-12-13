@@ -413,6 +413,10 @@
     @apply font-bold tracking-tight text-foreground;
     font-size: clamp(1.5rem, 2.5vw, var(--ds-text-subsection));
     line-height: 1.2;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    -webkit-hyphens: auto;
   }
 
   /* A heading on a card. */
@@ -503,6 +507,11 @@
     @apply font-bold tracking-tight text-foreground;
     font-size: clamp(2.25rem, 5vw, var(--ds-text-page));
     line-height: var(--ds-leading-tight);
+    /* Flex rows (service H1 + icon): shrink min-content without clipping desktop. */
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    -webkit-hyphens: auto;
   }
 
   /* Display titles that would split a short word mid-glyph

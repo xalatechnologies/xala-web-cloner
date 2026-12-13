@@ -171,11 +171,11 @@ export default function TjenesteDetaljPage() {
         </div>
 
         <header className="container mx-auto px-4 pb-4 pt-6">
-          <div className="flex items-center gap-3">
-            <span className="card-icon">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="card-icon shrink-0">
               <Icon aria-hidden="true" />
             </span>
-            <h1 className="page-heading">
+            <h1 className="min-w-0 flex-1 page-heading">
               {copy.title}
             </h1>
           </div>
@@ -282,7 +282,7 @@ export default function TjenesteDetaljPage() {
                       to={`/tjenester/${child.slug}`}
                       className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50"
                     >
-                      <span className="flex items-center gap-2 card-heading">
+                      <span className="flex min-w-0 items-center gap-2 card-heading [overflow-wrap:anywhere]">
                         {childCopy.title}
                         <ArrowRight
                           className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5"
