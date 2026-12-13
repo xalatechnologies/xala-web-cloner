@@ -194,6 +194,14 @@ export async function paintedFocusRingContrast(page: Page, locator: Locator): Pr
     const blend = (fg: { rgb: [number, number, number]; a: number }, bg: [number, number, number]) =>
       fg.rgb.map((c, i) => c * fg.a + bg[i] * (1 - fg.a)) as [number, number, number];
 
+    const destructiveToast = el.closest('[data-state].destructive');
+    if (destructiveToast) {
+      const surface = parse(getComputedStyle(destructiveToast).backgroundColor);
+      if (surface && surface.a > 0.08) {
+        return blend(surface, [255, 255, 255]);
+      }
+    }
+
     const rect = el.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const y = Math.max(4, rect.top - 16);
@@ -212,11 +220,15 @@ export async function paintedFocusRingContrast(page: Page, locator: Locator): Pr
     if (cls.includes('ring-primary/60')) {
       return { token: root.getPropertyValue('--primary').trim(), alpha: 0.6 };
     }
+    if (
+      cls.includes('group-[.destructive]:focus:ring-destructive-foreground') ||
+      cls.includes('ring-destructive-foreground') ||
+      cls.includes('focus:ring-destructive-foreground')
+    ) {
+      return { token: root.getPropertyValue('--destructive-foreground').trim(), alpha: 1 };
+    }
     if (cls.includes('ring-ring') || cls.includes('focus:ring-ring')) {
       return { token: root.getPropertyValue('--ring').trim(), alpha: 1 };
-    }
-    if (cls.includes('ring-destructive-foreground') || cls.includes('focus:ring-destructive-foreground')) {
-      return { token: root.getPropertyValue('--destructive-foreground').trim(), alpha: 1 };
     }
     return { token: root.getPropertyValue('--ring').trim(), alpha: 1 };
   }, className);

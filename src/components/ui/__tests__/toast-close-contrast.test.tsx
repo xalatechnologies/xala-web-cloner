@@ -4,7 +4,11 @@ import * as ToastPrimitives from '@radix-ui/react-toast';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ToastClose } from '../toast';
-import { resolveCloseStates, type CloseVariant } from './toast-close-class-spec';
+import {
+  pickVisibleElementOpacity,
+  resolveCloseStates,
+  type CloseVariant,
+} from './toast-close-class-spec';
 
 /**
  * Toast close is a non-text control (WCAG 1.4.11). The icon and its focus ring
@@ -62,6 +66,22 @@ function tokenRgb(theme: ThemeVars, name: string, alpha = 1, surface = 'backgrou
   return alpha >= 1 ? fg : over(fg, alpha, base);
 }
 
+function visibleIconContrast(
+  theme: ThemeVars,
+  themeName: keyof typeof THEMES,
+  className: string,
+  variant: CloseVariant,
+  interaction: 'restingIcon' | 'hoverIcon',
+) {
+  const states = resolveCloseStates(className, themeName, variant);
+  const spec = states[interaction];
+  const surface = toRgb(theme[states.iconSurface]);
+  const iconRgb = toRgb(theme[spec.token]);
+  const effectiveAlpha = Math.min(1, spec.alpha * states.visibleElementOpacity);
+  const painted = over(iconRgb, effectiveAlpha, surface);
+  return ratio(painted, surface);
+}
+
 function renderToastCloseClassName(variant: CloseVariant): string {
   const groupClass = variant === 'destructive' ? 'group destructive' : 'group';
   const { container } = render(
@@ -93,6 +113,20 @@ describe('ToastClose class contract', () => {
       .replace('text-foreground/50', '');
     expect(() => resolveCloseStates(stripped, 'dark', 'default')).toThrow(/no text colour/);
   });
+
+  it('drops contrast below 7:1 when dark resting colour reverts to foreground/50', () => {
+    const reverted = toastCloseClassName
+      .replace('dark:text-muted-foreground', 'dark:text-foreground/50');
+    const value = visibleIconContrast(dark, 'dark', reverted, 'default', 'restingIcon');
+    expect(value).toBeLessThan(7);
+  });
+
+  it('fails contrast when dark:opacity-40 is applied while visible', () => {
+    const faded = `${toastCloseClassName} dark:opacity-40`;
+    expect(pickVisibleElementOpacity(faded, 'dark')).toBe(0.4);
+    const value = visibleIconContrast(dark, 'dark', faded, 'default', 'restingIcon');
+    expect(value).toBeLessThan(7);
+  });
 });
 
 describe.each(Object.keys(THEMES) as (keyof typeof THEMES)[])('ToastClose contrast (%s)', (themeName) => {
@@ -101,19 +135,17 @@ describe.each(Object.keys(THEMES) as (keyof typeof THEMES)[])('ToastClose contra
   const contrastIcon = (
     variant: CloseVariant,
     interaction: 'restingIcon' | 'hoverIcon',
-  ) => {
-    const states = resolveCloseStates(toastCloseClassName, themeName, variant);
-    const spec = states[interaction];
-    const surface = toRgb(theme[states.iconSurface]);
-    const icon = tokenRgb(theme, spec.token, spec.alpha, states.iconSurface);
-    return ratio(icon, surface);
-  };
+    className = toastCloseClassName,
+  ) => visibleIconContrast(theme, themeName, className, variant, interaction);
 
   it('default variant icon meets non-text contrast on the toast surface', () => {
     for (const interaction of ['restingIcon', 'hoverIcon'] as const) {
       const value = contrastIcon('default', interaction);
       expect(value).toBeGreaterThanOrEqual(3);
-      if (themeName === 'dark') {
+      if (themeName === 'dark' && interaction === 'restingIcon') {
+        expect(value).toBeGreaterThanOrEqual(7);
+      }
+      if (themeName === 'dark' && interaction === 'hoverIcon') {
         expect(value).toBeGreaterThanOrEqual(4.5);
       }
     }
@@ -131,8 +163,13 @@ describe.each(Object.keys(THEMES) as (keyof typeof THEMES)[])('ToastClose contra
     const surface = toRgb(theme[states.iconSurface]);
     for (const interaction of ['restingIcon', 'hoverIcon'] as const) {
       const spec = states[interaction];
-      const icon = tokenRgb(theme, spec.token, spec.alpha);
-      expect(ratio(icon, surface)).toBeGreaterThanOrEqual(3);
+      const iconRgb = toRgb(theme[spec.token]);
+      const painted = over(
+        iconRgb,
+        Math.min(1, spec.alpha * states.visibleElementOpacity),
+        surface,
+      );
+      expect(ratio(painted, surface)).toBeGreaterThanOrEqual(3);
     }
     const ring = tokenRgb(theme, states.focusRing.token, states.focusRing.alpha);
     expect(ratio(ring, surface)).toBeGreaterThanOrEqual(3);

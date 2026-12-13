@@ -13,6 +13,8 @@ export type ResolvedCloseStates = {
   focusRing: TextSpec;
   focusRingOffsetSurface: 'background' | 'destructive';
   iconSurface: 'background' | 'destructive';
+  /** Opacity when the dismiss control is shown (after group-hover / focus). */
+  visibleElementOpacity: number;
 };
 
 const TEXT_RE =
@@ -20,6 +22,8 @@ const TEXT_RE =
 const RING_RE =
   /^(?:(group-\[\.destructive\]):)?(?:(dark):)?focus:ring-(?!offset)(\d+|[a-z]+(?:-[a-z]+)*)$/;
 const RING_OFFSET_RE = /^(?:(group-\[\.destructive\]):)?focus:ring-offset-([a-z]+(?:-[a-z]+)*)$/;
+const OPACITY_RE =
+  /^(?:(group-\[\.destructive\]):)?(?:(dark):)?(?:(hover|focus|group-hover):)?opacity-(\d+)$/;
 
 type ParsedText = {
   destructive: boolean;
@@ -45,6 +49,47 @@ function parseTextClasses(className: string): ParsedText[] {
     });
   });
   return out;
+}
+
+function parseOpacityClasses(className: string): ParsedOpacity[] {
+  const out: ParsedOpacity[] = [];
+  className.split(/\s+/).forEach((raw, index) => {
+    const m = raw.match(OPACITY_RE);
+    if (!m) return;
+    out.push({
+      destructive: m[1] === 'group-[.destructive]',
+      dark: m[2] === 'dark',
+      pseudo: (m[3] as ParsedOpacity['pseudo']) ?? 'none',
+      value: Number(m[4]) / 100,
+      index,
+    });
+  });
+  return out;
+}
+
+/**
+ * Opacity when the toast group is hovered (how the pixel e2e samples the dismiss control).
+ * Utilities are applied in merged class order; the last matching rule wins. When a
+ * `group-hover:opacity-*` utility is present it models the hovered toast (the close
+ * is visible); any later theme opacity utility still applies on top.
+ */
+export function pickVisibleElementOpacity(className: string, theme: CloseTheme): number {
+  let opacity = 1;
+  let sawGroupHover = false;
+  for (const raw of className.split(/\s+/)) {
+    const m = raw.match(OPACITY_RE);
+    if (!m || m[1] === 'group-[.destructive]') continue;
+    if ((m[2] === 'dark') !== (theme === 'dark')) continue;
+    const pseudo = m[3] ?? 'none';
+    if (pseudo === 'hover' || pseudo === 'focus') continue;
+    if (pseudo === 'group-hover') {
+      sawGroupHover = true;
+      opacity = Number(m[4]) / 100;
+    } else if (!sawGroupHover || pseudo !== 'none') {
+      opacity = Number(m[4]) / 100;
+    }
+  }
+  return opacity;
 }
 
 function pickTextColor(
@@ -116,5 +161,6 @@ export function resolveCloseStates(
     hoverIcon: pickTextColor(className, theme, variant, 'hover'),
     focusRing: ring,
     focusRingOffsetSurface: offsetSurface,
+    visibleElementOpacity: pickVisibleElementOpacity(className, theme),
   };
 }

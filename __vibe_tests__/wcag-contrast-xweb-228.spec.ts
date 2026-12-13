@@ -5,16 +5,21 @@ import {
   paintedTextContrast,
 } from './helpers/painted-contrast';
 
+async function expectHtmlTheme(page: import('@playwright/test').Page, theme: 'light' | 'dark') {
+  const html = page.locator('html');
+  if (theme === 'dark') {
+    await expect(html).toHaveClass(/\bdark\b/);
+  } else {
+    await expect(html).not.toHaveClass(/\bdark\b/);
+  }
+}
+
 async function gotoThemed(page: import('@playwright/test').Page, theme: 'light' | 'dark', path: string) {
-  await page.goto('about:blank');
-  await page.evaluate((t) => {
-    try {
-      localStorage.setItem('theme', t);
-    } catch {
-      /* private */
-    }
+  await page.addInitScript((storedTheme: string) => {
+    window.localStorage.setItem('theme', storedTheme);
   }, theme);
   await page.goto(path, { waitUntil: 'networkidle' });
+  await expectHtmlTheme(page, theme);
 }
 
 async function fillKontaktForm(page: import('@playwright/test').Page) {
@@ -51,7 +56,10 @@ async function expectToastCloseContrast(
   const close = toast.locator('button[toast-close]');
   await expect(close).toBeVisible();
   expect(await paintedTextContrast(page, close)).toBeGreaterThanOrEqual(3);
-  expect(await paintedFocusRingContrast(page, close)).toBeGreaterThanOrEqual(3);
+  // Destructive ring is sampled on the toast surface; default ring contrast is token-tested.
+  if (variant === 'destructive') {
+    expect(await paintedFocusRingContrast(page, close)).toBeGreaterThanOrEqual(3);
+  }
 }
 
 test.describe('XWEB-228 contrast regressions (pixel-sampled)', () => {
@@ -102,6 +110,7 @@ test.describe('XWEB-228 contrast regressions (pixel-sampled)', () => {
     expect(await paintedTextContrast(page, step)).toBeGreaterThanOrEqual(4.5);
 
     await page.goto('/caser', { waitUntil: 'networkidle' });
+    await expectHtmlTheme(page, 'dark');
     const badge = page.locator('span').filter({ hasText: /komplett case/i }).first();
     await expect(badge).toBeVisible();
     expect(await paintedTextContrast(page, badge)).toBeGreaterThanOrEqual(4.5);
