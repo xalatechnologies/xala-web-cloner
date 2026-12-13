@@ -139,7 +139,7 @@ export default function TjenesteDetaljPage() {
   ];
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
       <Helmet>
         <title>{copy.metaTitle}</title>
         <meta name="description" content={copy.metaDescription} />
@@ -174,12 +174,13 @@ export default function TjenesteDetaljPage() {
         </div>
 
         <header className="container mx-auto px-4 pb-4 pt-6">
-          <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center">
             <span className="card-icon shrink-0">
               <Icon aria-hidden="true" />
             </span>
             <ServiceDetailHeading
               title={serviceHeadingTitle(page.slug, copy.title, language)}
+              plainTitle={copy.title}
             />
           </div>
           <p className="mt-6 max-w-[62ch] section-lead">
@@ -276,17 +277,18 @@ export default function TjenesteDetaljPage() {
             >
               {t('servicePage.childrenTitle', 'Løsninger vi bygger på denne plattformen')}
             </h2>
-            <ul className="mt-10 grid gap-5 md:grid-cols-3">
+            <ul className="mt-10 grid min-w-0 gap-5 lg:grid-cols-3">
               {children.map((child) => {
                 const childCopy = localised(child);
                 return (
-                  <li key={child.slug}>
+                  <li key={child.slug} className="min-w-0">
                     <Link
                       to={`/tjenester/${child.slug}`}
-                      className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50"
+                      aria-label={childCopy.title}
+                      className="group flex h-full min-w-0 flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50"
                     >
-                      <span className="flex min-w-0 items-center gap-2 card-heading">
-                        {serviceHeadingTitle(child.slug, childCopy.title, language)}
+                      <span className="flex min-w-0 items-center gap-2 break-words card-heading" aria-hidden>
+                        {childCopy.title}
                         <ArrowRight
                           className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5"
                           aria-hidden="true"

@@ -4,33 +4,67 @@ import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 
 const MOBILE_VIEWPORTS = [320, 360, 375, 390] as const;
-const EXTRA_VIEWPORTS = [768, 1280] as const;
+const DESKTOP_VIEWPORTS = [768, 1024, 1280, 1440] as const;
 const SLUGS = Object.keys(
   JSON.parse(
     readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../src/data/service-pages.json'), 'utf8'),
   ),
 );
 
-/** Disables automatic hyphenation so overflow must be solved by layout/soft hyphens. */
 const NO_HYPHENS =
   'h1,h2,h3,h4,h5,h6,.heading,.page-heading{hyphens:none !important;-webkit-hyphens:none !important;}';
 
-/** Words split across lines except at soft hyphen or ASCII hyphen. */
-async function h1MidWordBreaks(page: import('@playwright/test').Page): Promise<string[]> {
+type H1Layout = {
+  scrollWidth: number;
+  innerWidth: number;
+  lineCount: number;
+  midWordSegments: string[];
+  orphanLines: string[];
+};
+
+async function measureServiceH1(page: import('@playwright/test').Page): Promise<H1Layout> {
   return page.evaluate(() => {
     const h1 = document.querySelector('header h1.page-heading');
-    if (!h1) return [];
+    const root = document.documentElement;
+    const innerWidth = window.innerWidth;
+    const scrollWidth = root.scrollWidth;
 
-    const breaks: string[] = [];
+    if (!h1) {
+      return {
+        scrollWidth,
+        innerWidth,
+        lineCount: 0,
+        midWordSegments: ['missing-h1'],
+        orphanLines: [],
+      };
+    }
+
+    const SHY = '\u00AD';
+    const midWordSegments: string[] = [];
+    const lineTexts = new Map<number, string>();
+
+    const addToLine = (top: number, chunk: string) => {
+      const key = Math.round(top);
+      lineTexts.set(key, (lineTexts.get(key) ?? '') + chunk);
+    };
+
     const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
     let node: Node | null;
-
     while ((node = walker.nextNode())) {
       const text = node.textContent || '';
       const tokens = text.split(/(\s+)/);
       let cursor = 0;
+
       for (const token of tokens) {
-        if (!token || /^\s+$/.test(token)) {
+        if (!token) continue;
+        if (/^\s+$/.test(token)) {
+          for (let i = 0; i < token.length; i += 1) {
+            const charRange = document.createRange();
+            charRange.setStart(node, cursor + i);
+            charRange.setEnd(node, cursor + i + 1);
+            const rect = charRange.getClientRects()[0];
+            if (rect) addToLine(rect.top, token[i] ?? '');
+          }
           cursor += token.length;
           continue;
         }
@@ -39,23 +73,29 @@ async function h1MidWordBreaks(page: import('@playwright/test').Page): Promise<s
         const segments = token.split(/([\u00AD-])/);
         let within = 0;
         for (const segment of segments) {
-          if (segment === '\u00AD' || segment === '-') {
+          if (segment === SHY || segment === '-') {
             within += segment.length;
             continue;
           }
-          if (segment.length < 2) {
-            within += segment.length;
-            continue;
-          }
+          if (!segment) continue;
 
           const start = tokenStart + within;
           const wordRange = document.createRange();
           wordRange.setStart(node, start);
           wordRange.setEnd(node, start + segment.length);
-          const tops = new Set(
-            Array.from(wordRange.getClientRects()).map((rect) => Math.round(rect.top)),
-          );
-          if (tops.size > 1) breaks.push(segment);
+          const rects = Array.from(wordRange.getClientRects());
+          const tops = new Set(rects.map((rect) => Math.round(rect.top)));
+          if (segment.length >= 2 && tops.size > 1) {
+            midWordSegments.push(segment);
+          }
+
+          for (let i = 0; i < segment.length; i += 1) {
+            const charRange = document.createRange();
+            charRange.setStart(node, start + i);
+            charRange.setEnd(node, start + i + 1);
+            const rect = charRange.getClientRects()[0];
+            if (rect) addToLine(rect.top, segment[i] ?? '');
+          }
 
           within += segment.length;
         }
@@ -63,7 +103,20 @@ async function h1MidWordBreaks(page: import('@playwright/test').Page): Promise<s
       }
     }
 
-    return breaks;
+    const orphanLines: string[] = [];
+    for (const line of lineTexts.values()) {
+      const trimmed = line.replace(/\s+/g, ' ').trim();
+      if (!trimmed) continue;
+      if (trimmed === 's' || trimmed === 'er') orphanLines.push(trimmed);
+    }
+
+    return {
+      scrollWidth,
+      innerWidth,
+      lineCount: lineTexts.size,
+      midWordSegments,
+      orphanLines,
+    };
   });
 }
 
@@ -71,51 +124,45 @@ for (const slug of SLUGS) {
   for (const prefix of ['', '/en'] as const) {
     const route = `${prefix}/tjenester/${slug}`;
     const menuLabel = prefix === '/en' ? 'Open menu' : 'Åpne meny';
-    const isNo = prefix === '';
 
-    for (const width of [...MOBILE_VIEWPORTS, ...EXTRA_VIEWPORTS]) {
-      test(`service page ${route} at ${width}px: no overflow, menu on-screen, clean H1 wraps`, async ({
-        page,
-      }) => {
+    for (const width of [...MOBILE_VIEWPORTS, ...DESKTOP_VIEWPORTS]) {
+      test(`service page ${route} at ${width}px: layout and H1 wrap quality`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });
         await page.goto(route);
 
         await expect(page.locator('h1.page-heading')).toBeVisible();
-
         await page.addStyleTag({ content: NO_HYPHENS });
         await page.waitForTimeout(250);
 
-        const measured = await page.evaluate(() => {
-          const root = document.documentElement;
-          return {
-            scrollWidth: root.scrollWidth,
-            innerWidth: window.innerWidth,
-          };
-        });
+        const layout = await measureServiceH1(page);
 
-        expect(
-          measured.scrollWidth,
-          `document scrollWidth at ${width}px on ${route}`,
-        ).toBe(measured.innerWidth);
+        expect(layout.scrollWidth, `scrollWidth at ${width}px on ${route}`).toBe(layout.innerWidth);
 
         if (width < 1024) {
           const menu = page.getByRole('button', { name: menuLabel, exact: true });
           await expect(menu).toBeVisible();
-
           const menuBox = await menu.boundingBox();
           expect(menuBox).not.toBeNull();
-          expect(
-            menuBox!.x + menuBox!.width,
-            `menu button right edge at ${width}px on ${route}`,
-          ).toBeLessThanOrEqual(width + 0.5);
+          expect(menuBox!.x + menuBox!.width, `menu at ${width}px on ${route}`).toBeLessThanOrEqual(
+            width + 0.5,
+          );
         }
 
-        if (isNo) {
-          const breaks = await h1MidWordBreaks(page);
+        expect(
+          layout.midWordSegments,
+          `mid-word H1 segments at ${width}px on ${route}`,
+        ).toHaveLength(0);
+
+        expect(
+          layout.orphanLines,
+          `orphan H1 line fragments at ${width}px on ${route}: ${layout.orphanLines.join(' | ')}`,
+        ).toHaveLength(0);
+
+        if (width === 320) {
           expect(
-            breaks,
-            `H1 must not break mid-word without hyphen at ${width}px on ${route}: ${breaks.join(', ')}`,
-          ).toHaveLength(0);
+            layout.lineCount,
+            `H1 line count at 320px on ${route}`,
+          ).toBeLessThanOrEqual(4);
         }
       });
     }
