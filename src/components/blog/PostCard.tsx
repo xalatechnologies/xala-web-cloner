@@ -1,14 +1,17 @@
 import { Link } from '@/lib/localized-router';
 import { BLOG_PATH, formatDate } from '@/lib/blog/seo';
 import type { BlogPost } from '@/lib/blog/types';
+import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 
 interface PostCardProps {
   post: BlogPost;
   /** The first card on the index gets the visual weight and the h2. */
   featured?: boolean;
+  /** English pages linking into Norwegian-only posts. */
+  labelNorwegianOnly?: boolean;
 }
 
-export default function PostCard({ post, featured = false }: PostCardProps) {
+export default function PostCard({ post, featured = false, labelNorwegianOnly = false }: PostCardProps) {
   return (
     <article
       className={`group relative flex flex-col overflow-hidden rounded-2xl border border-border/40 bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
@@ -45,8 +48,12 @@ export default function PostCard({ post, featured = false }: PostCardProps) {
         </div>
 
         <h3 className={`card-heading leading-snug ${featured ? 'md:text-2xl' : ''}`}>
-          <Link to={`${BLOG_PATH}/${post.slug}`} className="after:absolute after:inset-0 hover:underline">
+          <Link
+            to={`${BLOG_PATH}/${post.slug}`}
+            className="inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5 after:absolute after:inset-0 hover:underline"
+          >
             {post.title}
+            {labelNorwegianOnly ? <InNorwegianLabel /> : null}
           </Link>
         </h3>
 

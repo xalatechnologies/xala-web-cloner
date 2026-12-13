@@ -38,3 +38,4 @@ dist-ssr
 
 # Agent fleet knowledge store (XWEB host) — memory, learning, crawl db
 .xaheen/
+test-results/
