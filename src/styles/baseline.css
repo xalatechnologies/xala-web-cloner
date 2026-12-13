@@ -55,6 +55,18 @@
   input:where([type="button"], [type="submit"], [type="reset"], [type="search"], [type="email"], [type="text"], [type="tel"], [type="url"], [type="password"]):not([data-compact]) {
     min-height: var(--vl-control-comfortable);
   }
+
+  /* Header bar and footer chrome only — not in-article nav (TOC, breadcrumbs). */
+  :is(footer, nav[data-site-header])
+    :is(a):not([data-compact]):not(:is(.prose a, [data-prose] a)) {
+    min-height: var(--vl-control-comfortable);
+    min-width: var(--vl-control-comfortable);
+  }
+
+  nav[aria-label='Language'] a:not([data-compact]) {
+    min-height: var(--vl-control-comfortable);
+    min-width: var(--vl-control-comfortable);
+  }
 }
 
 /* ── Text resilience ──────────────────────────────────────────────────
