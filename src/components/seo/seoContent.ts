@@ -59,11 +59,11 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
         'saksbehandlingssystem, tilskuddsportal, bevillingsportal, integrasjon Altinn, Maskinporten, modernisering fagsystem, automatisering saksbehandling, systemutvikling offentlig sektor'
     },
     products: {
-      title: 'Seks produkter for kommune og næringsliv | Xala',
+      title: 'Ni produkter for kommune og næringsliv | Xala',
       description:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist og Digiskjema. Produkter fra Xala.',
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain og Digiskjema. Produkter fra Xala.',
       keywords:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Digiskjema'
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain, Digiskjema'
     },
     cases: {
       title: 'Kundecaser fra offentlig sektor | Xala',
@@ -191,11 +191,11 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
         'case management system, grant portal, licensing portal, Altinn integration, Maskinporten, legacy modernisation, caseworking automation, public sector software Norway'
     },
     products: {
-      title: 'Six products for municipalities and business | Xala',
+      title: 'Nine products for municipalities and business | Xala',
       description:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist and Digiskjema. Built by Xala.',
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain and Digiskjema. Built by Xala.',
       keywords:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Digiskjema'
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain, Digiskjema'
     },
     cases: {
       title: 'Case Studies | Xala Technologies',
@@ -322,7 +322,7 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
       description:
         'Bevillingsportal وTilskuddsportal وRedusert foreldrebetaling وArkitekturprinsipper وDigilist وDigiskjema. من زالا.',
       keywords:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Digiskjema'
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain, Digiskjema'
     },
     cases: {
       title: 'دراسات حالة | زالا تكنولوجيز',

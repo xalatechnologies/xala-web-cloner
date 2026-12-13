@@ -11,7 +11,7 @@
     "services": "الخدمات",
     "servicesDescription": "مجموعة شاملة من الخدمات التقنية للأعمال الحديثة",
     "products": "المنتجات",
-    "productsDescription": "Bevillingsportal وTilskuddsportal وRedusert foreldrebetaling وArkitekturprinsipper وDigilist وDigiskjema",
+    "productsDescription": "Bevillingsportal وTilskuddsportal وRedusert foreldrebetaling وArkitekturprinsipper وDigilist وEvent Manager وRentivu وNorchain وDigiskjema",
     "cases": "المشاريع",
     "casesDescription": "استكشف تنفيذاتنا الناجحة للمشاريع",
     "workProcessDescription": "نهجنا المنظم من الفكرة إلى التنفيذ",
@@ -133,7 +133,7 @@
     },
     "products": {
       "title": "منتجاتنا الأساسية",
-      "description": "ستة منتجات. Bevillingsportal وTilskuddsportal وRedusert foreldrebetaling وArkitekturprinsipper وDigilist وDigiskjema، مبنية من المكوّنات نفسها التي نستخدمها في مشاريع العملاء.",
+      "description": "تسعة منتجات. Bevillingsportal وTilskuddsportal وRedusert foreldrebetaling وArkitekturprinsipper وDigilist وEvent Manager وRentivu وNorchain وDigiskjema، مبنية من المكوّنات نفسها التي نستخدمها في مشاريع العملاء.",
       "viewAll": "عرض جميع المنتجات",
       "available": "متوفر",
       "beta": "تجريبي",
@@ -258,7 +258,7 @@
       "status": "مباشر"
     },
     "title": "منتجاتنا الأساسية",
-    "description": "ستة منتجات. Bevillingsportal وTilskuddsportal وRedusert foreldrebetaling وArkitekturprinsipper وDigilist وDigiskjema، مبنية من المكوّنات نفسها التي نستخدمها في مشاريع العملاء.",
+    "description": "تسعة منتجات. Bevillingsportal وTilskuddsportal وRedusert foreldrebetaling وArkitekturprinsipper وDigilist وEvent Manager وRentivu وNorchain وDigiskjema، مبنية من المكوّنات نفسها التي نستخدمها في مشاريع العملاء.",
     "comingSoon": "قريباً",
     "readMore": "اقرأ المزيد"
   },
@@ -829,7 +829,7 @@
   "productsPage": {
     "eyebrow": "المنتجات",
     "title": "ستة منتجات للبلديات والأعمال",
-    "description": "Bevillingsportal وTilskuddsportal وRedusert foreldrebetaling وArkitekturprinsipper وDigilist وDigiskjema. مبنية من المكوّنات نفسها التي نستخدمها في مشاريع العملاء، وتُدار بالطريقة نفسها.",
+    "description": "Bevillingsportal وTilskuddsportal وRedusert foreldrebetaling وArkitekturprinsipper وDigilist وEvent Manager وRentivu وNorchain وDigiskjema. مبنية من المكوّنات نفسها التي نستخدمها في مشاريع العملاء، وتُدار بالطريقة نفسها.",
     "ctaTitle": "هل يناسبكم أيّ من هذا؟",
     "ctaDescription": "المنتجات قابلة للتكييف. أخبرونا بما تحتاجونه وسنقول إن كان تهيئة أم مشروعاً.",
     "ctaContact": "اتصل بنا",
