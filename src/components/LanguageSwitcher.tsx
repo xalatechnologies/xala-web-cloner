@@ -3,14 +3,13 @@ import { hasEnglishTwin, localeFromPath, stripLocale, switchLocalePath } from '@
 import type { SiteLocale } from '@/lib/locale-path';
 
 /**
- * Where a language link goes. Searches carry their query across — /blogg?q=x
- * and /en/search?q=x are the same search in two languages — and a page with no
- * twin (a blog article) sends English visitors to the English home.
+ * Where a language link goes. Blog search carries ?q= across — /blogg?q=x on
+ * Norwegian maps to /en?q=x when switching to English (there is no English
+ * search page). A page with no twin sends English visitors to the English home.
  */
 function targetFor(pathname: string, locale: SiteLocale): string {
   const bare = stripLocale(pathname);
-  if (bare === '/search') return locale === 'no' ? '/blogg' : pathname;
-  if (bare === '/blogg' && locale === 'en') return '/en/search';
+  if (bare === '/search') return locale === 'no' ? '/blogg' : '/en';
   if (hasEnglishTwin(pathname)) return switchLocalePath(pathname, locale);
   return locale === 'en' ? '/en' : pathname;
 }

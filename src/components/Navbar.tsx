@@ -33,8 +33,6 @@ const Navbar = () => {
   const isEnglish = localeFromPath(location.pathname) === 'en';
   // English pages ship without nav search (#283); Norwegian hands off to /blogg.
   const showNavSearch = !isEnglish;
-  // Nav search is hidden on /search, which has its own field.
-  const onSearchPage = stripLocale(location.pathname) === '/search';
   const navigate = useNavigate();
   const { data: menuItems } = useMenuItems();
 
@@ -194,11 +192,11 @@ const Navbar = () => {
 
             {/* Right: search + controls + CTA */}
             <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-              {showNavSearch && !onSearchPage && searchForm('nav-sok', 'relative hidden xl:block w-52', SEARCH_LABEL, SEARCH_PLACEHOLDER)}
+              {showNavSearch && searchForm('nav-sok', 'relative hidden xl:block w-52', SEARCH_LABEL, SEARCH_PLACEHOLDER)}
 
               {/* lg to xl: the field no longer fits beside the links, so
                   search collapses to an icon that opens the blog listing. */}
-              {showNavSearch && !onSearchPage && (
+              {showNavSearch && (
                 <Link
                   to="/blogg"
                   aria-label="Søk på nettstedet"
@@ -269,7 +267,7 @@ const Navbar = () => {
                 Xala Technologies
               </p>
 
-              {showNavSearch && !onSearchPage && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
+              {showNavSearch && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
 
               {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item, index) => (
                 <Link
