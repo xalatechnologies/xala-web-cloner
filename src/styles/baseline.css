@@ -67,17 +67,23 @@
     min-height: var(--vl-control-comfortable);
     min-width: var(--vl-control-comfortable);
   }
+
+  nav[data-article-toc] a:not([data-compact]) {
+    display: flex;
+    align-items: center;
+    min-height: var(--vl-control-comfortable);
+  }
 }
 
 /* ── Text resilience ──────────────────────────────────────────────────
    Long identifiers, URLs and translated strings wrap instead of overflowing,
    and the layout survives 200% text, 400% zoom and text-spacing overrides. */
-/* Hyphenate only long compounds ("arkitektur-prinsipper"). The browser's
+/* Hyphenate only long compounds ("arkitektur-prinsipper", never "integra-sjoner"). The browser's
    default splits short words too ("bru-ker", "vær-ende"), which reads as a
    typo in a lead paragraph. Headings still break long Norwegian compounds on a
    phone, where they need to. */
 * {
-  hyphenate-limit-chars: 10 4 4;
+  hyphenate-limit-chars: 14 4 4;
 }
 
 body {
@@ -121,6 +127,10 @@ canvas {
    Meaning must survive without background colours or the dark theme: print
    re-points the reference tokens to a light, high-contrast set. */
 @media print {
+  @page {
+    background: #fff;
+  }
+
   :root,
   :root.dark {
     --background: 0 0% 100%;
@@ -175,6 +185,20 @@ canvas {
     color: #000 !important;
   }
 
+  /* Dark-theme screen tokens can paint through the page box when backgrounds
+     are enabled in the print dialog; exact color-adjust keeps margins white. */
+  html {
+    background-color: #fff !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html.dark {
+    background-color: #fff !important;
+    color-scheme: light !important;
+  }
+
   /* Drop decorative section washes and gradients; keep figures and photos.
      Gradient-filled text uses background-image as the glyph fill — give it a
      solid ink colour instead of stripping it to transparent. */
@@ -196,7 +220,6 @@ canvas {
   footer,
   [data-print-hidden],
   [data-sonner-toaster],
-  [data-radix-toast-viewport],
   [data-radix-dialog-overlay],
   [role="alertdialog"],
   .toaster,
@@ -206,15 +229,160 @@ canvas {
     display: none !important;
   }
 
+  html,
+  body,
+  #root {
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  .min-h-screen,
+  main.flex-1,
+  .min-h-\[88vh\] {
+    min-height: auto !important;
+    flex: none !important;
+  }
+
+  /* Scroll-reveal sections and hero motion, not hover-only chrome. */
+  main section[data-scroll-reveal] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  #home[data-scroll-reveal] .relative.z-10,
+  #home[data-scroll-reveal] .relative.z-10 * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  main svg.opacity-0,
+  main [class*="group-hover:opacity"].absolute,
+  main .absolute.inset-0.scale-150.rounded-xl,
+  #contact .absolute.inset-0.overflow-hidden {
+    display: none !important;
+  }
+
+  main section.relative.overflow-hidden {
+    overflow: visible !important;
+  }
+
+  main section {
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
+  }
+
+  #home {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  [data-print-page-tail] {
+    padding-bottom: 0.25rem !important;
+  }
+
+  [data-print-company-group] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  [data-print-page-tail] .grid.md\:grid-cols-3 {
+    display: none !important;
+  }
+
+  [data-print-page-tail] .rounded-3xl {
+    padding: 0.75rem 1rem !important;
+  }
+
+  [data-print-page-tail] .mt-12,
+  [data-print-page-tail] .mt-10 {
+    margin-top: 0.5rem !important;
+  }
+
+  [data-print-page-tail] .md\:py-20,
+  [data-print-page-tail] .py-14 {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  [data-print-company] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 !important;
+    padding-top: 0.25rem !important;
+    color: #333 !important;
+  }
+
+  [data-print-page-tail] [data-print-company] {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  main > [data-print-company] {
+    break-before: avoid;
+    page-break-before: avoid;
+  }
+
+  #contact {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+
+  #contact .flex-1.min-w-0 {
+    display: none !important;
+  }
+
+  main[class*='pt-20'] {
+    padding-top: 0.5rem !important;
+  }
+
+  main.flex.items-center.justify-center {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    padding-top: 2rem !important;
+  }
+
+  main article .lg\:grid-cols-\[minmax\(0\,1fr\)_18rem\] {
+    display: block !important;
+  }
+
+  a.bg-primary.text-primary-foreground,
+  button.bg-primary.text-primary-foreground,
+  [data-print-primary-ink] {
+    background: #fff !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+    border: 1px solid #000 !important;
+    box-shadow: none !important;
+  }
+
+  [data-print-external-link] {
+    display: inline !important;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    white-space: normal !important;
+  }
+
+  a[href^="http"]:not([href*="xala.no"]) {
+    display: inline !important;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    white-space: normal !important;
+  }
+
   a[href^="http"]:not([href*="xala.no"])::after {
     content: " (" attr(href) ")";
     font-size: 0.85em;
+    display: inline;
     overflow-wrap: anywhere;
+    word-break: break-all;
+    white-space: normal;
   }
 
-  h1,
-  h2,
-  h3,
   table,
   figure {
     break-inside: avoid;

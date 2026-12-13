@@ -4,6 +4,7 @@
  * The prerender script does the file I/O; everything that decides what the XML
  * *says* lives here.
  */
+import { COMPANY_ORG_NUMBER_DIGITS } from "@/lib/companyIdentity";
 import { BLOG_PATH, ORGANIZATION, SITE_ORIGIN, absolute, postUrl } from "./seo";
 import { getPageSEO } from "@/components/seo/seoContent";
 import type { BlogPost } from "./types";
@@ -211,7 +212,7 @@ export function renderLlmsTxt(
     "> bevillingsportaler, integrasjoner mot nasjonale felleskomponenter og SaaS-plattformer",
     "> for offentlig sektor og næringsliv, og vi forvalter dem videre etter lansering.",
     "",
-    `Organisasjonsnummer: 920972454. Olav Brunborgs vei 6, 1396 Billingstad, Asker, Norge.`,
+    `Organisasjonsnummer: ${COMPANY_ORG_NUMBER_DIGITS}. Olav Brunborgs vei 6, 1396 Billingstad, Asker, Norge.`,
     "ISO 27001-sertifisert. Løsninger bygget mot ID-porten, Maskinporten, Altinn, Folkeregisteret,",
     "Enhetsregisteret og Noark 5, med universell utforming etter WCAG 2.2 AA.",
     "",

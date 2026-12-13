@@ -132,6 +132,25 @@ export default function PriserPage() {
           </div>
         </Section>
 
+        <Section size="sm" labelledBy="priser-produkter">
+          <h2 id="priser-produkter" className="section-heading">
+            {t('pricesPage.productsTitle', 'Produktene har egne priser')}
+          </h2>
+          <p className="mt-6 max-w-3xl section-lead">
+            {t(
+              'pricesPage.productsBody',
+              'Event Manager og Rentivu har egne priser og gratis prøveperiode, på eventmanager.no og rentivu.com. Portaler og tilpasninger prises etter kartlegging, som beskrevet over.'
+            )}
+          </p>
+          <Link
+            to="/produkter"
+            className="mt-8 inline-flex min-h-12 items-center gap-2 text-sm font-semibold uppercase tracking-[0.1em] text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            {t('pricesPage.productsLink', 'Se produktene')}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </Section>
+
         <Section tone="muted" size="sm" labelledBy="priser-prosess">
           <h2 id="priser-prosess" className="section-heading">
             {t('pricesPage.processTitle', 'Tid, anskaffelse og forvaltning')}

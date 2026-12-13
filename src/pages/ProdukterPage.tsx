@@ -13,7 +13,7 @@ export default function ProdukterPage() {
       <main id="main" className="flex-1 pt-20">
         <PageHeader
           eyebrow={t('productsPage.eyebrow', 'Produkter')}
-          title={t('productsPage.title', 'Seks produkter for kommune og næringsliv')}
+          title={t('productsPage.title', 'Ni produkter for kommune og næringsliv')}
           hyphenate={false}
           description={t(
             'productsPage.description',

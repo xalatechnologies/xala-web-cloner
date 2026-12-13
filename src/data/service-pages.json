@@ -61,6 +61,14 @@
         {
           "question": "Hvem drifter systemet etterpå?",
           "answer": "Vi gjør det, hvis dere vil. De fleste kundene våre fortsetter med en forvaltningsavtale. Vi kan også overlevere til deres eget utviklingsteam med dokumentasjon og opplæring."
+        },
+        {
+          "question": "Hva er et saksbehandlingssystem?",
+          "answer": "Fagsystemet inneholder faglogikken for det vedtaket handler om, som skjenkelovens krav, tilskuddets vilkår eller opptaksreglene for barnehagen. Saksbehandlingssystemet er flyten rundt vedtaket: hvem som så hva, når det skjedde og hva som ligger i historikken. Ofte er de to delene i samme løsning."
+        },
+        {
+          "question": "Er e-post det samme som mottak?",
+          "answer": "Nei. E-post er en haug, mottak er strukturert. SvarInn og eDialog er innkommende meldinger med metadata: hva det gjelder, hvem som sendte og når. De bør lande på saken. SvarUt er når svaret går ut fra kommunen til innbyggeren, og er ikke døra inn."
         }
       ],
       "features": [
@@ -124,6 +132,14 @@
         {
           "question": "Who runs it afterwards?",
           "answer": "We do, if you want. Most of our clients continue with a support agreement. We can also hand over to your own team with documentation and training."
+        },
+        {
+          "question": "What is a case management system?",
+          "answer": "The line-of-business system holds the domain logic of the decision, such as the licensing act's requirements, a grant's conditions or the nursery admission rules. The case management system is the flow around the decision: who saw what, when it happened and what is in the history. Often the two are the same solution."
+        },
+        {
+          "question": "Is email the same as intake?",
+          "answer": "No. Email is a pile, intake is structured. SvarInn and eDialog are incoming messages with metadata: what it concerns, who sent it and when. They should land on the case. SvarUt is for when the reply goes from the municipality to the citizen, and is not the door in."
         }
       ],
       "features": [
@@ -638,6 +654,10 @@
         {
           "question": "Jobber dere med Maskinporten?",
           "answer": "Ja, både Maskinporten for maskin-til-maskin og ID-porten for innbyggerinnlogging, i tillegg til Altinn, Folkeregisteret, Enhetsregisteret og Noark."
+        },
+        {
+          "question": "Hvilke Digdir-prinsipper følger dere?",
+          "answer": "Vi følger Digdirs prinsipp 4 (del og gjenbruk data) og prinsipp 5 (del og gjenbruk løsninger), som er de to som betyr mest for saksbehandlingssystemer. Automatisering, brukeropplevelse, universell utforming, Digdirs veiledere, NSM sine grunnprinsipper og EUs direktiv om cybersikkerhet bygger vi inn fra start. Vi eier ikke Altinn, men vi har bidratt der. Les mer på /transparens."
         }
       ],
       "features": [
@@ -697,6 +717,10 @@
         {
           "question": "Do you work with Maskinporten?",
           "answer": "Yes, both Maskinporten for machine-to-machine and ID-porten for citizen sign-in, alongside Altinn, the registers and Noark."
+        },
+        {
+          "question": "Which Digdir principles do you follow?",
+          "answer": "We follow Digdir's principle 4 (share and reuse data) and principle 5 (share and reuse solutions), the two that matter most for case systems. Automation, user experience, universal design, Digdir's guidance, NSM's basic principles and the EU cybersecurity directive are standards we build in from the start. Xala does not own Altinn, but we have contributed there. Read more at /transparens."
         }
       ],
       "features": [
@@ -1421,8 +1445,8 @@
           "answer": "Det er det vanlige. Vi følger dataene inn og ut og kartlegger avhengighetene før noe røres. Kartleggingen er ofte den mest verdifulle leveransen i seg selv."
         },
         {
-      "question": "Kan dere flytte fagsystemet fra lokal drift til Azure?",
-      "answer": "Ja. Flytting fra lokal drift til Azure gjøres modul for modul som resten av arbeidet, uten én stor overgangsdato."
+          "question": "Kan dere flytte fagsystemet fra lokal drift til Azure?",
+          "answer": "Ja. Flytting fra lokal drift til Azure gjøres modul for modul som resten av arbeidet, uten én stor overgangsdato."
         },
         {
           "question": "Hvilken kontraktsform passer?",
@@ -1616,6 +1640,10 @@
         {
           "question": "Hva med personvern?",
           "answer": "Automatisert behandling av personopplysninger krever et rettslig grunnlag og informasjon til den registrerte. Vi bygger sporbarhet og innsyn inn fra start."
+        },
+        {
+          "question": "Hva gjør dere med KI i saksbehandling?",
+          "answer": "KI kan skrive et utkast. Den fatter ikke vedtaket, og data blir i fagsystemet. Dere skal alltid kunne svare på tre ting: Ble KI brukt her? Hvordan, for eksempel klassifisering, oppsummering, søk, oversettelse eller utkast? Hvilke logger ligger i saken, altså hvem som spurte, hva KI svarte og hva saksbehandleren valgte? Det er ikke valgfritt å logge."
         }
       ],
       "features": [
@@ -1675,6 +1703,10 @@
         {
           "question": "What about privacy?",
           "answer": "Automated processing of personal data needs a legal basis and information to the data subject. We build traceability in from the start."
+        },
+        {
+          "question": "What do you do with AI in case handling?",
+          "answer": "AI can write a draft. It does not make the decision, and data stays in the case system. You should always be able to answer three things: Was AI used here? How, for example classification, summarisation, search, translation or drafting? Which logs are in the case, meaning who asked, what the AI answered and what the caseworker chose? Logging is not optional."
         }
       ],
       "features": [

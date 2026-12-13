@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { COMPANY_CONTACT } from '@/lib/companyIdentity';
 
 type ContactInfoProps = {
   icon: React.ReactNode;
@@ -28,20 +29,20 @@ const ContactInfoItem = ({ icon, title, details, isLtr }: ContactInfoProps) => (
 // Static contact info - no Supabase
 const contactData = {
   no: {
-    phone: { label: 'Telefon', value: '+47 966 65 001' },
-    email: { label: 'E-post', value: 'info@xala.no' },
-    address: { label: 'Adresse', value: 'Olav Brunborgs vei 6, 1396 Billingstad' }
+    phone: { label: 'Telefon', value: COMPANY_CONTACT.phone },
+    email: { label: 'E-post', value: COMPANY_CONTACT.email },
+    address: { label: 'Adresse', value: COMPANY_CONTACT.address },
   },
   en: {
-    phone: { label: 'Phone', value: '+47 966 65 001' },
-    email: { label: 'Email', value: 'info@xala.no' },
-    address: { label: 'Address', value: 'Olav Brunborgs vei 6, 1396 Billingstad' }
+    phone: { label: 'Phone', value: COMPANY_CONTACT.phone },
+    email: { label: 'Email', value: COMPANY_CONTACT.email },
+    address: { label: 'Address', value: COMPANY_CONTACT.address },
   },
   ar: {
-    phone: { label: 'الهاتف', value: '+47 966 65 001' },
-    email: { label: 'البريد الإلكتروني', value: 'info@xala.no' },
-    address: { label: 'العنوان', value: 'أوسلو، النرويج' }
-  }
+    phone: { label: 'الهاتف', value: COMPANY_CONTACT.phone },
+    email: { label: 'البريد الإلكتروني', value: COMPANY_CONTACT.email },
+    address: { label: 'العنوان', value: 'أوسلو، النرويج' },
+  },
 };
 
 type Language = 'no' | 'en' | 'ar';
