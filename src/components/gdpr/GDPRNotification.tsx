@@ -47,6 +47,7 @@ export function GDPRNotification() {
 
   return (
     <div
+      data-print-hidden
       className={cn(
         "fixed bottom-0 left-0 right-0 z-50",
         "animate-in slide-in-from-bottom-full duration-500"
