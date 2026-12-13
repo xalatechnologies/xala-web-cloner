@@ -71,7 +71,7 @@ describe('/caser/altinn', () => {
 
   it('renders the four approved FAQs and emits only that FAQPage', async () => {
     renderAltinn();
-    for (const item of altinnCaseStudy.faq ?? []) {
+    for (const item of altinnCaseStudy.translations?.no?.faq ?? []) {
       expect(screen.getByText(item.question)).toBeInTheDocument();
     }
     const faq = document.getElementById('faq');

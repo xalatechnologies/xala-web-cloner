@@ -1,6 +1,7 @@
 import {
   Accessibility,
   Blocks,
+  CalendarDays,
   Boxes,
   Briefcase,
   Building2,
@@ -51,6 +52,7 @@ import type { LucideIcon } from 'lucide-react';
 const ICONS: Record<string, LucideIcon> = {
   Accessibility,
   Blocks,
+  CalendarDays,
   Boxes,
   Briefcase,
   Building2,

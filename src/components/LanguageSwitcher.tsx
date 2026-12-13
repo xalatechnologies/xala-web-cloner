@@ -1,0 +1,56 @@
+import { Link, useLocation } from 'react-router-dom';
+import { hasEnglishTwin, localeFromPath, switchLocalePath } from '@/lib/locale-path';
+import type { SiteLocale } from '@/lib/locale-path';
+
+/**
+ * Where a language link goes. Norwegian-only pages (the blog) send English
+ * visitors to the English home; everything else uses the normal locale twin.
+ */
+function targetFor(pathname: string, locale: SiteLocale): string {
+  if (hasEnglishTwin(pathname)) return switchLocalePath(pathname, locale);
+  return locale === 'en' ? '/en' : pathname;
+}
+
+const OPTIONS: { locale: SiteLocale; label: string; name: string }[] = [
+  { locale: 'no', label: 'NO', name: 'Norsk' },
+  { locale: 'en', label: 'EN', name: 'English' },
+];
+
+/**
+ * Plain links, one per language, to the same page in that language. Links
+ * rather than a button or select so crawlers follow them, middle-click and
+ * "copy link" work, and no script is needed to change language.
+ */
+const LanguageSwitcher = ({ className = '' }: { className?: string }) => {
+  const { pathname, search } = useLocation();
+  const current = localeFromPath(pathname);
+
+  return (
+    <nav aria-label="Language" data-lang-exempt className={`inline-flex items-center gap-0.5 rounded-full border border-border/70 bg-background/60 p-0.5 ${className}`}>
+      {OPTIONS.map(({ locale, label, name }) => {
+        const active = locale === current;
+        const target = targetFor(pathname, locale);
+        const carried = active ? search : '';
+        return (
+          <Link
+            key={locale}
+            to={`${target}${carried}`}
+            lang={locale === 'no' ? 'nb' : 'en'}
+            hrefLang={locale === 'no' ? 'nb' : 'en'}
+            aria-label={name}
+            aria-current={active ? 'true' : undefined}
+            className={`relative inline-flex h-7 min-w-10 items-center justify-center rounded-full px-3 text-[11px] font-semibold uppercase leading-none tracking-[0.12em] transition-colors after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+              active
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+            }`}
+          >
+            {label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+};
+
+export default LanguageSwitcher;

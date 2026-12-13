@@ -1,3 +1,4 @@
+import { declaredRoutes } from '@/test/declaredRoutes';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
@@ -22,10 +23,6 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
-function declaredRoutes(): string[] {
-  const app = readFileSync(join(SRC, 'App.tsx'), 'utf8');
-  return [...app.matchAll(/path="([^"]+)"/g)].map((m) => m[1]);
-}
 
 /** A route pattern like /caser/:slug matches /caser/anything. */
 function routeMatcher(route: string): RegExp {

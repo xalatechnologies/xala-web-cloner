@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from '@/lib/localized-router';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -331,7 +331,7 @@ export default function BloggPage() {
                             </time>
                           </div>
                         </div>
-                        <div className={`order-3 ${post.cover ? 'lg:col-span-7' : 'lg:col-span-10'}`}>
+                        <div className={`order-3 min-w-0 ${post.cover ? 'lg:col-span-7' : 'lg:col-span-10'}`}>
                           <h3 className="subsection-heading leading-tight transition-transform duration-300 group-hover:translate-x-1">
                             {post.title}
                             <ArrowUpRight

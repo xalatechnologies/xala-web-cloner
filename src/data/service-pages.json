@@ -38,7 +38,7 @@
         },
         {
           "title": "Automatisering med skjønnet i behold",
-          "body": "Frister, purringer, statusvarsler og kontroll av vedlegg automatiseres. Skjønnsvurderingen blir liggende hos saksbehandleren."
+          "body": "Frister, purringer, statusvarsler og kontroll av vedlegg automatiseres. Skjønnsvurderingen gjøres av kommunen eller etaten, ikke av systemet."
         },
         {
           "title": "Universell utforming",
@@ -61,6 +61,14 @@
         {
           "question": "Hvem drifter systemet etterpå?",
           "answer": "Vi gjør det, hvis dere vil. De fleste kundene våre fortsetter med en forvaltningsavtale. Vi kan også overlevere til deres eget utviklingsteam med dokumentasjon og opplæring."
+        },
+        {
+          "question": "Hva er et saksbehandlingssystem?",
+          "answer": "Fagsystemet inneholder faglogikken for det vedtaket handler om, som skjenkelovens krav, tilskuddets vilkår eller opptaksreglene for barnehagen. Saksbehandlingssystemet er flyten rundt vedtaket: hvem som så hva, når det skjedde og hva som ligger i historikken. Ofte er de to delene i samme løsning."
+        },
+        {
+          "question": "Er e-post det samme som mottak?",
+          "answer": "Nei. E-post er en haug, mottak er strukturert. SvarInn og eDialog er innkommende meldinger med metadata: hva det gjelder, hvem som sendte og når. De bør lande på saken. SvarUt er når svaret går ut fra kommunen til innbyggeren, og er ikke døra inn."
         }
       ],
       "features": [
@@ -101,7 +109,7 @@
         },
         {
           "title": "Automation that leaves judgement alone",
-          "body": "Deadlines, reminders, status notices and attachment checks are automated. The discretionary assessment stays with the caseworker."
+          "body": "Deadlines, reminders, status notices and attachment checks are automated. The discretionary assessment is made by the municipality or agency, not by the system."
         },
         {
           "title": "Accessibility",
@@ -124,6 +132,14 @@
         {
           "question": "Who runs it afterwards?",
           "answer": "We do, if you want. Most of our clients continue with a support agreement. We can also hand over to your own team with documentation and training."
+        },
+        {
+          "question": "What is a case management system?",
+          "answer": "The line-of-business system holds the domain logic of the decision, such as the licensing act's requirements, a grant's conditions or the nursery admission rules. The case management system is the flow around the decision: who saw what, when it happened and what is in the history. Often the two are the same solution."
+        },
+        {
+          "question": "Is email the same as intake?",
+          "answer": "No. Email is a pile, intake is structured. SvarInn and eDialog are incoming messages with metadata: what it concerns, who sent it and when. They should land on the case. SvarUt is for when the reply goes from the municipality to the citizen, and is not the door in."
         }
       ],
       "features": [
@@ -164,7 +180,7 @@
         },
         {
           "title": "أتمتة تُبقي التقدير للإنسان",
-          "body": "تُؤتمت المواعيد والتذكيرات والإشعارات وفحص المرفقات، ويبقى التقدير لموظف الحالة."
+          "body": "تُؤتمت المواعيد والتذكيرات والإشعارات وفحص المرفقات. التقدير الاستنسابي تجريه البلدية أو الجهة، وليس النظام."
         },
         {
           "title": "إمكانية الوصول",
@@ -434,7 +450,7 @@
       "faq": [
         {
           "question": "Hva kan automatiseres i en bevillingssak?",
-          "answer": "Alt rundt vurderingen: frister, purringer, statusvarsler og dokumentasjon av hvem som gjorde hva og når. Selve skjønnsvurderingen skal ligge hos saksbehandleren."
+          "answer": "Alt rundt vurderingen: frister, purringer, statusvarsler og dokumentasjon av hvem som gjorde hva og når. Selve skjønnsvurderingen gjøres av kommunen, ikke av systemet."
         },
         {
           "question": "Hvordan håndteres høringsuttalelser?",
@@ -446,7 +462,7 @@
         },
         {
           "question": "Dekker portalen både skjenke- og salgsbevilling?",
-          "answer": "Ja, og også kunnskapsprøver, eierskifter og midlertidige bevillinger. De deler saksgang og skiller seg i regelverk."
+          "answer": "Ja, og også kunnskapsprøver, eierskifter og bevillinger for en bestemt del av året. De deler saksgang og skiller seg i regelverk."
         }
       ],
       "features": [
@@ -454,7 +470,7 @@
         "Parallell utsending av høringer med frist",
         "Automatisk purring på manglende uttalelser",
         "Kunnskapsprøver og eierskifter",
-        "Midlertidige og enkeltanledningsbevillinger",
+        "Bevillinger for en bestemt del av året og enkeltanledningsbevillinger",
         "Vedtak med begrunnelse og klageadgang",
         "Statusvarsler til søkeren underveis",
         "Noark-arkivering av hele saksgangen"
@@ -493,7 +509,7 @@
       "faq": [
         {
           "question": "What can be automated in a licensing case?",
-          "answer": "Everything around the assessment: deadlines, reminders, status notices and the record of who did what and when. The discretionary judgement stays with the caseworker."
+          "answer": "Everything around the assessment: deadlines, reminders, status notices and the record of who did what and when. The discretionary assessment itself is made by the municipality, not by the system."
         },
         {
           "question": "How are consultation statements handled?",
@@ -505,7 +521,7 @@
         },
         {
           "question": "Does it cover both serving and sales licences?",
-          "answer": "Yes, along with knowledge tests, changes of ownership and temporary licences. They share a case flow and differ in regulation."
+          "answer": "Yes, along with knowledge tests, changes of ownership and licences for a specified part of the year. They share a case flow and differ in regulation."
         }
       ],
       "features": [
@@ -513,7 +529,7 @@
         "Parallel consultation requests with deadlines",
         "Automatic chasing of missing statements",
         "Knowledge tests and changes of ownership",
-        "Temporary and single-occasion licences",
+        "Licences for a specified part of the year and single-occasion licences",
         "Decisions with reasoning and right of appeal",
         "Status notifications to the applicant",
         "Noark archiving of the whole case flow"
@@ -552,7 +568,7 @@
       "faq": [
         {
           "question": "ما الذي يمكن أتمتته في قضية ترخيص؟",
-          "answer": "كل ما يحيط بالتقييم: المواعيد والتذكيرات والإشعارات وسجل الإجراءات. يبقى التقدير لموظف الحالة."
+          "answer": "كل ما يحيط بالتقييم: المواعيد والتذكيرات والإشعارات وسجل الإجراءات. التقدير الاستنسابي نفسه تجريه البلدية، وليس النظام."
         },
         {
           "question": "كيف تُعالج ردود الاستشارة؟",
@@ -564,7 +580,7 @@
         },
         {
           "question": "هل تغطّي تراخيص التقديم والبيع معاً؟",
-          "answer": "نعم، وكذلك اختبارات المعرفة وتغيّر الملكية والتراخيص المؤقتة."
+          "answer": "نعم، وكذلك اختبارات المعرفة وتغيّر الملكية والتراخيص لجزء محدد من السنة."
         }
       ],
       "features": [
@@ -572,7 +588,7 @@
         "إرسال متوازٍ للاستشارات بمواعيد",
         "ملاحقة تلقائية للردود الناقصة",
         "اختبارات المعرفة وتغيّر الملكية",
-        "تراخيص مؤقتة ولمناسبة واحدة",
+        "تراخيص لجزء محدد من السنة ولمناسبة واحدة",
         "قرارات مع التبرير وحق التظلّم",
         "إشعارات حالة للمتقدّم",
         "أرشفة Noark لكامل المسار"
@@ -638,6 +654,10 @@
         {
           "question": "Jobber dere med Maskinporten?",
           "answer": "Ja, både Maskinporten for maskin-til-maskin og ID-porten for innbyggerinnlogging, i tillegg til Altinn, Folkeregisteret, Enhetsregisteret og Noark."
+        },
+        {
+          "question": "Hvilke Digdir-prinsipper følger dere?",
+          "answer": "Vi følger Digdirs prinsipp 4 (del og gjenbruk data) og prinsipp 5 (del og gjenbruk løsninger), som er de to som betyr mest for saksbehandlingssystemer. Automatisering, brukeropplevelse, universell utforming, Digdirs veiledere, NSM sine grunnprinsipper og EUs direktiv om cybersikkerhet bygger vi inn fra start. Vi eier ikke Altinn, men vi har bidratt der. Les mer på /transparens."
         }
       ],
       "features": [
@@ -697,6 +717,10 @@
         {
           "question": "Do you work with Maskinporten?",
           "answer": "Yes, both Maskinporten for machine-to-machine and ID-porten for citizen sign-in, alongside Altinn, the registers and Noark."
+        },
+        {
+          "question": "Which Digdir principles do you follow?",
+          "answer": "We follow Digdir's principle 4 (share and reuse data) and principle 5 (share and reuse solutions), the two that matter most for case systems. Automation, user experience, universal design, Digdir's guidance, NSM's basic principles and the EU cybersecurity directive are standards we build in from the start. Xala does not own Altinn, but we have contributed there. Read more at /transparens."
         }
       ],
       "features": [
@@ -1178,8 +1202,8 @@
     ],
     "no": {
       "title": "Systemintegrasjon for fagsystemer i offentlig sektor",
-      "metaTitle": "Systemintegrasjon for kommunen: fagsystem og arkiv | Xala",
-      "metaDescription": "Vi kobler fagsystemet til Noark-arkiv, Folkeregisteret og Altinn, også når det gamle systemet mangler API. Saken går videre når andre er nede.",
+      "metaTitle": "Systemintegrasjon for kommunen, også uten API | Xala",
+      "metaDescription": "Vi har levert koblinger mot Altinn, ID-porten, Folkeregisteret og Noark i produksjon. Mangler fagsystemet API, bygger vi en fasade foran det.",
       "intro": "Et system som ikke snakker med noe annet, finnes knapt i offentlig sektor. Integrasjonene er derfor sjelden en detalj i prosjektet. De er ofte det prosjektet faktisk handler om, og de er der de fleste forsinkelsene oppstår.",
       "problemHeading": "Der prosjekter sporer av",
       "problem": "Tilgang til felleskomponentene er en prosess med avtaler, roller og godkjenninger, ikke en konfigurasjon. Starter søknadene i sprint to, blir tilgangen den kritiske stien. Og testmiljøene ligner produksjon uten å være det, så noe oppfører seg alltid annerledes første gang det møter ekte data.",
@@ -1366,11 +1390,14 @@
     "postSlugs": [
       "modernisere-fagsystem-uten-driftsstans"
     ],
+    "singleCta": true,
     "no": {
-      "title": "Modernisering av fagsystemer",
-      "metaTitle": "Modernisering av fagsystemer uten driftsstans | Xala",
-      "metaDescription": "Vi moderniserer fagsystemer modul for modul bak en fasade, slik at driften går mens systemet byttes ut.",
+      "title": "Modernisering av fagsystemer for offentlig sektor",
+      "metaTitle": "Modernisering av fagsystemer for offentlig sektor | Xala",
+      "metaDescription": "Modernisering av fagsystemer for offentlig sektor: avhengighetene kartlegges, og én modul byttes om gangen mens systemet er i drift.",
       "intro": "Et gammelt fagsystem er sjelden ett problem. Det er en samling avhengigheter som er blitt usynlige fordi de har fungert lenge. Modernisering handler først om å finne dem, og deretter om å bytte ut én om gangen mens alt annet fortsetter å virke.",
+      "definitionHeading": "Hva er et fagsystem, og når må det moderniseres?",
+      "definitionBody": "Et fagsystem bærer fagreglene og dataene for én type sak. Flere signaler pleier å dukke opp samtidig når det er på tide å modernisere det. Systemet har samlet teknisk gjeld som gjør vedlikehold og videreutvikling tyngre for hvert år. Det mangler et API, og alt som går inn og ut, må gjennom databasen, en fil eller en eksportjobb, som beskrevet i [fagsystem uten API](/blogg/fagsystem-uten-api). Det klarer ikke å koble seg til de nasjonale komponentene det skal snakke med, som [Altinn 3](/blogg/altinn-3-hva-endrer-seg-for-fagsystemet). Arkiveringen er limt på i etterkant i stedet for bygget inn i datamodellen fra start. Og systemet lever lenger enn [rammeverkene](/blogg/teknologivalg-for-fagsystemer-som-skal-vare) det ble bygget med.",
       "problemHeading": "Hvorfor store omskrivinger feiler",
       "problem": "Den vanligste planen er å bygge det nye ved siden av det gamle og bytte på en gitt dato. Den datoen kommer sjelden, fordi det gamle systemet gjør flere ting enn noen husker, og fordi alt må være ferdig samtidig. Risikoen samles på ett punkt i stedet for å fordeles.",
       "capabilityHeading": "Slik gjør vi det",
@@ -1398,6 +1425,14 @@
       ],
       "faq": [
         {
+          "question": "Hva er et fagsystem?",
+          "answer": "Et fagsystem bærer fagreglene og dataene for én type sak."
+        },
+        {
+          "question": "Når bør et fagsystem moderniseres?",
+          "answer": "Når det har samlet teknisk gjeld som gjør vedlikehold tyngre, mangler et API, ikke klarer å koble seg til nasjonale komponenter, har arkivering limt på i etterkant, eller lever lenger enn rammeverkene det ble bygget med."
+        },
+        {
           "question": "Kan systemet være i drift mens dere jobber?",
           "answer": "Ja, det er hele poenget med metoden. Vi bytter modul for modul bak en fasade i stedet for å erstatte alt på én dato."
         },
@@ -1410,6 +1445,10 @@
           "answer": "Det er det vanlige. Vi følger dataene inn og ut og kartlegger avhengighetene før noe røres. Kartleggingen er ofte den mest verdifulle leveransen i seg selv."
         },
         {
+          "question": "Kan dere flytte fagsystemet fra lokal drift til Azure?",
+          "answer": "Ja. Flytting fra lokal drift til Azure gjøres modul for modul som resten av arbeidet, uten én stor overgangsdato."
+        },
+        {
           "question": "Hvilken kontraktsform passer?",
           "answer": "En avtale som gir rom for etapper, for eksempel SSA-S eller en smidig utviklingsavtale. Da finansierer de første modulene læringen som gjør estimatene på de neste realistiske."
         }
@@ -1420,7 +1459,7 @@
         "Modulvis migrasjon med produksjon i drift",
         "Flytting fra lokal drift til Azure",
         "Datamigrasjon med avstemming",
-        "Parallellkjøring og sammenligning av resultater",
+        "Parallellkjøring og sammenligning av resultater, [testet automatisk](/blogg/testautomatisering-for-fagsystemer)",
         "Rullende utrulling med mulighet for tilbakerulling",
         "Dokumentasjon og overlevering underveis"
       ]
@@ -1601,6 +1640,10 @@
         {
           "question": "Hva med personvern?",
           "answer": "Automatisert behandling av personopplysninger krever et rettslig grunnlag og informasjon til den registrerte. Vi bygger sporbarhet og innsyn inn fra start."
+        },
+        {
+          "question": "Hva gjør dere med KI i saksbehandling?",
+          "answer": "KI kan skrive et utkast. Den fatter ikke vedtaket, og data blir i fagsystemet. Dere skal alltid kunne svare på tre ting: Ble KI brukt her? Hvordan, for eksempel klassifisering, oppsummering, søk, oversettelse eller utkast? Hvilke logger ligger i saken, altså hvem som spurte, hva KI svarte og hva saksbehandleren valgte? Det er ikke valgfritt å logge."
         }
       ],
       "features": [
@@ -1660,6 +1703,10 @@
         {
           "question": "What about privacy?",
           "answer": "Automated processing of personal data needs a legal basis and information to the data subject. We build traceability in from the start."
+        },
+        {
+          "question": "What do you do with AI in case handling?",
+          "answer": "AI can write a draft. It does not make the decision, and data stays in the case system. You should always be able to answer three things: Was AI used here? How, for example classification, summarisation, search, translation or drafting? Which logs are in the case, meaning who asked, what the AI answered and what the caseworker chose? Logging is not optional."
         }
       ],
       "features": [

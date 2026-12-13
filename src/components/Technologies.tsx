@@ -42,12 +42,12 @@ const Technologies = ({ headingLevel = 'h1' }: TechnologiesProps = {}) => {
   // the rendered result identical.
   return (
     <section className="py-12 sm:py-16 lg:py-20 bg-background highlight-gradient">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 sm:mb-12 lg:mb-16 animate-fade-in">
+      <div className="container mx-auto px-4">
+        <div className="mb-8 sm:mb-12 lg:mb-16 animate-fade-in">
           <Heading className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 text-foreground">
             {section?.title || t('technologies.title', 'Technologies We Use')}
           </Heading>
-          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto px-4 sm:px-6">
+          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl">
             {section?.description || t('technologies.description', '')}
           </p>
         </div>

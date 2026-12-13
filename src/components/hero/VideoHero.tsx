@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from '@/lib/localized-router'
 import { motion, AnimatePresence } from 'framer-motion'
 import { processServiceTitle } from '@/utils/text-hyphenation'
 import { DEFAULT_HERO_WORDS } from './words'
