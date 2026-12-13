@@ -181,6 +181,9 @@ function Faq({ section }: { section: HubSection }) {
     <Band id="hub-faq" tone="muted">
       <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div>
+          <p className="eyebrow mb-4 !text-foreground" aria-hidden="true">
+            03
+          </p>
           <h2 id="hub-faq" className="section-heading">
             {section.heading}
           </h2>
