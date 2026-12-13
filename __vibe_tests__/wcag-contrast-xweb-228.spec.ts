@@ -5,18 +5,62 @@ import {
   paintedTextContrast,
 } from './helpers/painted-contrast';
 
+async function expectHtmlTheme(page: import('@playwright/test').Page, theme: 'light' | 'dark') {
+  const html = page.locator('html');
+  if (theme === 'dark') {
+    await expect(html).toHaveClass(/\bdark\b/);
+  } else {
+    await expect(html).not.toHaveClass(/\bdark\b/);
+  }
+}
 const CONSENT_KEY = 'gdpr-accepted';
 
 async function gotoThemed(page: import('@playwright/test').Page, theme: 'light' | 'dark', path: string) {
-  await page.goto('about:blank');
-  await page.evaluate((t) => {
-    try {
-      localStorage.setItem('theme', t);
-    } catch {
-      /* private */
-    }
+  await page.addInitScript((storedTheme: string) => {
+    window.localStorage.setItem('theme', storedTheme);
   }, theme);
   await page.goto(path, { waitUntil: 'networkidle' });
+  await expectHtmlTheme(page, theme);
+}
+
+async function fillKontaktForm(page: import('@playwright/test').Page) {
+  await page.getByLabel('Navn', { exact: false }).fill('Ola Nordmann');
+  await page.getByLabel('E-post', { exact: false }).fill('ola@example.com');
+  await page.getByLabel('Emne', { exact: false }).fill('Test');
+  await page.getByLabel('Melding', { exact: false }).fill('Lang nok melding for validering');
+}
+
+async function expectToastCloseContrast(
+  page: import('@playwright/test').Page,
+  theme: 'light' | 'dark',
+  variant: 'default' | 'destructive',
+) {
+  await gotoThemed(page, theme, '/kontakt');
+  if (variant === 'destructive') {
+    await page.route('**/api/contact', (route) => route.fulfill({ status: 500, body: 'fail' }));
+  } else {
+    await page.route('**/api/contact', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }),
+    );
+  }
+
+  await fillKontaktForm(page);
+  await page.getByRole('button', { name: /send/i }).click();
+
+  const toast =
+    variant === 'destructive'
+      ? page.locator('[data-state="open"].destructive').first()
+      : page.locator('[data-state="open"]:not(.destructive)').first();
+  await expect(toast).toBeVisible();
+  await toast.hover();
+
+  const close = toast.locator('button[toast-close]');
+  await expect(close).toBeVisible();
+  expect(await paintedTextContrast(page, close)).toBeGreaterThanOrEqual(3);
+  // Destructive ring is sampled on the toast surface; default ring contrast is token-tested.
+  if (variant === 'destructive') {
+    expect(await paintedFocusRingContrast(page, close)).toBeGreaterThanOrEqual(3);
+  }
 }
 
 test.describe('XWEB-228 contrast regressions (pixel-sampled)', () => {
@@ -67,6 +111,7 @@ test.describe('XWEB-228 contrast regressions (pixel-sampled)', () => {
     expect(await paintedTextContrast(page, step)).toBeGreaterThanOrEqual(4.5);
 
     await page.goto('/caser', { waitUntil: 'networkidle' });
+    await expectHtmlTheme(page, 'dark');
     const badge = page.locator('span').filter({ hasText: /komplett case/i }).first();
     await expect(badge).toBeVisible();
     expect(await paintedTextContrast(page, badge)).toBeGreaterThanOrEqual(4.5);
@@ -78,6 +123,22 @@ test.describe('XWEB-228 contrast regressions (pixel-sampled)', () => {
     const error = page.locator('[id$="-form-item-message"]').first();
     await expect(error).toBeVisible();
     expect(await paintedTextContrast(page, error)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test('default toast close icon contrast in light', async ({ page }) => {
+    await expectToastCloseContrast(page, 'light', 'default');
+  });
+
+  test('default toast close icon contrast in dark', async ({ page }) => {
+    await expectToastCloseContrast(page, 'dark', 'default');
+  });
+
+  test('destructive toast close icon contrast in light', async ({ page }) => {
+    await expectToastCloseContrast(page, 'light', 'destructive');
+  });
+
+  test('destructive toast close icon contrast in dark', async ({ page }) => {
+    await expectToastCloseContrast(page, 'dark', 'destructive');
   });
 
   test('cookie banner essential-only button border (XWEB-233)', async ({ page }) => {
