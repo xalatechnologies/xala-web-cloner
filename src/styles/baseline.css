@@ -163,8 +163,20 @@ canvas {
     color: #000 !important;
   }
 
-  /* Drop decorative section washes and gradients; keep figures and photos. */
-  *:not(img):not(picture):not(video):not(svg):not(canvas) {
+  /* Drop decorative section washes and gradients; keep figures and photos.
+     Gradient-filled text uses background-image as the glyph fill — give it a
+     solid ink colour instead of stripping it to transparent. */
+  .bg-clip-text,
+  .gradient-text {
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+    background: none !important;
+    background-image: none !important;
+  }
+
+  *:not(img):not(picture):not(video):not(svg):not(canvas):not(.bg-clip-text):not(
+      .gradient-text
+    ) {
     background-image: none !important;
   }
 
@@ -178,8 +190,7 @@ canvas {
   .toaster,
   /* Viewport-fixed chrome: cookie banner, loaders, chat/fab, mobile drawer */
   .fixed.inset-0,
-  .fixed.bottom-0,
-  .fixed.top-0:not(main *, article *) {
+  .fixed.bottom-0 {
     display: none !important;
   }
 
