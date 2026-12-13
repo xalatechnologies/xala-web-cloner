@@ -36,7 +36,7 @@ export const TJENESTER_HUB_SECTIONS: HubSection[] = [
       "[Bevillingsportal](/produkter/bevillingsportal). Søknad om skjenke- og salgsbevilling. Høringene går parallelt. Søkeren ser ærlig status. Noark fra start. Portalen fatter ikke vedtaket. Skjønnsvurderingen gjøres av kommunen.",
       "[Tilskuddsportal](/produkter/tilskuddsportal). Søkeren blir ferdig. Saksbehandleren får et komplett grunnlag. Kø, ikke innboks. Portalen fatter ikke vedtaket.",
       "[Redusert foreldrebetaling](/produkter/redusert-foreldrebetaling). Henter oppgjør inn i saken når det finnes. Unntaket står. Varig nedgang er en vurdering. Xala kjører ikke SFO-portalen.",
-      "Digilist er i drift på [digilist.no](https://digilist.no). Booking av lokaler. En annen jobb enn sak og vedtak.",
+      "Egne produkter i drift, en annen jobb enn sak og vedtak: [Digilist](https://digilist.no) for booking av lokaler, [Event Manager](https://eventmanager.no) for lokaler og arrangement, [Rentivu](https://rentivu.com) for utleie av bygg og kjøpesentre, og [Norchain](https://norchain.org) for blockchain-infrastruktur. Se alle på [produktsiden](/produkter).",
     ],
   },
   {
@@ -165,7 +165,7 @@ export const TJENESTER_HUB_SECTIONS_EN: HubSection[] = [
       "[Bevillingsportal](/produkter/bevillingsportal). Applications for alcohol serving and sales licences. Consultations run in parallel. The applicant sees an honest status. Noark from the start. The portal does not make the decision; the municipality exercises the judgement.",
       "[Tilskuddsportal](/produkter/tilskuddsportal). The applicant can finish. The caseworker gets a complete basis for the decision. A queue, not an inbox. The portal does not make the decision.",
       "[Redusert foreldrebetaling](/produkter/redusert-foreldrebetaling). Fetches the settlement into the case when it exists. The exception stays. A lasting drop is an assessment. Xala does not run the SFO portal.",
-      "Digilist is in production at [digilist.no](https://digilist.no). Venue booking, a different job from cases and decisions.",
+      "Our own products in production, a different job from cases and decisions: [Digilist](https://digilist.no) for venue booking, [Event Manager](https://eventmanager.no) for venues and events, [Rentivu](https://rentivu.com) for rental of buildings and malls, and [Norchain](https://norchain.org) for blockchain infrastructure. See them all on the [products page](/produkter).",
     ],
   },
   {

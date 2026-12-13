@@ -6,6 +6,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { PageHeader } from '../components/layouts/PageFrame';
 import TjenesterHub, { HubHero } from '@/components/tjenester/TjenesterHub';
+import ServicesOverview from '@/components/tjenester/ServicesOverview';
 import { tjenesterHub, TJENESTER_HUB_NEXT_STEPS } from '@/data/tjenester-hub-content';
 import { useLocale } from '@/lib/localized-router';
 import { SERVICES_PAGE_HEADING } from '@/lib/staticRouteHeading';
@@ -32,6 +33,8 @@ export default function TjenesterPage() {
             'Vi bygger saksbehandlingssystem og fagsystem, pluss integrasjon og modernisering, for offentlig sektor.'
           )}
         />
+
+        <ServicesOverview />
 
         <HubHero lead={hub.lead} />
         </div>

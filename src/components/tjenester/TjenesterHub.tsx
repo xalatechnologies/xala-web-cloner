@@ -18,6 +18,7 @@ export const HUB = { intake: 0, portals: 1, case: 2, integrations: 3, ai: 4, faq
 const UI = {
   no: {
     book: 'Book en demo',
+    beatsLabel: 'Saksbehandling i praksis',
     cases: 'Se kundecaser',
     proof: [['3', 'portaler i drift'], ['5', 'integrasjoner'], ['Noark 5', 'fra start']],
     pile: 'Slik er det i dag',
@@ -34,6 +35,7 @@ const UI = {
   },
   en: {
     book: 'Book a demo',
+    beatsLabel: 'Case management in practice',
     cases: 'See client cases',
     proof: [['3', 'portals in production'], ['5', 'integrations'], ['Noark 5', 'from the start']],
     pile: 'How it is today',
@@ -133,7 +135,8 @@ export function HubHero({ lead }: { lead: string }) {
         </Link>
       </div>
 
-      <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+      <p className="eyebrow mt-14">{ui.beatsLabel}</p>
+      <ol className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
         {beats.map((beat, i) => (
           <li key={beat} className="flex flex-col gap-6 bg-card p-6 md:p-8">
             <span className="text-sm font-semibold tabular-nums text-primary" aria-hidden="true">
