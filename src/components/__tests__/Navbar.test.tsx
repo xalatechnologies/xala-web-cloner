@@ -90,6 +90,38 @@ describe('Navbar', () => {
     expect(screen.queryByRole('link', { name: 'Hjem' })).not.toBeInTheDocument();
   });
 
+  function expectNoNavSearch() {
+    expect(screen.queryByRole('search')).not.toBeInTheDocument();
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Søk på nettstedet')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/search the site/i)).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByLabelText('Åpne meny'));
+
+    expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+  }
+
+  describe('nav search locale gating', () => {
+    describe('English paths', () => {
+      it.each(['/en', '/en/tjenester', '/en/search'] as const)(
+        'renders no nav search on %s',
+        (path) => {
+          renderNavbar(path);
+          expectNoNavSearch();
+        }
+      );
+    });
+
+    describe('Norwegian paths', () => {
+      it.each(['/', '/endringer'] as const)('still renders nav search on %s', (path) => {
+        renderNavbar(path);
+
+        expect(screen.getByRole('searchbox', { name: 'Søk på nettstedet i navigasjonen' })).toBeInTheDocument();
+        expect(screen.getByLabelText('Søk på nettstedet')).toHaveAttribute('href', '/blogg');
+      });
+    });
+  });
+
   it('offers a search box that hands the query to the search results page', () => {
     renderNavbar();
 
