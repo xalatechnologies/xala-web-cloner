@@ -31,6 +31,9 @@ describe('processServiceTitle', () => {
   });
 
   it('inserts soft hyphens only in words it has been told about', () => {
+    expect(processServiceTitle('Saksbehandlingssystem', 'no')).toBe(
+      `Saks${SHY}behand${SHY}lings${SHY}system`,
+    );
     expect(processServiceTitle('Saksbehandlingssystemer', 'no')).toBe(
       `Saks${SHY}behandlings${SHY}systemer`
     );

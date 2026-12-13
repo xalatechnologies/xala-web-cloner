@@ -37,7 +37,7 @@ describe('ProdukterPage heading', () => {
     renderPage();
 
     const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading).toHaveTextContent('Seks produkter for kommune og næringsliv');
+    expect(heading).toHaveTextContent('Ni produkter for kommune og næringsliv');
     expect(heading.textContent).toContain('kommune');
     expect(heading.textContent).not.toMatch(/kom[\u00AD-]mune/);
     expect(heading.className).toContain('page-heading-no-hyphens');

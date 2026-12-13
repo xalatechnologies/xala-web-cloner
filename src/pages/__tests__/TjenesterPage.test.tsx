@@ -38,9 +38,9 @@ describe('TjenesterPage heading vs document title', () => {
     const titleLead = seoTitle.split(' | ')[0];
     expect(heading).toHaveTextContent(SERVICES_PAGE_HEADING);
     expect(SERVICES_PAGE_HEADING).toBe(
-      'Saksbehandlingssystem og fagsystem som skal stå i mange år',
+      'Vi bygger, kobler og forvalter systemer som skal stå i mange år',
     );
-    expect(seoTitle).toBe('Saksbehandlingssystem og fagsystem | Xala');
+    expect(seoTitle).toBe('Systemutvikling, integrasjon og drift | Xala');
     // H1 extends the title lead; they must stay different sentences.
     // toHaveTextContent is a substring check and would fail here.
     expect(SERVICES_PAGE_HEADING).not.toBe(titleLead);

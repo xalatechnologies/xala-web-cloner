@@ -62,16 +62,26 @@ for (const route of OVERFLOW_ROUTES) {
   });
 }
 
-test('blog TOC and breadcrumb links keep min-h-11 on coarse', async ({ page }) => {
+test('blog TOC and breadcrumb links are ≥44 on coarse', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: pixel5.viewport.height });
   await page.goto(BLOG_POST);
   await expectCoarsePointer(page);
 
-  const tocLink = page.locator('nav[aria-label="I denne artikkelen"] a').first();
+  const tocLink = page.locator('nav[data-article-toc] a').first();
   await expect(tocLink).toBeVisible();
   await expectMinTouchBox(tocLink, 'TOC link');
 
   const crumb = page.locator('nav[aria-label="Brødsmuler"] a').first();
   await expect(crumb).toBeVisible();
   await expectMinTouchBox(crumb, 'breadcrumb link');
+});
+
+test('blogg Forside breadcrumb is ≥44 on coarse', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: pixel5.viewport.height });
+  await page.goto('/blogg');
+  await expectCoarsePointer(page);
+
+  const forside = page.locator('nav[aria-label="Brødsmuler"]').getByRole('link', { name: 'Forside' });
+  await expect(forside).toBeVisible();
+  await expectMinTouchBox(forside, 'blogg Forside breadcrumb');
 });
