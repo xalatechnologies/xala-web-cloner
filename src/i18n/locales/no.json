@@ -284,6 +284,7 @@
     }
   },
   "contact": {
+    "eyebrow": "Kontakt",
     "title": "Kontakt oss",
     "subtitle": "Vi hører gjerne fra deg",
     "form": {
