@@ -220,7 +220,7 @@
   --accent-foreground: 36 20% 96%;
 
   /* Semantic colors for dark */
-  --destructive: 0 72% 62%; /* readable as text on the page (5.2:1) and as a fill with dark text */
+  --destructive: 0 74% 66%; /* ≥4.5:1 on tinted form surfaces; was 4.48 on contact card */
   --destructive-foreground: 24 20% 10%;
 
   --success: 142 71% 50%;
