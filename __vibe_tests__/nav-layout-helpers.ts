@@ -67,15 +67,15 @@ export function gapBeforeControls(lastLinkRight: number, controlsLeft: number) {
 export async function measureDesktopNavGaps(page: Page) {
   const logoImg = page.locator('nav[data-site-header] a[aria-label="Xala Technologies"] img').first();
   const controls = page.locator('[data-testid="nav-controls"]').first();
-  const links = page.locator('[data-nav-desktop-link]:visible');
-  const firstLink = links.first();
-  const lastLink = links.last();
+  const center = page.locator('[data-testid="nav-center-links"]');
+  const firstLink = center.locator('[data-nav-desktop-link]:visible').first();
+  const lastInBar = center.locator('[data-nav-desktop-link]:visible, [data-nav-more-button]:visible').last();
 
   const logoBox = await logoImg.boundingBox();
   const controlsBox = await controls.boundingBox();
   const firstLinkBox = await firstLink.boundingBox();
   const firstText = await textContentBox(firstLink);
-  const lastText = await textContentBox(lastLink);
+  const lastText = await textContentBox(lastInBar);
 
   if (!logoBox || !controlsBox || !firstText || !lastText || !firstLinkBox) {
     return null;

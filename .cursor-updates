@@ -185,3 +185,13 @@ Fix verify-live false failure for hashtags: frontmatter override
 - isPostTopicHead checks override hashtags for visible tags; article:tag still from keywords
 - Added test for saksbehandlingslosning-sporsmal-til-leverandoren override case
 - Deploy workflow runs verify-live via tsx
+
+---
+
+XWEB-223 PR #298: Mer/More overflow menu and main @9277d6ee
+
+- Merged origin/main at 9277d6ee (#295 contrast, Navbar FOCUS ring-ring)
+- Om oss and Karriere move into Mer/More when grid simulation would break 8px clearance
+- NavMoreMenu: keyboard, Escape, outside click, aria-expanded; search icon below 1536px, field from 1536px
+- Playwright nav-more-menu.spec.ts plus updated clearance helpers
+- vitest 1523, nav Playwright 81 passed

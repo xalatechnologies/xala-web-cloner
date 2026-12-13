@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, type FormEvent } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from '@/lib/localized-router';
 import { Menu, X, Moon, Sun, ArrowRight, Search } from 'lucide-react';
 import { useMenuItems } from '@/hooks/use-menu-items';
@@ -9,6 +9,8 @@ import { isNorwegianBlogHref } from '@/lib/norwegianBlogHref';
 import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { useTheme } from 'next-themes';
 import { focusableElementsIn } from '@/lib/focusable';
+import { useDesktopNavOverflow } from '@/hooks/use-desktop-nav-overflow';
+import { NavMoreMenu, type NavMoreMenuItem } from '@/components/nav/NavMoreMenu';
 
 /** Two-digit index, so the drawer reads like a parts list rather than a list. */
 const ordinal = (index: number) => String(index + 1).padStart(2, '0');
@@ -26,6 +28,7 @@ const MOBILE_DRAWER_ID = 'nav-mobile-drawer';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerPanelRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -44,6 +47,18 @@ const Navbar = () => {
     (item) => item.href !== '/' && item.href !== '/kontakt'
   );
   const contactItem = (menuItems || []).find((item) => item.href === '/kontakt');
+
+  const overflowLayoutKey = useMemo(
+    () => `${navItems.map((i) => i.href).join(',')}|${scrolled}|${showNavSearch}|${isEnglish}`,
+    [navItems, scrolled, showNavSearch, isEnglish],
+  );
+  const overflowedHrefs = useDesktopNavOverflow(navItems, overflowLayoutKey);
+  const overflowedSet = new Set(overflowedHrefs);
+  const inlineNavItems = navItems.filter((item) => !overflowedSet.has(item.href));
+  const moreNavItems = navItems.filter((item) => overflowedSet.has(item.href));
+
+  const desktopLinkClass = (href: string) =>
+    `group relative whitespace-nowrap px-1.5 py-2 lg:px-2 xl:px-2.5 min-[1440px]:px-4 min-[1440px]:py-2.5 text-[11px] min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.12em] rounded-md transition-colors duration-200 ${FOCUS}`;
 
   useEffect(() => {
     const onScroll = () => {
@@ -74,6 +89,7 @@ const Navbar = () => {
   }, [isOpen]);
 
   useEffect(() => {
+    setIsMoreOpen(false);
     const wasOpen = drawerWasOpenRef.current;
     setIsOpen(false);
     if (!wasOpen) return;
@@ -220,10 +236,13 @@ const Navbar = () => {
             never loud. Anchors the bar to the top of the viewport. */}
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
-        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           {/* 1fr / auto / 1fr on lg+ keeps the link row only as wide as its labels,
               so centred links cannot paint under the logo the way flex-1 justify-center did. */}
-          <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <div
+            data-nav-grid
+            className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+          >
             <Link
               to="/"
               className={`justify-self-start flex-shrink-0 group rounded-md ${FOCUS}`}
@@ -244,24 +263,19 @@ const Navbar = () => {
               data-testid="nav-center-links"
             >
               <div className="flex max-w-full items-center gap-px xl:gap-0.5 2xl:gap-1 min-[1440px]:gap-1">
-                {navItems.map((item) => (
+                {inlineNavItems.map((item) => (
                   <Link
                     key={item.id}
                     to={item.href}
                     aria-current={isActive(item.href) ? 'page' : undefined}
                     data-nav-desktop-link={item.href}
-                    className={`group relative whitespace-nowrap px-1.5 py-2 lg:px-2 xl:px-2.5 min-[1440px]:px-4 min-[1440px]:py-2.5 text-[11px] min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.12em] rounded-md transition-colors duration-200 ${
-                      item.href === '/om-oss' ? 'hidden min-[1100px]:inline-flex' : ''
-                    } ${item.href === '/karriere' ? 'hidden min-[1280px]:inline-flex' : ''} ${FOCUS} ${
+                    className={`${desktopLinkClass(item.href)} inline-flex ${
                       isActive(item.href)
                         ? 'text-foreground'
                         : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     {navItemLabel(item.name, item.href, 'desktop')}
-                    {/* Underline draws in from the left on hover; the active
-                        item keeps it. Replaces a border-colour swap that read
-                        the same as every other hover on the page. */}
                     <span
                       aria-hidden
                       className={`absolute bottom-1 left-1.5 right-1.5 lg:left-2 lg:right-2 min-[1440px]:left-4 min-[1440px]:right-4 h-[2px] origin-left bg-primary transition-transform duration-300 ease-out ${
@@ -270,6 +284,46 @@ const Navbar = () => {
                     />
                   </Link>
                 ))}
+                <NavMoreMenu
+                  isEnglish={isEnglish}
+                  isOpen={isMoreOpen}
+                  onOpen={() => setIsMoreOpen(true)}
+                  onClose={() => setIsMoreOpen(false)}
+                  items={moreNavItems.map(
+                    (item): NavMoreMenuItem => ({
+                      id: item.id,
+                      href: item.href,
+                      name: item.name,
+                      label: navItemLabel(item.name, item.href, 'desktop'),
+                      isActive: isActive(item.href),
+                    }),
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Width probes — same typography as the bar, kept off-screen for layout math */}
+            <div
+              className="pointer-events-none fixed left-[-10000px] top-0 flex opacity-0"
+              aria-hidden
+              data-nav-measure-row
+            >
+              <div className="flex items-center gap-px xl:gap-0.5 2xl:gap-1 min-[1440px]:gap-1">
+                {navItems.map((item) => (
+                  <span
+                    key={item.id}
+                    data-nav-measure-link={item.href}
+                    className={`${desktopLinkClass(item.href)} inline-flex`}
+                  >
+                    {item.name}
+                  </span>
+                ))}
+                <span
+                  data-nav-measure-mer
+                  className="inline-flex min-h-11 min-w-11 items-center gap-0.5 px-2.5 text-[11px] font-semibold uppercase tracking-[0.08em]"
+                >
+                  {isEnglish ? 'More' : 'Mer'}
+                </span>
               </div>
             </div>
 
@@ -281,17 +335,17 @@ const Navbar = () => {
               {showNavSearch &&
                 searchForm(
                   'nav-sok',
-                  'relative hidden min-[1680px]:block min-w-0 w-36 shrink min-[1920px]:w-52',
+                  'relative hidden min-[1536px]:block min-w-0 w-32 shrink min-[1680px]:w-40 min-[1920px]:w-52',
                   SEARCH_LABEL,
                   SEARCH_PLACEHOLDER
                 )}
 
-              {/* lg–1679: icon hands off to /blogg; full field only when the right column fits. */}
+              {/* lg–1535: icon hands off to /blogg; field from 1536px when it fits beside Mer + CTA. */}
               {showNavSearch && (
                 <Link
                   to="/blogg"
                   aria-label="Søk på nettstedet"
-                  className={`hidden lg:inline-flex min-[1680px]:hidden items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
+                  className={`hidden lg:inline-flex min-[1536px]:hidden items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
                 >
                   <Search aria-hidden className="h-4 w-4" />
                 </Link>

@@ -6,8 +6,8 @@ const WIDTHS = [
 ] as const;
 
 const ROUTES = [
-  { path: '/', locale: 'no' as const },
-  { path: '/en', locale: 'en' as const },
+  { path: '/', locale: 'no' as const, careers: 'Karriere' },
+  { path: '/en', locale: 'en' as const, careers: 'Careers' },
 ] as const;
 
 const NO_WIDE_PATHS = ['/', '/tjenester', '/blogg'] as const;
@@ -23,23 +23,17 @@ async function setScroll(page: import('@playwright/test').Page, mode: ScrollMode
     const target = document.body.scrollHeight - window.innerHeight;
     window.scrollTo(0, Math.max(400, target * 0.25));
   });
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(150);
 }
 
-function lastVisibleHref(width: number) {
-  if (width >= 1280) return '/karriere';
-  if (width >= 1100) return '/om-oss';
-  return '/blogg';
-}
-
-async function assertClearance(page: import('@playwright/test').Page, width: number) {
+async function assertClearance(page: import('@playwright/test').Page) {
   const m = await measureDesktopNavGaps(page);
   expect(m, 'measurements').not.toBeNull();
 
   expect(m!.gapAfterLogo, 'first link text must sit to the right of the logo').toBeGreaterThanOrEqual(
     MIN_CLEARANCE_PX,
   );
-  expect(m!.gapBeforeControls, 'last link text must end before the controls').toBeGreaterThanOrEqual(
+  expect(m!.gapBeforeControls, 'last bar item must end before the controls').toBeGreaterThanOrEqual(
     MIN_CLEARANCE_PX,
   );
   expect(m!.gapLogoToFirstLinkBox, 'first link box must sit to the right of the logo').toBeGreaterThanOrEqual(
@@ -49,6 +43,19 @@ async function assertClearance(page: import('@playwright/test').Page, width: num
   return m;
 }
 
+async function expectCareersReachable(page: import('@playwright/test').Page, careersLabel: string) {
+  const inline = page.locator('[data-nav-desktop-link="/karriere"]:visible');
+  if ((await inline.count()) > 0) {
+    await expect(inline.first()).toBeVisible();
+    return;
+  }
+  const mer = page.locator('[data-nav-more-button]');
+  await expect(mer).toBeVisible();
+  await mer.click();
+  await expect(page.getByRole('menuitem', { name: new RegExp(careersLabel, 'i') })).toBeVisible();
+  await page.keyboard.press('Escape');
+}
+
 for (const route of ROUTES) {
   for (const width of WIDTHS) {
     for (const scroll of ['top', 'scrolled'] as const) {
@@ -56,16 +63,13 @@ for (const route of ROUTES) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(route.path);
         await page.locator('nav[data-site-header]').first().waitFor({ state: 'visible' });
+        await page.waitForTimeout(200);
         await setScroll(page, scroll);
 
-        const first = page.locator(`[data-nav-desktop-link="/tjenester"]`).first();
-        await expect(first).toBeVisible();
+        await expect(page.locator('[data-nav-desktop-link="/tjenester"]').first()).toBeVisible();
+        await expectCareersReachable(page, route.careers);
 
-        const lastHref = lastVisibleHref(width);
-        const last = page.locator(`[data-nav-desktop-link="${lastHref}"]`).first();
-        await expect(last).toBeVisible();
-
-        const m = await assertClearance(page, width);
+        const m = await assertClearance(page);
 
         console.log(
           JSON.stringify({
@@ -74,6 +78,7 @@ for (const route of ROUTES) {
             scroll,
             gapAfterLogo: m!.gapAfterLogo,
             gapBeforeControls: m!.gapBeforeControls,
+            hasMer: (await page.locator('[data-nav-more-button]').count()) > 0,
           }),
         );
 
@@ -93,12 +98,12 @@ for (const path of NO_WIDE_PATHS) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(path);
         await page.locator('nav[data-site-header]').first().waitFor({ state: 'visible' });
+        await page.waitForTimeout(200);
         await setScroll(page, scroll);
 
-        const karriere = page.locator('[data-nav-desktop-link="/karriere"]').first();
-        await expect(karriere).toBeVisible();
+        await expectCareersReachable(page, 'Karriere');
 
-        const m = await assertClearance(page, width);
+        const m = await assertClearance(page);
         console.log(JSON.stringify({ path, width, scroll, gapBeforeControls: m!.gapBeforeControls }));
       });
     }

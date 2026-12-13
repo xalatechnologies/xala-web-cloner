@@ -3,6 +3,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { vi, describe, it, expect } from 'vitest';
 import Navbar from '../Navbar';
 import menuData from '@/data/menu.json';
+import { NAV_OVERFLOW_HREFS } from '@/hooks/use-desktop-nav-overflow';
 
 // useMenuItems is deliberately NOT mocked: it reads src/data/menu.json
 // synchronously, so exercising the real hook makes these tests a guard on the
@@ -47,12 +48,26 @@ function renderNavbar(path = HOME) {
 }
 
 describe('Navbar', () => {
-  it('renders an inline link for every menu entry except home and contact', () => {
+  it('renders every menu entry except home and contact in the bar or the Mer menu', () => {
     renderNavbar();
+
+    const overflowCandidates = new Set<string>(NAV_OVERFLOW_HREFS);
 
     expect(inlineItems.length).toBeGreaterThan(0);
     for (const item of inlineItems) {
-      expect(screen.getByRole('link', { name: item.name })).toHaveAttribute('href', item.href);
+      const inline = screen.queryByRole('link', { name: item.name });
+      if (inline) {
+        expect(inline).toHaveAttribute('href', item.href);
+        continue;
+      }
+      if (!overflowCandidates.has(item.href)) {
+        throw new Error(`Expected inline nav link for ${item.name}`);
+      }
+
+      const mer = screen.getByRole('button', { name: 'Mer' });
+      fireEvent.click(mer);
+      expect(screen.getByRole('menuitem', { name: item.name })).toHaveAttribute('href', item.href);
+      fireEvent.click(mer);
     }
   });
 
