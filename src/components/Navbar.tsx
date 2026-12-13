@@ -438,7 +438,7 @@ const Navbar = () => {
               data-testid="nav-drawer-scroll"
               className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8"
             >
-              <div className="min-h-full">
+              <div className="flex min-h-full flex-col justify-center py-2">
                 <p className="mb-8 eyebrow">
                   Xala Technologies
                 </p>

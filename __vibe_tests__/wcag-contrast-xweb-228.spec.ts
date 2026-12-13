@@ -5,6 +5,8 @@ import {
   paintedTextContrast,
 } from './helpers/painted-contrast';
 
+const CONSENT_KEY = 'gdpr-accepted';
+
 async function gotoThemed(page: import('@playwright/test').Page, theme: 'light' | 'dark', path: string) {
   await page.goto('about:blank');
   await page.evaluate((t) => {
@@ -76,5 +78,56 @@ test.describe('XWEB-228 contrast regressions (pixel-sampled)', () => {
     const error = page.locator('[id$="-form-item-message"]').first();
     await expect(error).toBeVisible();
     expect(await paintedTextContrast(page, error)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test('cookie banner essential-only button border (XWEB-233)', async ({ page }) => {
+    for (const theme of ['light', 'dark'] as const) {
+      await page.goto('about:blank');
+      await page.evaluate(
+        ({ consentKey, t }) => {
+          try {
+            localStorage.removeItem(consentKey);
+            localStorage.setItem('theme', t);
+          } catch {
+            /* private */
+          }
+        },
+        { consentKey: CONSENT_KEY, t: theme },
+      );
+      await page.goto('/', { waitUntil: 'networkidle' });
+      await page.waitForSelector('[data-print-hidden]', { timeout: 15_000 });
+
+      const decline = page
+        .locator('[data-print-hidden]')
+        .getByRole('button', { name: /kun nødvendige|essential only/i });
+      await expect(decline).toBeVisible();
+      const border = await paintedFieldBorderContrast(page, decline);
+      expect(border.interior).toBeGreaterThanOrEqual(3);
+      expect(border.exterior).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  test('caser sector count badge text (XWEB-228)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+
+    for (const theme of ['light', 'dark'] as const) {
+      await gotoThemed(page, theme, '/caser');
+      const allSectors = page.getByRole('button', { name: /alle sektorer/i }).first();
+      await expect(allSectors).toBeVisible();
+
+      const activeCount = allSectors.locator('span').last();
+      expect(await paintedTextContrast(page, activeCount)).toBeGreaterThanOrEqual(4.5);
+
+      const sectorRow = page
+        .getByRole('button')
+        .filter({ has: page.locator('span.rounded-full') })
+        .first();
+      await sectorRow.click();
+      const inactiveAllCount = allSectors.locator('span').last();
+      expect(await paintedTextContrast(page, inactiveAllCount)).toBeGreaterThanOrEqual(4.5);
+
+      const selectedCount = sectorRow.locator('span').last();
+      expect(await paintedTextContrast(page, selectedCount)).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });
