@@ -11,13 +11,10 @@ import { useTheme } from 'next-themes';
 import { focusableElementsIn } from '@/lib/focusable';
 import { useDesktopNavOverflow } from '@/hooks/use-desktop-nav-overflow';
 import { NavMoreMenu, type NavMoreMenuItem } from '@/components/nav/NavMoreMenu';
+import { NAV_FOCUS as FOCUS } from '@/components/nav/nav-focus';
 
 /** Two-digit index, so the drawer reads like a parts list rather than a list. */
 const ordinal = (index: number) => String(index + 1).padStart(2, '0');
-
-const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' +
-  'focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
 // Location, not a second copy of the listing field. On /blogg both stay in
 // the tree from md up; a shared name fails the accessible-name bar.
@@ -57,8 +54,8 @@ const Navbar = () => {
   const inlineNavItems = navItems.filter((item) => !overflowedSet.has(item.href));
   const moreNavItems = navItems.filter((item) => overflowedSet.has(item.href));
 
-  const desktopLinkClass = (href: string) =>
-    `group relative whitespace-nowrap px-1.5 py-2 lg:px-2 xl:px-2.5 min-[1440px]:px-4 min-[1440px]:py-2.5 text-[11px] min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.12em] rounded-md transition-colors duration-200 ${FOCUS}`;
+  const desktopLinkClass = (_href: string) =>
+    `group relative whitespace-nowrap px-1 py-2 lg:px-1.5 min-[1536px]:px-2 xl:px-2.5 min-[1440px]:px-4 min-[1440px]:py-2.5 text-[11px] min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.06em] min-[1536px]:tracking-[0.08em] min-[1440px]:tracking-[0.12em] rounded-md transition-colors duration-200 ${FOCUS}`;
 
   useEffect(() => {
     const onScroll = () => {
@@ -93,15 +90,25 @@ const Navbar = () => {
     const wasOpen = drawerWasOpenRef.current;
     setIsOpen(false);
     if (!wasOpen) return;
-    requestAnimationFrame(() => {
+
+    const focusPageHeading = () => {
       const heading = document.querySelector<HTMLElement>('main h1');
-      if (heading) {
-        if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
-        heading.focus({ preventScroll: true });
+      if (!heading) return false;
+      if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      return true;
+    };
+
+    const started = performance.now();
+    const tryFocus = () => {
+      if (focusPageHeading()) return;
+      if (performance.now() - started < 2500) {
+        requestAnimationFrame(tryFocus);
         return;
       }
       menuButtonRef.current?.focus();
-    });
+    };
+    requestAnimationFrame(tryFocus);
   }, [location.pathname]);
 
   const closeMenu = useCallback(() => {
@@ -262,7 +269,7 @@ const Navbar = () => {
               className="hidden lg:flex items-center justify-self-center min-w-0 max-w-full"
               data-testid="nav-center-links"
             >
-              <div className="flex max-w-full items-center gap-px xl:gap-0.5 2xl:gap-1 min-[1440px]:gap-1">
+              <div className="flex max-w-full items-center gap-0 min-[1536px]:gap-px xl:gap-0.5 2xl:gap-1 min-[1440px]:gap-1">
                 {inlineNavItems.map((item) => (
                   <Link
                     key={item.id}
@@ -308,21 +315,22 @@ const Navbar = () => {
               aria-hidden
               data-nav-measure-row
             >
-              <div className="flex items-center gap-px xl:gap-0.5 2xl:gap-1 min-[1440px]:gap-1">
+              <div className="flex items-center gap-0 min-[1536px]:gap-px xl:gap-0.5 2xl:gap-1 min-[1440px]:gap-1">
                 {navItems.map((item) => (
                   <span
                     key={item.id}
                     data-nav-measure-link={item.href}
                     className={`${desktopLinkClass(item.href)} inline-flex`}
                   >
-                    {item.name}
+                    {navItemLabel(item.name, item.href, 'desktop')}
                   </span>
                 ))}
                 <span
                   data-nav-measure-mer
-                  className="inline-flex min-h-11 min-w-11 items-center gap-0.5 px-2.5 text-[11px] font-semibold uppercase tracking-[0.08em]"
+                  className="inline-flex min-h-11 min-w-9 min-[1536px]:min-w-11 items-center justify-center gap-0.5 px-1 min-[1536px]:px-2.5 text-[11px] font-semibold uppercase tracking-[0.08em]"
                 >
-                  {isEnglish ? 'More' : 'Mer'}
+                  <span className="sr-only">{isEnglish ? 'More' : 'Mer'}</span>
+                  <span className="hidden min-[1536px]:inline">{isEnglish ? 'More' : 'Mer'}</span>
                 </span>
               </div>
             </div>
@@ -345,7 +353,7 @@ const Navbar = () => {
                 <Link
                   to="/blogg"
                   aria-label="Søk på nettstedet"
-                  className={`hidden lg:inline-flex min-[1536px]:hidden items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
+                  className={`hidden lg:inline-flex min-[1536px]:hidden items-center justify-center min-h-9 min-w-9 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
                 >
                   <Search aria-hidden className="h-4 w-4" />
                 </Link>
@@ -378,9 +386,9 @@ const Navbar = () => {
                 aria-label={isOpen ? t('nav.closeMenu', 'Lukk meny') : t('nav.openMenu', 'Åpne meny')}
                 aria-expanded={isOpen}
                 aria-controls={MOBILE_DRAWER_ID}
-                className={`lg:hidden inline-flex items-center justify-center min-h-11 min-w-11 rounded-md text-foreground hover:bg-accent transition-colors ${FOCUS}`}
+                className={`lg:hidden ${isOpen ? 'hidden' : 'inline-flex'} items-center justify-center min-h-11 min-w-11 rounded-md text-foreground hover:bg-accent transition-colors ${FOCUS}`}
               >
-                {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                <Menu className="w-6 h-6" />
               </button>
             </div>
           </div>

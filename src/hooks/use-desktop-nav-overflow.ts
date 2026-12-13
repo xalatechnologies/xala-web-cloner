@@ -4,7 +4,7 @@ import { useLayoutEffect, useState } from 'react';
 export const NAV_OVERFLOW_HREFS = ['/om-oss', '/karriere'] as const;
 
 const MIN_CLEARANCE_PX = 8;
-const MER_BUTTON_RESERVE_PX = 52;
+const MER_BUTTON_RESERVE_PX = 44;
 
 type MenuItem = { href: string };
 
@@ -12,9 +12,37 @@ function sameHrefs(a: string[], b: string[]) {
   return a.length === b.length && a.every((href, i) => href === b[i]);
 }
 
+function firstVisibleControlLeft(controls: HTMLElement): number | null {
+  let left = Infinity;
+  for (const node of controls.children) {
+    if (!(node instanceof HTMLElement)) continue;
+    const style = window.getComputedStyle(node);
+    if (style.display === 'none' || style.visibility === 'hidden') continue;
+    const rect = node.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) continue;
+    left = Math.min(left, rect.left);
+  }
+  return Number.isFinite(left) ? left : null;
+}
+
+function lastBarContentRight(center: HTMLElement): number | null {
+  const nodes = center.querySelectorAll<HTMLElement>(
+    '[data-nav-desktop-link], [data-nav-more-button]',
+  );
+  let right = -Infinity;
+  for (const node of nodes) {
+    const style = window.getComputedStyle(node);
+    if (style.display === 'none' || style.visibility === 'hidden') continue;
+    const rect = node.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) continue;
+    right = Math.max(right, rect.right);
+  }
+  return Number.isFinite(right) ? right : null;
+}
+
 /**
  * Picks how many trailing overflow-eligible links sit in Mer vs the bar.
- * Simulates the lg+ 1fr/auto/1fr grid (controls end-aligned in the last column).
+ * Uses the left edge of the first visible control (children can spill left of the flex box).
  */
 export function useDesktopNavOverflow(
   navItems: MenuItem[],
@@ -39,8 +67,9 @@ export function useDesktopNavOverflow(
       const logo = header?.querySelector<HTMLElement>('a[aria-label="Xala Technologies"]');
       const controls = header?.querySelector<HTMLElement>('[data-testid="nav-controls"]');
       const grid = header?.querySelector<HTMLElement>('[data-nav-grid]');
+      const center = header?.querySelector<HTMLElement>('[data-testid="nav-center-links"]');
       const row = header?.querySelector<HTMLElement>('[data-nav-measure-row]');
-      if (!header || !logo || !controls || !grid || !row) return;
+      if (!header || !logo || !controls || !grid || !row || !center) return;
 
       const eligible = NAV_OVERFLOW_HREFS.filter((href) => navItems.some((i) => i.href === href));
       if (eligible.length === 0) {
@@ -70,7 +99,9 @@ export function useDesktopNavOverflow(
       const gridRect = grid.getBoundingClientRect();
       const gapPx = Number.parseFloat(window.getComputedStyle(grid).columnGap || window.getComputedStyle(grid).gap) || 16;
       const logoRight = logo.getBoundingClientRect().right;
-      const controlsLeft = controls.getBoundingClientRect().left;
+      const controlsLeft = firstVisibleControlLeft(controls);
+      if (controlsLeft === null) return;
+
       const flexGap = 4;
 
       const contentWidthFor = (moved: readonly string[]) => {
@@ -93,16 +124,26 @@ export function useDesktopNavOverflow(
         return Math.min(beforeControls, afterLogo);
       };
 
-      let chosen = eligible.slice(eligible.length);
+      const allInMer = [...eligible];
+      let chosen = allInMer;
       for (let n = 0; n <= eligible.length; n++) {
         const moved = eligible.slice(eligible.length - n);
         if (clearanceFor(moved) >= MIN_CLEARANCE_PX) {
-          chosen = moved;
+          chosen = [...moved];
           break;
         }
       }
 
-      setIfChanged([...chosen]);
+      setIfChanged(chosen);
+
+      requestAnimationFrame(() => {
+        const liveControlsLeft = firstVisibleControlLeft(controls);
+        const liveLastRight = lastBarContentRight(center);
+        if (liveControlsLeft === null || liveLastRight === null) return;
+        const liveGap = liveControlsLeft - liveLastRight;
+        if (liveGap >= MIN_CLEARANCE_PX) return;
+        setIfChanged(allInMer);
+      });
     };
 
     measure();

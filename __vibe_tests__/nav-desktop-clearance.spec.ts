@@ -52,7 +52,7 @@ async function expectCareersReachable(page: import('@playwright/test').Page, car
   const mer = page.locator('[data-nav-more-button]');
   await expect(mer).toBeVisible();
   await mer.click();
-  await expect(page.getByRole('menuitem', { name: new RegExp(careersLabel, 'i') })).toBeVisible();
+  await expect(page.locator('#nav-more-panel').getByRole('link', { name: new RegExp(careersLabel, 'i') })).toBeVisible();
   await page.keyboard.press('Escape');
 }
 

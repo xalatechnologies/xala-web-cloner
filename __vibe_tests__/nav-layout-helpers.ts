@@ -64,6 +64,22 @@ export function gapBeforeControls(lastLinkRight: number, controlsLeft: number) {
   return controlsLeft - lastLinkRight;
 }
 
+/** Left edge of the first visible control (search, language, theme, CTA), not the shrink-wrapped flex box. */
+export async function firstVisibleControlLeftEdge(controls: Locator): Promise<number | null> {
+  return controls.evaluate((el) => {
+    let left = Infinity;
+    for (const node of el.children) {
+      if (!(node instanceof HTMLElement)) continue;
+      const style = window.getComputedStyle(node);
+      if (style.display === 'none' || style.visibility === 'hidden') continue;
+      const rect = node.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) continue;
+      left = Math.min(left, rect.left);
+    }
+    return Number.isFinite(left) ? left : null;
+  });
+}
+
 export async function measureDesktopNavGaps(page: Page) {
   const logoImg = page.locator('nav[data-site-header] a[aria-label="Xala Technologies"] img').first();
   const controls = page.locator('[data-testid="nav-controls"]').first();
@@ -75,14 +91,20 @@ export async function measureDesktopNavGaps(page: Page) {
   const controlsBox = await controls.boundingBox();
   const firstLinkBox = await firstLink.boundingBox();
   const firstText = await textContentBox(firstLink);
-  const lastText = await textContentBox(lastInBar);
+  let lastText = await textContentBox(lastInBar);
+  if (!lastText) {
+    const lastBox = await lastInBar.boundingBox();
+    if (lastBox) {
+      lastText = { x: lastBox.x, y: lastBox.y, width: lastBox.width, height: lastBox.height };
+    }
+  }
+  const controlsLeft = await firstVisibleControlLeftEdge(controls);
 
-  if (!logoBox || !controlsBox || !firstText || !lastText || !firstLinkBox) {
+  if (!logoBox || !controlsBox || !firstText || !lastText || !firstLinkBox || controlsLeft === null) {
     return null;
   }
 
   const logoRight = logoBox.x + logoBox.width;
-  const controlsLeft = controlsBox.x;
   const lastLinkRightActual = lastText.x + lastText.width;
 
   return {
