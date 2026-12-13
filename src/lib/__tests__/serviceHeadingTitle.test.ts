@@ -5,20 +5,20 @@ import { serviceHeadingTitle } from '@/lib/serviceHeadingTitle';
 const SHY = '\u00AD';
 
 const EXPECTED_NO_HEADINGS: Record<string, string> = {
-  'saksbehandlingssystem': `Saks${SHY}behand${SHY}lings${SHY}system`,
+  saksbehandlingssystem: `Saksbehandlings${SHY}system`,
   tilskuddsportal: `Tilskudds${SHY}portal`,
   bevillingsportal: `Bevillings${SHY}portal`,
-  integrasjoner: `Inte${SHY}grasjoner`,
-  'saas-applikasjonsutvikling': `SaaS-appli${SHY}kasjons${SHY}ut${SHY}vikling`,
-  saksbehandlingsplattform: `Saks${SHY}behand${SHY}lings${SHY}platt${SHY}form`,
-  systemintegrasjon: `System${SHY}inte${SHY}grasjon for fagsystemer i offentlig sektor`,
-  'modernisering-av-fagsystemer': `Moderni${SHY}sering av fagsystemer for offentlig sektor`,
-  'automatisering-og-ai': `Automati${SHY}sering og AI`,
-  'forvaltning-og-drift': `Forvalt${SHY}ning, drift og sikker${SHY}het`,
+  integrasjoner: 'Integrasjoner',
+  'saas-applikasjonsutvikling': `SaaS-applikasjons${SHY}utvikling`,
+  saksbehandlingsplattform: `Saksbehandlings${SHY}plattform`,
+  systemintegrasjon: `System${SHY}integrasjon for fag${SHY}systemer i offentlig sektor`,
+  'modernisering-av-fagsystemer': `Modernisering av fag${SHY}systemer for offentlig sektor`,
+  'automatisering-og-ai': 'Automatisering og AI',
+  'forvaltning-og-drift': 'Forvaltning, drift og sikkerhet',
 };
 
 describe('serviceHeadingTitle', () => {
-  it('hyphenates Norwegian page titles at dictionary break points only', () => {
+  it('hyphenates Norwegian page titles at compound boundaries', () => {
     for (const [slug, expected] of Object.entries(EXPECTED_NO_HEADINGS)) {
       const page = servicePages[slug as keyof typeof servicePages];
       expect(serviceHeadingTitle(slug, page.no.title, 'no')).toBe(expected);

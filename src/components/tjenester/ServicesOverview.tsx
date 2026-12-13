@@ -2,6 +2,14 @@ import { ArrowRight } from 'lucide-react';
 import { Link, useLocale } from '@/lib/localized-router';
 import { resolveIcon } from '@/lib/icons';
 import { tjenesterOverview } from '@/data/tjenester-overview';
+import {
+  OPEN_ID,
+  OVERVIEW_LINK_CLASS,
+  OVERVIEW_LIST_CLASS,
+  OVERVIEW_TITLE_CLASS,
+  TITLE_ID,
+} from '@/components/tjenester/compoundTitle';
+import { CompoundText } from '@/components/tjenester/CompoundText';
 
 /**
  * "What we do": the six services as cards, then who they were delivered to.
@@ -20,23 +28,31 @@ export default function ServicesOverview() {
       </h2>
       <p className="section-lead mt-5 max-w-reading">{o.lead}</p>
 
-      <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <ul className={OVERVIEW_LIST_CLASS}>
         {o.services.map((service) => {
           const Icon = resolveIcon(service.icon, 'Boxes');
+          const titleId = TITLE_ID(service.slug);
+          const openId = OPEN_ID(service.slug);
           return (
-            <li key={service.slug}>
+            <li key={service.slug} className="min-w-0">
               <Link
                 to={`/tjenester/${service.slug}`}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background md:p-8"
+                aria-labelledby={`${titleId} ${openId}`}
+                className={OVERVIEW_LINK_CLASS}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex min-w-0 flex-wrap items-center gap-3">
                   <span className="card-icon group-hover:bg-primary/20">
                     <Icon aria-hidden="true" />
                   </span>
-                  <h3 className="card-heading min-w-0">{service.title}</h3>
+                  <h3 id={titleId} aria-label={service.title} className={OVERVIEW_TITLE_CLASS}>
+                    <CompoundText title={service.title} language={locale} />
+                  </h3>
                 </div>
                 <p className="mt-4 flex-1 leading-relaxed text-muted-foreground">{service.description}</p>
-                <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-primary">
+                <span
+                  id={openId}
+                  className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-primary"
+                >
                   {o.open}
                   <ArrowRight
                     className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
@@ -54,7 +70,7 @@ export default function ServicesOverview() {
         <p className="mt-3 max-w-reading text-muted-foreground">{o.clientsLead}</p>
         <dl className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {o.sectors.map(([sector, names]) => (
-            <div key={sector}>
+            <div key={sector} className="min-w-0">
               <dt className="text-sm font-semibold uppercase tracking-[0.12em] text-foreground">{sector}</dt>
               <dd className="mt-1 text-muted-foreground">{names}</dd>
             </div>

@@ -8,6 +8,10 @@
  */
 export const SERVICES_PAGE_HEADING = 'Vi bygger, kobler og forvalter systemer som skal stå i mange år';
 
+/** Visible /priser H1. The hyphen is the compound boundary; <title> stays plain. */
+export const PRICES_PAGE_HEADING = 'Hva koster et saksbehandlings-system?';
+export const PRICES_PAGE_HEADING_PLAIN = 'Hva koster et saksbehandlingssystem?';
+
 /**
  * First-HTML H1 for a marketing route.
  *
@@ -18,5 +22,6 @@ export const SERVICES_PAGE_HEADING = 'Vi bygger, kobler og forvalter systemer so
  */
 export function staticRouteVisibleHeading(path: string, seoTitle: string): string {
   if (path === '/tjenester') return SERVICES_PAGE_HEADING;
+  if (path === '/priser') return PRICES_PAGE_HEADING;
   return seoTitle.split(' | ')[0];
 }

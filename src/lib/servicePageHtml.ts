@@ -144,7 +144,7 @@ export function servicePageHtmlFromPage(
   const faqItems = copy.faq
     .map(
       (item) =>
-        `<div><dt>${escapeHtml(item.question)}</dt><dd>${escapeHtml(item.answer)}</dd></div>`,
+        `<div><dt>${escapeHtml(item.question)}</dt><dd>${richInlineHtml(item.answer)}</dd></div>`,
     )
     .join("\n");
 

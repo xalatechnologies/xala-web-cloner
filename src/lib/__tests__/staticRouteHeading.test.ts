@@ -4,7 +4,12 @@ import { resolve } from 'node:path';
 import { getPageSEO } from '@/components/seo/seoContent';
 import { STATIC_ROUTES } from '@/lib/blog/feeds';
 import { BLOG_LISTING_HEADING } from '@/lib/blog/seo';
-import { SERVICES_PAGE_HEADING, staticRouteVisibleHeading } from '@/lib/staticRouteHeading';
+import {
+  PRICES_PAGE_HEADING,
+  PRICES_PAGE_HEADING_PLAIN,
+  SERVICES_PAGE_HEADING,
+  staticRouteVisibleHeading,
+} from '@/lib/staticRouteHeading';
 import no from '@/i18n/locales/no.json';
 
 describe('static route visible H1 vs document title', () => {
@@ -21,13 +26,21 @@ describe('static route visible H1 vs document title', () => {
     expect(staticRouteVisibleHeading('/tjenester', seoTitle)).not.toBe(seoTitle.split(' | ')[0]);
   });
 
-  it('leaves /produkter and /priser on the title prefix, which already matches', () => {
+  it('leaves /produkter on the title prefix, and hyphenates only the /priser H1', () => {
     expect(staticRouteVisibleHeading('/produkter', getPageSEO('products', 'no').title)).toBe(
       'Ni produkter for kommune og næringsliv',
     );
-    expect(staticRouteVisibleHeading('/priser', getPageSEO('pricing', 'no').title)).toBe(
-      'Hva koster et saksbehandlingssystem?',
-    );
+    const pricing = getPageSEO('pricing', 'no');
+    expect(pricing.title).toBe(`${PRICES_PAGE_HEADING_PLAIN} | Xala`);
+    expect(pricing.title).not.toContain('\u00AD');
+    expect(pricing.title).not.toContain('saksbehandlings-system');
+    expect(pricing.description).not.toContain('\u00AD');
+    expect(staticRouteVisibleHeading('/priser', pricing.title)).toBe(PRICES_PAGE_HEADING);
+    const en = getPageSEO('services', 'en');
+    expect(en.title).toBe('Development, integration and operations | Xala');
+    expect(en.title.length).toBeLessThanOrEqual(60);
+    expect(en.keywords).toContain('case management platform');
+    expect(getPageSEO('services', 'no').keywords).toContain('saksbehandlingsplattform');
   });
 
   it('does not reopen the /blogg H1 split', () => {

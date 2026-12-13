@@ -11,8 +11,10 @@ const SLUGS = Object.keys(
   ),
 );
 
+/* Service H1s hyphenate manually (soft hyphens). none !important would hide
+   those breaks and make a long compound overflow the viewport. */
 const NO_HYPHENS =
-  'h1,h2,h3,h4,h5,h6,.heading,.page-heading{hyphens:none !important;-webkit-hyphens:none !important;}';
+  'h1:not(.service-detail-heading),h2,h3,h4,h5,h6,.heading,.page-heading:not(.service-detail-heading){hyphens:none !important;-webkit-hyphens:none !important;}';
 
 type H1Layout = {
   scrollWidth: number;

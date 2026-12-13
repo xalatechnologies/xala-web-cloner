@@ -498,20 +498,11 @@
     height: 2rem;
   }
 
-  /* Service detail H1 beside an icon: shrink in flex without global page-heading changes. */
+  /* Service detail H1 beside an icon. Font size is set unlayered below:
+     this rule used to clamp the size, and .page-heading (same specificity,
+     later in the file) always won, so the clamp never applied. */
   .service-detail-heading {
     min-width: 0;
-    overflow-wrap: break-word;
-  }
-  @media (max-width: 639px) {
-    .service-detail-heading {
-      font-size: clamp(1.625rem, 6vw, 2.25rem);
-    }
-  }
-
-  .service-detail-heading .inline-block {
-    max-width: 100%;
-    vertical-align: top;
   }
 
   /* The page h1. One size, everywhere. */
@@ -1066,4 +1057,28 @@ textarea {
 [dir="rtl"] .inline-flex.items-center .mr-3 {
   margin-right: 0;
   margin-left: 0.5rem;
+}
+
+/*
+ * Unlayered on purpose. baseline.css sets hyphenate-limit-chars on `*`, and
+ * the base layer sets overflow-wrap: break-word and hyphens: auto on headings.
+ * Both beat a utility in a layer, so a soft hyphen stayed 0px wide and the
+ * line broke mid-word. These declarations win, and the browser paints the
+ * hyphen at the soft-hyphen break.
+ */
+.manual-hyphen {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphenate-limit-chars: auto;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+/* Narrow service H1. 6vw at 320px is 19px, so the floor is 1.625rem (26px).
+   Two classes so this beats .page-heading and other pages that only use
+   .page-heading stay on the shared clamp. */
+@media (max-width: 639px) {
+  .page-heading.service-detail-heading {
+    font-size: clamp(1.625rem, 6vw, 2.25rem);
+  }
 }

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import no from "@/i18n/locales/no.json";
-import { tjenesterHubBodyHtml, tjenesterHubLede } from "@/lib/tjenesterHubHtml";
+import { tjenesterHubBodyHtml, tjenesterHubBodyHtmlFor, tjenesterHubLede } from "@/lib/tjenesterHubHtml";
 import { escapeHtml } from "@/lib/escapeHtml";
 
 describe("tjenesterHubBodyHtml", () => {
@@ -38,5 +38,12 @@ describe("tjenesterHubBodyHtml", () => {
     expect(prerender).toMatch(
       /route\.path === "\/tjenester"[\s\S]*staticRouteHtml\([\s\S]*tjenesterHubBodyHtml\(\)/,
     );
+    expect(prerender).toContain('keywords: route.path === "/tjenester" ? copy.keywords : undefined');
+  });
+
+  it("uses Book en demo / Book a demo as the CTA label, not the path", () => {
+    expect(tjenesterHubBodyHtml()).toContain('<a href="/kontakt">Book en demo</a>');
+    expect(tjenesterHubBodyHtml()).not.toContain('>/kontakt<');
+    expect(tjenesterHubBodyHtmlFor("en")).toContain('<a href="/en/kontakt">Book a demo</a>');
   });
 });

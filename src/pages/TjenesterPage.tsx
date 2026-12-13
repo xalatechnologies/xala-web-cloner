@@ -30,7 +30,7 @@ export default function TjenesterPage() {
           title={t('servicesPage.title', SERVICES_PAGE_HEADING)}
           description={t(
             'servicesPage.description',
-            'Vi bygger saksbehandlingssystem og fagsystem, pluss integrasjon og modernisering, for offentlig sektor.'
+            'Saksbehandling, SaaS-utvikling, integrasjon, modernisering, automatisering og drift. For offentlig sektor og næringsliv, levert og forvaltet av samme team.'
           )}
         />
 

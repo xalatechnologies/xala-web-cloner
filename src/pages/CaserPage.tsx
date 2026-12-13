@@ -579,7 +579,7 @@ export default function CaserPage() {
             {/* Stats */}
             <dl className="mt-12 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
               {[
-                { value: '15+', key: 'caserPage.stats.projects' },
+                { value: String(caserEntries.length), key: 'caserPage.stats.projects' },
                 { value: '10+', key: 'caserPage.stats.experience' },
                 { value: '5M+', key: 'caserPage.stats.users' },
               ].map((stat, i) => (

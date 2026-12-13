@@ -20,6 +20,8 @@ import { HubRichInline } from '@/components/tjenester/HubRichInline';
 import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { serviceHeadingTitle } from '@/lib/serviceHeadingTitle';
 import { ServiceDetailHeading } from '@/components/tjenester/ServiceDetailHeading';
+import { CompoundText } from '@/components/tjenester/CompoundText';
+import { faqAnswerPlain } from '@/lib/faqAnswerPlain';
 
 type Language = 'no' | 'en' | 'ar';
 
@@ -133,7 +135,7 @@ export default function TjenesteDetaljPage() {
       mainEntity: copy.faq.map((item) => ({
         '@type': 'Question',
         name: item.question,
-        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        acceptedAnswer: { '@type': 'Answer', text: faqAnswerPlain(item.answer) },
       })),
     },
   ];
@@ -277,7 +279,7 @@ export default function TjenesteDetaljPage() {
             >
               {t('servicePage.childrenTitle', 'Løsninger vi bygger på denne plattformen')}
             </h2>
-            <ul className="mt-10 grid min-w-0 gap-5 lg:grid-cols-3">
+            <ul className="mt-10 grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-3">
               {children.map((child) => {
                 const childCopy = localised(child);
                 return (
@@ -287,10 +289,12 @@ export default function TjenesteDetaljPage() {
                       aria-label={childCopy.title}
                       className="group flex h-full min-w-0 flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50"
                     >
-                      <span className="flex min-w-0 items-center gap-2 break-words card-heading" aria-hidden>
-                        {childCopy.title}
+                      <span className="flex min-w-0 items-center gap-2" aria-hidden>
+                        <span className="card-heading manual-hyphen min-w-0">
+                          <CompoundText title={childCopy.title} language={language} />
+                        </span>
                         <ArrowRight
-                          className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5"
+                          className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5"
                           aria-hidden="true"
                         />
                       </span>
@@ -351,7 +355,9 @@ export default function TjenesteDetaljPage() {
             {copy.faq.map((item) => (
               <div key={item.question} className="py-6">
                 <dt className="card-heading">{item.question}</dt>
-                <dd className="mt-3 leading-relaxed text-muted-foreground">{item.answer}</dd>
+                <dd className="mt-3 leading-relaxed text-muted-foreground">
+                  <HubRichInline text={item.answer} />
+                </dd>
               </div>
             ))}
           </dl>
