@@ -51,22 +51,6 @@ function parseTextClasses(className: string): ParsedText[] {
   return out;
 }
 
-function parseOpacityClasses(className: string): ParsedOpacity[] {
-  const out: ParsedOpacity[] = [];
-  className.split(/\s+/).forEach((raw, index) => {
-    const m = raw.match(OPACITY_RE);
-    if (!m) return;
-    out.push({
-      destructive: m[1] === 'group-[.destructive]',
-      dark: m[2] === 'dark',
-      pseudo: (m[3] as ParsedOpacity['pseudo']) ?? 'none',
-      value: Number(m[4]) / 100,
-      index,
-    });
-  });
-  return out;
-}
-
 /**
  * Opacity when the toast group is hovered (how the pixel e2e samples the dismiss control).
  * Utilities are applied in merged class order; the last matching rule wins. When a
