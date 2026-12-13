@@ -1,6 +1,7 @@
 import { Link, useLocale } from '@/lib/localized-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
+import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { caserEntries } from '@/data/caser-page-entries';
 import { localizedCardExcerpt } from '@/data/case-studies/localized';
 import { findPost } from '@/lib/blog/posts';
@@ -118,7 +119,7 @@ export default function ProductRelated({
                   <span lang="nb" data-lang-exempt className="underline-offset-4 group-hover:underline">
                     {post.title}
                   </span>
-                  {inEnglish && <span className="text-xs text-muted-foreground">(in Norwegian)</span>}
+                  {inEnglish && <InNorwegianLabel />}
                 </Link>
               </li>
             ))}
