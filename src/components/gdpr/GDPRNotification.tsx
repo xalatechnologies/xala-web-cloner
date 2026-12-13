@@ -90,7 +90,7 @@ export function GDPRNotification() {
             <Button
               onClick={handleDecline}
               variant="outline"
-              className="flex-1 lg:flex-none border-stone-600 text-white hover:bg-stone-800 hover:text-white bg-transparent"
+              className="flex-1 lg:flex-none border-input text-white hover:bg-stone-800 hover:text-white bg-transparent"
             >
               {content.declineText}
             </Button>

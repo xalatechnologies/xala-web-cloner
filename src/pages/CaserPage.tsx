@@ -64,6 +64,13 @@ const SECTOR_DOT: Record<string, string> = {
 const sectorKey = (sector: string) =>
   `caserPage.sectors.${sector.toLowerCase().replace(' / ', '_').replace(/ /g, '_')}`;
 
+/** Count pill in the sector list — foreground on muted, bronze fill when selected. */
+const sectorCountBadge = (active: boolean) =>
+  cn(
+    'text-xs font-bold px-2 py-0.5 rounded-lg',
+    active ? 'bg-primary text-primary-foreground' : 'bg-muted text-foreground',
+  );
+
 /**
  * Same arrangement for tags, for the same reason: the raw English string is the
  * filter key, the colour-map key and the value in the data file, so only the
@@ -255,10 +262,7 @@ function FilterSidebar({
               )}
             >
               <span>{t('caserPage.allSectors')}</span>
-              <span className={cn(
-                'text-xs font-bold px-2 py-0.5 rounded-lg',
-                activeSector === null ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'
-              )}>
+              <span className={sectorCountBadge(activeSector === null)}>
                 {totalCount}
               </span>
             </button>
@@ -288,7 +292,7 @@ function FilterSidebar({
                     <span className={cn('h-2 w-2 rounded-full shrink-0', dot)} />
                     {t(sectorKey(sector), sector)}
                   </span>
-                  <span className="text-xs font-bold bg-muted text-muted-foreground px-2 py-0.5 rounded-lg">
+                  <span className={sectorCountBadge(activeSector === sector)}>
                     {count}
                   </span>
                 </button>
