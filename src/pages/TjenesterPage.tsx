@@ -12,7 +12,8 @@ import { SERVICES_PAGE_HEADING } from '@/lib/staticRouteHeading';
 
 export default function TjenesterPage() {
   const { t } = useTranslation();
-  const hub = tjenesterHub(useLocale());
+  const locale = useLocale();
+  const hub = tjenesterHub(locale);
   const TJENESTER_HUB_CTA = hub.cta;
 
   return (
@@ -22,6 +23,7 @@ export default function TjenesterPage() {
       <Navbar />
 
       <main id="main" className="flex-1 pt-20">
+        <div className="[&_.section-lead]:[hyphens:manual] [&_.section-lead]:text-pretty">
         <PageHeader
           eyebrow={t('servicesPage.eyebrow', 'Tjenester')}
           title={t('servicesPage.title', SERVICES_PAGE_HEADING)}
@@ -32,6 +34,7 @@ export default function TjenesterPage() {
         />
 
         <HubHero lead={hub.lead} />
+        </div>
 
         <TjenesterHub />
 
@@ -46,14 +49,14 @@ export default function TjenesterPage() {
             >
               {TJENESTER_HUB_CTA.title}
             </h2>
-            <p className="mx-auto mt-4 max-w-3xl text-muted-foreground">
-              {TJENESTER_HUB_CTA.descriptionBefore}
-              <Link to={TJENESTER_HUB_CTA.contactPath} className="text-primary underline-offset-4 hover:underline">
-                {TJENESTER_HUB_CTA.contactPath}
-              </Link>
-              .
-            </p>
-            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            <Link
+              to={TJENESTER_HUB_CTA.contactPath}
+              className="mt-8 inline-flex min-h-control items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors duration-short hover:bg-primary/90"
+            >
+              {locale === 'en' ? 'Book a demo' : 'Book en demo'}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <ul className="mt-12 grid gap-4 md:grid-cols-3">
               {TJENESTER_HUB_NEXT_STEPS.map((step) => (
                 <li key={step.to}>
                   <Link

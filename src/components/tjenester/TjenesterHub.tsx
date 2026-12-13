@@ -28,6 +28,9 @@ const UI = {
     readCase: 'Les casen',
     systems: ['ID-porten', 'Maskinporten', 'Altinn', 'Folkeregisteret', 'Noark 5'],
     askTitle: 'Tre spørsmål, hver gang',
+    onPage: 'På denne siden',
+    pileItems: ['søknad.pdf', 'søknad.pdf', 'søknad.pdf', 'Re: Re: Videresendt'],
+    caseItems: ['Hva det gjelder', 'Hvem som sendte', 'Når'],
   },
   en: {
     book: 'Book a demo',
@@ -41,6 +44,9 @@ const UI = {
     readCase: 'Read the case',
     systems: ['ID-porten', 'Maskinporten', 'Altinn', 'National Population Register', 'Noark 5'],
     askTitle: 'Three questions, every time',
+    onPage: 'On this page',
+    pileItems: ['application.pdf', 'application.pdf', 'application.pdf', 'Re: Re: Fwd:'],
+    caseItems: ['What it concerns', 'Who sent it', 'When'],
   },
 } as const;
 
@@ -93,6 +99,9 @@ function Prose({ text, className = '' }: { text: string; className?: string }) {
 /** The four beats of the lead sentence, set as a flow instead of a paragraph. */
 export function HubHero({ lead }: { lead: string }) {
   const locale = useLocale();
+  const { sections } = tjenesterHub(locale);
+  const ids = ['hub-intake', 'hub-portals', 'hub-case', 'hub-integrations', 'hub-ai', 'hub-faq'];
+  const toc = ids.map((id, i) => [id, sections[i].heading] as const);
   const ui = UI[locale];
   const beats = lead.split(/(?<=\.)\s+/).filter(Boolean);
 
@@ -120,23 +129,38 @@ export function HubHero({ lead }: { lead: string }) {
             <span className="text-sm font-semibold tabular-nums text-primary" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>
-            <span className="text-xl font-semibold leading-snug tracking-tight text-foreground md:text-2xl">
+            <span className="text-balance text-xl font-semibold leading-snug tracking-tight text-foreground md:text-2xl">
               {beat}
             </span>
           </li>
         ))}
       </ol>
 
-      <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
+      <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
         {ui.proof.map(([figure, label]) => (
-          <div key={label} className="flex items-baseline gap-3">
-            <dd className="order-first text-4xl font-bold tabular-nums tracking-tight text-foreground">
+          <div key={label} className="flex items-baseline gap-3 bg-background px-6 py-5">
+            <dd className="order-first text-4xl font-bold tabular-nums tracking-tight text-foreground md:text-5xl">
               {figure}
             </dd>
-            <dt className="text-sm text-muted-foreground">{label}</dt>
+            <dt className="text-base text-muted-foreground md:text-lg">{label}</dt>
           </div>
         ))}
       </dl>
+
+      <nav aria-label={ui.onPage} className="mt-8">
+        <ul className="flex flex-wrap gap-2">
+          {toc.map(([id, title]) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                className="inline-flex min-h-control items-center rounded-full border border-border px-4 text-sm font-medium text-muted-foreground transition-colors duration-short hover:border-primary hover:text-primary"
+              >
+                {title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   );
 }
@@ -155,6 +179,17 @@ function Intake({ section, ui }: { section: HubSection; ui: Ui }) {
             {ui.pileHint}
           </p>
           <p className="text-lg leading-relaxed text-foreground md:text-xl">{pile}</p>
+          <ul className="flex flex-wrap gap-2" aria-hidden="true">
+            {ui.pileItems.map((name, i) => (
+              <li
+                key={`${name}-${i}`}
+                className="rounded-md border border-border bg-background px-3 py-1.5 text-sm text-muted-foreground"
+                style={{ transform: `rotate(${[-2, 1.5, -1, 2][i % 4]}deg)` }}
+              >
+                {name}
+              </li>
+            ))}
+          </ul>
           <p className="mt-auto border-t border-border pt-5 text-xl font-semibold text-muted-foreground md:text-2xl">
             {slogan}
           </p>
@@ -165,6 +200,17 @@ function Intake({ section, ui }: { section: HubSection; ui: Ui }) {
             {ui.caseHint}
           </p>
           <p className="text-lg leading-relaxed text-foreground md:text-xl">{solution}</p>
+          <ul className="flex flex-wrap gap-2" aria-hidden="true">
+            {ui.caseItems.map((name) => (
+              <li
+                key={name}
+                className="inline-flex items-center gap-1.5 rounded-md bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary"
+              >
+                <Check className="h-3.5 w-3.5" />
+                {name}
+              </li>
+            ))}
+          </ul>
           <p className="mt-auto border-t border-border pt-5 text-xl font-semibold text-foreground md:text-2xl">
             {result}
           </p>
