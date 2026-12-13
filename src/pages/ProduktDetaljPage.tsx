@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useLocale } from '@/lib/localized-router';
+import { withLocale } from '@/lib/locale-path';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Check, ExternalLink } from 'lucide-react';
 import { resolveIcon } from '@/lib/icons';
@@ -32,6 +33,7 @@ export default function ProduktDetaljPage() {
     return lang.startsWith('ar') ? 'ar' : lang.startsWith('en') ? 'en' : 'no';
   }, [i18n.language]);
 
+  const locale = useLocale();
   const product = (productsData[language] ?? productsData.no).find((item) => item.slug === slug);
   const details = (detailsData as Record<string, ProductDetails>)[product?.id ?? ''];
 
@@ -39,7 +41,7 @@ export default function ProduktDetaljPage() {
 
   const copy = productCopy(details, language);
   const Icon = resolveIcon(product.icon, 'Package');
-  const url = `${SITE_ORIGIN}/produkter/${slug}`;
+  const url = `${SITE_ORIGIN}${withLocale(`/produkter/${slug}`, locale)}`;
   const isLive = product.status !== 'coming-soon' && Boolean(product.url);
   const features = copy.features?.length ? copy.features : product.features;
   const servicePage = details.serviceSlug

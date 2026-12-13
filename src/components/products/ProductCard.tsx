@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { resolveIcon } from '@/lib/icons';
@@ -11,6 +11,8 @@ interface ProductCardProps {
   /** Internal route for this product's page. */
   to?: string;
   comingSoon?: boolean;
+  /** External site, shown as its bare domain ("digilist.no"). */
+  url?: string;
 }
 
 /**
@@ -25,13 +27,23 @@ interface ProductCardProps {
  * `<Package>` whenever an icon name was present at all, so every product on
  * the page showed the same box.
  */
-const ProductCard = ({ title, description, icon, to, comingSoon }: ProductCardProps) => {
+/** "https://www.digilist.no/x" -> "digilist.no". */
+const hostOf = (url: string): string | null => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+};
+
+const ProductCard = ({ title, description, icon, to, comingSoon, url }: ProductCardProps) => {
   const { t } = useTranslation();
   const Icon = resolveIcon(icon, 'Package');
+  const domain = url ? hostOf(url) : null;
 
   const body = (
     <>
-      <div className="flex items-center gap-3 max-[391px]:flex-wrap min-[392px]:max-[1023px]:flex-nowrap min-[1024px]:max-[1134px]:flex-wrap min-[1135px]:flex-nowrap">
+      <div className="flex items-center gap-3 max-[391px]:flex-wrap min-[392px]:max-[1023px]:flex-nowrap min-[1024px]:flex-wrap">
         <span className="card-icon group-hover:bg-primary/20">
           <Icon aria-hidden="true" />
         </span>
@@ -46,12 +58,19 @@ const ProductCard = ({ title, description, icon, to, comingSoon }: ProductCardPr
       <p className="mt-4 flex-1 leading-relaxed text-muted-foreground">{description}</p>
 
       {to && (
-        <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-primary">
-          {t('products.readMore', 'Les mer')}
-          <ArrowRight
-            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
+        <span className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4 text-sm">
+          <span className="inline-flex items-center gap-2 font-semibold text-primary">
+            {t('products.readMore', 'Les mer')}
+            <ArrowRight
+              className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </span>
+          {domain && (
+            <span dir="ltr" className="min-w-0 truncate font-medium text-muted-foreground">
+              {domain}
+            </span>
+          )}
         </span>
       )}
     </>

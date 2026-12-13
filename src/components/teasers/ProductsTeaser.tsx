@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { resolveIcon } from '@/lib/icons';
@@ -54,7 +54,7 @@ export default function ProductsTeaser() {
           </p>
         </div>
 
-        <ul className="mt-12 grid gap-5 md:grid-cols-2">
+        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => {
             const Icon = iconFor(product.icon);
             const comingSoon = product.status === 'coming-soon';
@@ -82,12 +82,19 @@ export default function ProductsTeaser() {
                     {product.description}
                   </p>
 
-                  <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-primary">
-                    {t('products.readMore', 'Les mer')}
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
+                  <span className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4 text-sm">
+                    <span className="inline-flex items-center gap-2 font-semibold text-primary">
+                      {t('products.readMore', 'Les mer')}
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    {!comingSoon && product.url && (
+                      <span dir="ltr" className="min-w-0 truncate font-medium text-muted-foreground">
+                        {new URL(product.url).hostname.replace(/^www\./, '')}
+                      </span>
+                    )}
                   </span>
                 </Link>
               </li>

@@ -9,24 +9,30 @@ import type { ProductDetails } from '@/lib/product-details';
 
 /**
  * /produkter title, description and cards must name the same product set.
- * Listed cards are the six products in this order. Xaheen and Norchain keep
- * their pages and stay out of the listing.
+ * Listed cards are the nine products in this order. Xaheen keeps its page and
+ * stays out of the listing.
  */
 const LISTED_TITLES = [
+  'Digilist',
+  'Event Manager',
+  'Rentivu',
+  'Norchain',
   'Bevillingsportal',
   'Tilskuddsportal',
   'Redusert foreldrebetaling',
   'Arkitekturprinsipper',
-  'Digilist',
   'Digiskjema',
 ] as const;
 
 const LISTED_IDS = [
+  'digilist',
+  'eventmanager',
+  'rentivu',
+  'norchain',
   'bevillingsportal',
   'tilskuddsportal',
   'redusert-foreldrebetaling',
   'arkitekturprinsipper',
-  'digilist',
   'digiskjema',
 ] as const;
 
@@ -40,35 +46,46 @@ describe('product catalogue listing', () => {
     no.productsPage.description,
   ].join(' ');
 
-  it('lists the six products in the agreed order', () => {
-    expect(cards).toHaveLength(6);
+  it('lists the nine products in the agreed order', () => {
+    expect(cards).toHaveLength(9);
     expect(names).toEqual([...LISTED_TITLES]);
-    expect(cards.every((product) => product.id !== 'norchain')).toBe(true);
     expect(cards.every((product) => product.id !== 'xaheen')).toBe(true);
   });
 
-  it('names the same six products in title, H1, description and lead', () => {
+  it('names the same nine products in title, H1, description and lead', () => {
     for (const name of LISTED_TITLES) {
       expect(listingCopy, `${name} missing from listing copy`).toMatch(new RegExp(name, 'i'));
     }
     expect(listingCopy).not.toMatch(/Xaheen/i);
-    expect(listingCopy).not.toMatch(/Norchain/i);
-    expect(listingCopy).not.toMatch(/Fire produkter/);
-    expect(listingCopy).toMatch(/Seks produkter/);
+    expect(listingCopy).not.toMatch(/Seks produkter|Fire produkter/);
+    expect(listingCopy).toMatch(/Ni produkter/);
     expect(getPageSEO('products', 'no').title).toBe(no.productsPage.title + ' | Xala');
   });
 
-  it('keeps Xaheen and Norchain as unlisted pages', () => {
+  it('keeps Xaheen as an unlisted page', () => {
     for (const language of ['no', 'en', 'ar'] as const) {
       const xaheen = productsData[language].find((product) => product.id === 'xaheen');
-      const norchain = productsData[language].find((product) => product.id === 'norchain');
       expect(xaheen).toBeTruthy();
       expect(xaheen!.listed).toBe(false);
       expect(xaheen!.slug).toBe('xaheen');
-      expect(norchain).toBeTruthy();
-      expect(norchain!.status).toBe('coming-soon');
-      expect(norchain!.listed).toBe(false);
-      expect(norchain!).not.toHaveProperty('url');
+    }
+  });
+
+  it('lists the live external products with the domain they run on', () => {
+    const expected: Record<string, string> = {
+      digilist: 'https://digilist.no',
+      eventmanager: 'https://eventmanager.no',
+      rentivu: 'https://rentivu.com',
+      norchain: 'https://norchain.org',
+    };
+    for (const language of ['no', 'en', 'ar'] as const) {
+      for (const [id, url] of Object.entries(expected)) {
+        const product = productsData[language].find((item) => item.id === id);
+        expect(product, `${language}/${id}`).toBeTruthy();
+        expect(product!.url).toBe(url);
+        expect(product!.status).toBe('live');
+        expect(product!.listed).not.toBe(false);
+      }
     }
   });
 

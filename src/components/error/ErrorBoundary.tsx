@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useRouteError } from 'react-router-dom';
+import { useNavigate, useRouteError } from '@/lib/localized-router';
 import { Button } from '@/components/ui/button';
 import { RefreshCw, Home } from 'lucide-react';
 

@@ -36,15 +36,19 @@ const shy = (...parts: string[]): string => parts.join(SHY);
  * a wrong break point reads worse than no break at all.
  */
 const NORWEGIAN_BREAKS: Record<string, string> = {
+  Saksbehandlingssystem: shy('Saks', 'behand', 'lings', 'system'),
   Saksbehandlingssystemer: shy('Saks', 'behandlings', 'systemer'),
+  Tilskuddsportal: shy('Tilskudds', 'portal'),
+  Bevillingsportal: shy('Bevillings', 'portal'),
   'Tilskudds- og bevillingsportaler': `Tilskudds- og ${shy('bevillings', 'portaler')}`,
   'Modernisering av fagsystemer': `${shy('Moderni', 'sering')} av ${shy('fag', 'systemer')}`,
   'Automatisering og AI': `${shy('Automati', 'sering')} og AI`,
   'Forvaltning, drift og sikkerhet': `${shy('Forvalt', 'ning')}, drift og ${shy('sikker', 'het')}`,
   Integrasjoner: shy('Inte', 'grasjoner'),
-  Saksbehandlingsplattform: shy('Saks', 'behandlings', 'plattform'),
+  Saksbehandlingsplattform: shy('Saks', 'behand', 'lings', 'platt', 'form'),
   'SaaS-applikasjonsutvikling': `SaaS-${shy('appli', 'kasjons', 'ut', 'vikling')}`,
   Systemintegrasjon: shy('System', 'inte', 'grasjon'),
+  Modernisering: shy('Moderni', 'sering'),
   // Home-hero rotators (lowercase). A 390px viewport cannot hold these at
   // text-4xl as a single glyph run; the breaks are the compound boundaries.
   tilskuddsportaler: shy('tilskudds', 'portaler'),
@@ -96,6 +100,20 @@ export function processServiceTitle(title: string, language: string = 'en'): str
     return applyBreaksFromKnown(title, hyphenated);
   }
   return title;
+}
+
+/**
+ * Hyphenates each whitespace-delimited word on a service page H1. Multi-word
+ * titles keep spaces; only known compounds get soft hyphens.
+ */
+export function hyphenateServicePageTitle(title: string, language: string = 'en'): string {
+  if (!isNorwegian(language)) return title;
+  const whole = processServiceTitle(title, language);
+  if (whole !== title) return whole;
+  return title
+    .split(/(\s+)/)
+    .map((piece) => (/^\s+$/.test(piece) ? piece : processServiceTitle(piece, language)))
+    .join('');
 }
 
 /** Class that turns on the browser's own hyphenation. Defined in index.css. */

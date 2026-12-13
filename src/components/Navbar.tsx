@@ -1,15 +1,19 @@
 import { useState, useEffect, type FormEvent } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from '@/lib/localized-router';
 import { Menu, X, Moon, Sun, ArrowRight, Search } from 'lucide-react';
 import { useMenuItems } from '@/hooks/use-menu-items';
 import { useTranslation } from 'react-i18next';
+import LanguageSwitcher from './LanguageSwitcher';
+import { localeFromPath, stripLocale } from '@/lib/locale-path';
+import { isNorwegianBlogHref } from '@/lib/norwegianBlogHref';
+import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { useTheme } from 'next-themes';
 
 /** Two-digit index, so the drawer reads like a parts list rather than a list. */
 const ordinal = (index: number) => String(index + 1).padStart(2, '0');
 
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ' +
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' +
   'focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
 // Location, not a second copy of the listing field. On /blogg both stay in
@@ -26,6 +30,9 @@ const Navbar = () => {
   const { t } = useTranslation();
   const { theme, setTheme } = useTheme();
   const location = useLocation();
+  const isEnglish = localeFromPath(location.pathname) === 'en';
+  // English pages ship without nav search (#283); Norwegian hands off to /blogg.
+  const showNavSearch = !isEnglish;
   const navigate = useNavigate();
   const { data: menuItems } = useMenuItems();
 
@@ -98,10 +105,41 @@ const Navbar = () => {
     </form>
   );
 
-  const isActive = (href: string) => location.pathname === href;
+  // A section stays lit on its detail pages (/produkter/x lights Produkter),
+  // and in English (/en/tjenester lights Tjenester).
+  const here = stripLocale(location.pathname);
+  const isActive = (href: string) =>
+    href === '/' ? here === '/' : here === href || here.startsWith(`${href}/`);
+
+  const navItemLabel = (name: string, href: string, surface: 'desktop' | 'drawer') => (
+    <>
+      {name}
+      {isEnglish && isNorwegianBlogHref(href) ? (
+        <>
+          {' '}
+          <span className="normal-case tracking-normal">
+            {surface === 'drawer' ? (
+              <InNorwegianLabel />
+            ) : (
+              <>
+                <span className="hidden xl:inline">
+                  <InNorwegianLabel />
+                </span>
+                <span className="inline xl:hidden">
+                  <InNorwegianLabel visuallyHidden />
+                </span>
+              </>
+            )}
+          </span>
+        </>
+      ) : null}
+    </>
+  );
+
   return (
     <>
       <nav
+        data-site-header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
           scrolled
             ? 'py-3 bg-background/80 backdrop-blur-xl border-b border-border/50'
@@ -112,39 +150,39 @@ const Navbar = () => {
             never loud. Anchors the bar to the top of the viewport. */}
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
-        <div className="mx-auto w-full max-w-[1440px] px-6 lg:px-10">
-          <div className="flex items-center justify-between gap-6">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="flex min-w-0 items-center justify-between gap-2 sm:gap-4 lg:gap-6">
             <Link to="/" className={`flex-shrink-0 group rounded-md ${FOCUS}`} aria-label="Xala Technologies">
               <img
                 src={logoSrc}
                 alt="Xala Technologies"
                 className={`w-auto transition-all duration-500 group-hover:brightness-110 ${
-                  scrolled ? 'h-11' : 'h-14'
+                  scrolled ? 'h-9 sm:h-11' : 'h-10 sm:h-14'
                 }`}
               />
             </Link>
 
             {/* Centre: nav links */}
-            <div className="hidden lg:flex items-center justify-center flex-1">
-              <div className="flex items-center gap-1">
+            <div className="hidden lg:flex items-center justify-center flex-1 min-w-0">
+              <div className="flex items-center gap-0.5 xl:gap-1">
                 {navItems.map((item) => (
                   <Link
                     key={item.id}
                     to={item.href}
                     aria-current={isActive(item.href) ? 'page' : undefined}
-                    className={`group relative px-4 py-2.5 text-[13px] font-semibold uppercase tracking-[0.14em] rounded-md transition-colors duration-200 ${FOCUS} ${
+                    className={`group relative whitespace-nowrap px-3 xl:px-4 py-2.5 text-[13px] font-semibold uppercase tracking-[0.12em] rounded-md transition-colors duration-200 ${FOCUS} ${
                       isActive(item.href)
                         ? 'text-foreground'
                         : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
-                    {item.name}
+                    {navItemLabel(item.name, item.href, 'desktop')}
                     {/* Underline draws in from the left on hover; the active
                         item keeps it. Replaces a border-colour swap that read
                         the same as every other hover on the page. */}
                     <span
                       aria-hidden
-                      className={`absolute bottom-1 left-4 right-4 h-[2px] origin-left bg-primary transition-transform duration-300 ease-out ${
+                      className={`absolute bottom-1 left-3 right-3 xl:left-4 xl:right-4 h-[2px] origin-left bg-primary transition-transform duration-300 ease-out ${
                         isActive(item.href) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                       }`}
                     />
@@ -154,8 +192,22 @@ const Navbar = () => {
             </div>
 
             {/* Right: search + controls + CTA */}
-            <div className="flex items-center gap-2">
-              {searchForm('nav-sok', 'relative hidden md:block w-44 lg:w-52', SEARCH_LABEL, SEARCH_PLACEHOLDER)}
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+              {showNavSearch && searchForm('nav-sok', 'relative hidden xl:block w-52', SEARCH_LABEL, SEARCH_PLACEHOLDER)}
+
+              {/* lg to xl: the field no longer fits beside the links, so
+                  search collapses to an icon that opens the blog listing. */}
+              {showNavSearch && (
+                <Link
+                  to="/blogg"
+                  aria-label="Søk på nettstedet"
+                  className={`hidden lg:inline-flex xl:hidden items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
+                >
+                  <Search aria-hidden className="h-4 w-4" />
+                </Link>
+              )}
+
+              <LanguageSwitcher />
 
               <button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
@@ -168,7 +220,7 @@ const Navbar = () => {
               {contactItem && (
                 <Link
                   to={contactItem.href}
-                  className={`group hidden lg:inline-flex items-center gap-2 ml-1 px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.1em] rounded-lg bg-primary text-primary-foreground transition-all duration-200 hover:shadow-[0_0_28px_hsl(var(--primary)/0.35)] ${FOCUS}`}
+                  className={`group hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-2 ml-1 px-4 xl:px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.1em] rounded-lg bg-primary text-primary-foreground transition-all duration-200 hover:shadow-[0_0_28px_hsl(var(--primary)/0.35)] ${FOCUS}`}
                 >
                   {contactItem.name}
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -216,12 +268,13 @@ const Navbar = () => {
                 Xala Technologies
               </p>
 
-              {searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
+              {showNavSearch && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
 
               {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item, index) => (
                 <Link
                   key={item.id}
                   to={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
                   className={`group flex items-baseline gap-4 py-3 border-b border-border/40 transition-colors ${FOCUS} ${
                     isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
                   }`}
@@ -234,7 +287,9 @@ const Navbar = () => {
                   >
                     {ordinal(index)}
                   </span>
-                  <span className="text-2xl font-semibold tracking-tight">{item.name}</span>
+                  <span className="text-2xl font-semibold tracking-tight">
+                    {navItemLabel(item.name, item.href, 'drawer')}
+                  </span>
                   <ArrowRight className="ml-auto w-4 h-4 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
                 </Link>
               ))}

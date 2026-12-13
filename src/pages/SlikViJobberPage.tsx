@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import WorkProcess from '../components/WorkProcess';

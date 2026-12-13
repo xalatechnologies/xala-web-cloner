@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocale } from '@/lib/localized-router';
+import { withLocale } from '@/lib/locale-path';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -101,21 +102,14 @@ function CaseCard({ entry, index }: { entry: CaserEntry; index: number }) {
     >
       {/* Logo area */}
       <div className="relative h-44 bg-muted/30 flex items-center justify-center px-10 overflow-hidden border-b border-border/50">
-        {/* Sector badge */}
+        {/* Sector badge: the one thing in the corner, so a long name
+            ("Kollektivtransport", "NGO og internasjonalt") always fits whole. */}
         <span className={cn(
-          'absolute top-4 left-4 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border',
+          'absolute left-4 top-4 max-w-[calc(100%-2rem)] text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border',
           sectorColor
         )}>
           {t(sectorKey(entry.sector), entry.sector)}
         </span>
-
-        {/* Full case badge */}
-        {isLinked && (
-          <span className="absolute top-4 right-4 flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 border border-primary/30 px-3 py-1.5 rounded-full">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-            {t('caserPage.fullCase')}
-          </span>
-        )}
 
         {entry.imageUrl && (
           <img
@@ -165,12 +159,19 @@ function CaseCard({ entry, index }: { entry: CaserEntry; index: number }) {
         </div>
 
         {/* CTA */}
-        <div className="pt-4 border-t border-border/60">
+        <div className="flex items-center justify-between gap-3 pt-4 border-t border-border/60">
           {isLinked ? (
-            <span className="inline-flex items-center gap-2 text-base font-bold text-primary group-hover:gap-3 transition-all duration-200">
-              {t('caseStudy.readMore')}
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
-            </span>
+            <>
+              <span className="inline-flex items-center gap-2 text-base font-bold text-primary group-hover:gap-3 transition-all duration-200">
+                {t('caseStudy.readMore')}
+                <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+              {/* Full-case marker lives with the action it describes. */}
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                {t('caserPage.fullCase')}
+              </span>
+            </>
           ) : (
             <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground/40">
               {t('caseStudy.comingSoon')}
@@ -461,6 +462,7 @@ function MobileFilterBar({
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function CaserPage() {
+  const caserUrl = `${SITE_ORIGIN}${withLocale('/caser', useLocale())}`;
   const { t, i18n } = useTranslation();
   const [search, setSearch] = useState('');
   const [activeSector, setActiveSector] = useState<string | null>(null);
@@ -527,9 +529,9 @@ export default function CaserPage() {
       <Helmet>
         <title>{t('caserPage.title')} – Xala</title>
         <meta name="description" content={t('caserPage.description')} />
-        <link rel="canonical" href={`${SITE_ORIGIN}/caser`} />
+        <link rel="canonical" href={caserUrl} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_ORIGIN}/caser`} />
+        <meta property="og:url" content={caserUrl} />
         <meta property="og:title" content={`${t('caserPage.title')} – Xala`} />
         <meta property="og:description" content={t('caserPage.description')} />
       </Helmet>
