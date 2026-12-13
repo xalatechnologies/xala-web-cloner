@@ -346,17 +346,6 @@ const Navbar = () => {
                   SEARCH_PLACEHOLDER
                 )}
 
-              {/* lg–1535: icon hands off to /blogg; field from 1536px when it fits beside Mer + CTA. */}
-              {showNavSearch && (
-                <Link
-                  to="/blogg"
-                  aria-label="Søk på nettstedet"
-                  className={`hidden lg:inline-flex min-[1536px]:hidden items-center justify-center min-h-11 min-w-11 rounded-lg border border-border/70 bg-background/60 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
-                >
-                  <Search aria-hidden className="h-4 w-4" />
-                </Link>
-              )}
-
               <LanguageSwitcher />
 
               <button

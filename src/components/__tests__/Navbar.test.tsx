@@ -162,7 +162,8 @@ describe('Navbar', () => {
         renderNavbar(path);
 
         expect(screen.getByRole('searchbox', { name: 'Søk på nettstedet i navigasjonen' })).toBeInTheDocument();
-        expect(screen.getByLabelText('Søk på nettstedet')).toHaveAttribute('href', '/blogg');
+        // The icon-only link that stood in below 1536px was removed; the field is the only header search.
+        expect(screen.queryByLabelText('Søk på nettstedet')).not.toBeInTheDocument();
       });
     });
   });
