@@ -5,14 +5,15 @@ import { ArrowRight } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { PageHeader } from '../components/layouts/PageFrame';
-import TjenesterHubBody from '@/components/tjenester/TjenesterHubBody';
+import TjenesterHub, { HubHero } from '@/components/tjenester/TjenesterHub';
 import { tjenesterHub, TJENESTER_HUB_NEXT_STEPS } from '@/data/tjenester-hub-content';
 import { useLocale } from '@/lib/localized-router';
 import { SERVICES_PAGE_HEADING } from '@/lib/staticRouteHeading';
 
 export default function TjenesterPage() {
   const { t } = useTranslation();
-  const TJENESTER_HUB_CTA = tjenesterHub(useLocale()).cta;
+  const hub = tjenesterHub(useLocale());
+  const TJENESTER_HUB_CTA = hub.cta;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -30,11 +31,9 @@ export default function TjenesterPage() {
           )}
         />
 
-        <section className="container mx-auto px-4 py-14 md:py-20">
-          <div className="prose prose-neutral mx-auto max-w-4xl dark:prose-invert">
-            <TjenesterHubBody />
-          </div>
-        </section>
+        <HubHero lead={hub.lead} />
+
+        <TjenesterHub />
 
         <section
           aria-labelledby="tjenester-neste"
