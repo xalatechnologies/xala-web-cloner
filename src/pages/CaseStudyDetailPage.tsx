@@ -64,7 +64,7 @@ function StickyTOC({ activeId }: { activeId: string }) {
   return (
     <aside className="hidden xl:block w-56 shrink-0">
       <div className="sticky top-28">
-        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60 mb-4 px-3">
+        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4 px-3">
           {t('caseStudy.toc.label')}
         </p>
         {/* Progress bar */}
@@ -88,14 +88,14 @@ function StickyTOC({ activeId }: { activeId: string }) {
                 activeId === id
                   ? 'bg-primary/10 text-primary font-semibold'
                   : i < activeIndex
-                  ? 'text-muted-foreground/50 hover:text-foreground'
+                  ? 'text-muted-foreground hover:text-foreground'
                   : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
               )}
             >
               <span
                 className={cn(
                   'shrink-0 transition-colors',
-                  activeId === id ? 'text-primary' : 'text-muted-foreground/40 group-hover:text-muted-foreground'
+                  activeId === id ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground'
                 )}
               >
                 {TOC_ICONS[id]}

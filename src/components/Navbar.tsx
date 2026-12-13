@@ -13,7 +13,7 @@ import { useTheme } from 'next-themes';
 const ordinal = (index: number) => String(index + 1).padStart(2, '0');
 
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ' +
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' +
   'focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
 // Location, not a second copy of the listing field. On /blogg both stay in
