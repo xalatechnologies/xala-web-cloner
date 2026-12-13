@@ -49,7 +49,8 @@ export function GDPRNotification() {
     <div
       data-print-hidden
       className={cn(
-        "fixed bottom-0 left-0 right-0 z-50",
+        /* Below the mobile nav drawer (z-40) so drawer links stay tappable; header stays z-50. */
+        "fixed bottom-0 left-0 right-0 z-20",
         "animate-in slide-in-from-bottom-full duration-500"
       )}
     >

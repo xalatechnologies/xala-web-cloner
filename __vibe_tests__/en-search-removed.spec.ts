@@ -26,4 +26,11 @@ test.describe('English search page removed (XWEB-226 follow-up)', () => {
     await expect(articleLinks.first()).toBeVisible();
     expect(await articleLinks.count()).toBeGreaterThan(0);
   });
+
+  test('language switcher on /en/search points NO to /blogg', async ({ page }) => {
+    await page.goto('/en/search');
+    await expect(
+      page.getByRole('navigation', { name: 'Language' }).getByRole('link', { name: 'Norsk' }),
+    ).toHaveAttribute('href', '/blogg');
+  });
 });
