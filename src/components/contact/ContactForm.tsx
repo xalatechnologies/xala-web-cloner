@@ -106,7 +106,7 @@ export const ContactForm = ({ defaultSubject = '' }: ContactFormProps) => {
                         required
                         autoComplete="name"
                         placeholder={t('contact.form.name.placeholder')}
-                        className="text-base sm:text-lg h-14 bg-background border-input text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring dark:bg-white/5 dark:text-white dark:border-input"
+                        className="text-base sm:text-lg h-14 bg-background border-input text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring dark:bg-elevated dark:text-white dark:border-input"
                       />
                     </FormControl>
                     <FormMessage />
@@ -126,7 +126,7 @@ export const ContactForm = ({ defaultSubject = '' }: ContactFormProps) => {
                         required
                         autoComplete="email"
                         placeholder={t('contact.form.email.placeholder')}
-                        className="text-base sm:text-lg h-14 bg-background border-input text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring dark:bg-white/5 dark:text-white dark:border-input"
+                        className="text-base sm:text-lg h-14 bg-background border-input text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring dark:bg-elevated dark:text-white dark:border-input"
                       />
                     </FormControl>
                     <FormMessage />
@@ -145,7 +145,7 @@ export const ContactForm = ({ defaultSubject = '' }: ContactFormProps) => {
                       {...field}
                       required
                       placeholder={t('contact.form.subject.placeholder')}
-                      className="text-base sm:text-lg h-14 bg-background border-input text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring dark:bg-white/5 dark:text-white dark:border-input"
+                      className="text-base sm:text-lg h-14 bg-background border-input text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring dark:bg-elevated dark:text-white dark:border-input"
                     />
                   </FormControl>
                   <FormMessage />
@@ -163,7 +163,7 @@ export const ContactForm = ({ defaultSubject = '' }: ContactFormProps) => {
                       {...field}
                       required
                       placeholder={t('contact.form.message.placeholder')}
-                      className="resize-none min-h-[266px] p-4 text-base sm:text-lg bg-background border-input text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring dark:bg-white/5 dark:text-white dark:border-input"
+                      className="resize-none min-h-[266px] p-4 text-base sm:text-lg bg-background border-input text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring dark:bg-elevated dark:text-white dark:border-input"
                     />
                   </FormControl>
                   <FormMessage />
