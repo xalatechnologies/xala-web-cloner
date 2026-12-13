@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+test.use({ channel: 'chrome' });
+
 /**
  * Playwright's Chromium ships a Norwegian hyphenation dictionary, so
  * `hyphens: auto` on headings hides the mobile overflow. Chrome without that
@@ -96,12 +98,16 @@ test.describe('tjenester card titles hyphenate only at soft hyphens', () => {
                 const range = document.createRange();
                 range.setStart(node, i);
                 range.setEnd(node, i + 1);
-                const rect = range.getClientRects()[0];
+                const rects = [...range.getClientRects()];
+                const rect = rects.reduce<(typeof rects)[number] | null>(
+                  (best, rc) => (!best || rc.width >= best.width ? rc : best),
+                  null,
+                );
                 chars.push({
-              ch: text[i] ?? '',
-              top: rect ? Math.round(rect.top) : null,
-              width: rect ? rect.width : 0,
-            });
+                  ch: text[i] ?? '',
+                  top: rect ? Math.round(rect.top) : null,
+                  width: rect ? rect.width : 0,
+                });
               }
             }
             const bad: { prev: string; next: string }[] = [];
@@ -112,15 +118,19 @@ test.describe('tjenester card titles hyphenate only at soft hyphens', () => {
               if (prevTop != null && top > prevTop + 1) {
                 const prev = chars[i - 1];
                 const prevCh = prev?.ch ?? '';
+                const nextCh = chars[i]?.ch ?? '';
+                const atSpace = /\s/.test(prevCh) || /\s/.test(nextCh);
                 const visibleHyphen =
                   (prevCh === SHY || prevCh === '-') && (prev?.width ?? 0) > 0.4;
-                if (!visibleHyphen && !/\s/.test(prevCh)) bad.push({ prev: prevCh, next: chars[i]?.ch ?? '' });
+                if (!atSpace && !visibleHyphen) bad.push({ prev: prevCh, next: nextCh });
               }
               prevTop = top;
             }
+            const text = el.textContent || '';
             return {
               label: el.getAttribute('aria-label'),
               hyphens: getComputedStyle(el).hyphens,
+              strayHyphen: text.replaceAll('SaaS-', '').includes('-'),
               bad,
             };
           });
@@ -128,10 +138,55 @@ test.describe('tjenester card titles hyphenate only at soft hyphens', () => {
 
         for (const title of report) {
           expect(title.hyphens, title.label ?? 'title').toBe('manual');
+          expect(title.strayHyphen, title.label ?? 'title').toBe(false);
           expect(title.bad, `${title.label}: ${JSON.stringify(title.bad)}`).toEqual([]);
         }
       });
     }
+  }
+});
+
+test('overview titles at 1280 do not paint a hyphen on one line', async ({ page }) => {
+  await openThemed(page, 'light', '/tjenester', 1280);
+  const titles = page.locator('section[aria-labelledby="tjenester-oversikt"] ul h3');
+  await expect(titles).toHaveCount(6);
+  const report = await titles.evaluateAll((nodes) => {
+    const SHY = '\u00AD';
+    return nodes.map((el) => {
+      const text = el.textContent || '';
+      const shyWidths: number[] = [];
+      const tops = new Set<number>();
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let node: Node | null;
+      while ((node = walker.nextNode())) {
+        const value = node.textContent || '';
+        for (let i = 0; i < value.length; i += 1) {
+          const range = document.createRange();
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const rects = [...range.getClientRects()];
+          const rect = rects.reduce<(typeof rects)[number] | null>(
+            (best, rc) => (!best || rc.width >= best.width ? rc : best),
+            null,
+          );
+          if (!rect) continue;
+          tops.add(Math.round(rect.top));
+          if (value[i] === SHY) shyWidths.push(rect.width);
+        }
+      }
+      return {
+        label: el.getAttribute('aria-label') || text,
+        strayHyphen: text.replaceAll('SaaS-', '').includes('-'),
+        lines: tops.size,
+        shyWidths,
+      };
+    });
+  });
+  const fitted = report.filter((title) => title.lines <= 1);
+  expect(fitted.length, JSON.stringify(report)).toBeGreaterThan(0);
+  for (const title of fitted) {
+    expect(title.strayHyphen, title.label).toBe(false);
+    for (const width of title.shyWidths) expect(width).toBe(0);
   }
 });
 

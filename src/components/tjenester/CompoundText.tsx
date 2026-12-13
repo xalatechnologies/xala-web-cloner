@@ -1,19 +1,9 @@
-import { Fragment } from 'react';
-import { compoundPieces, compoundTitle } from '@/components/tjenester/compoundTitle';
+import { compoundTitle } from '@/components/tjenester/compoundTitle';
 
 /**
- * Visible compound title. The hyphen sits inside the nowrap piece so a wrap
- * falls immediately after it.
+ * One text run. U+00AD sits in the word, and `.manual-hyphen` on the parent
+ * paints it only when the line actually breaks there.
  */
 export function CompoundText({ title, language = 'no' }: { title: string; language?: string }) {
-  const pieces = compoundPieces(compoundTitle(title, language));
-  return pieces.map((piece, index) => {
-    if (piece.space) return <Fragment key={index}>{piece.text}</Fragment>;
-    if (!piece.hyphen) return <Fragment key={index}>{piece.text}</Fragment>;
-    return (
-      <span key={index} className="whitespace-nowrap">
-        {piece.text}-
-      </span>
-    );
-  });
+  return <>{compoundTitle(title, language)}</>;
 }

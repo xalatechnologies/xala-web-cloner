@@ -12,10 +12,8 @@ describe('ServiceDetailHeading', () => {
       />,
     );
     const heading = screen.getByRole('heading', { level: 1, name: 'Systemintegrasjon for kommuner' });
-    expect(heading.textContent?.split(shy).join('').replace('System-integrasjon', 'Systemintegrasjon')).toBe(
-      'Systemintegrasjon for kommuner',
-    );
-    expect(heading.textContent).toContain('System-integrasjon');
+    expect(heading.textContent).toBe(`System${shy}integrasjon for kommuner`);
+    expect(heading.textContent).not.toContain('-');
     expect(heading.querySelector('span.block')).toBeNull();
     expect(heading.childNodes.length).toBeGreaterThan(0);
   });

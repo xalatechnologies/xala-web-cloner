@@ -60,7 +60,8 @@ describe('ServicesOverview', () => {
     }
     const heading = screen.getByRole('heading', { name: 'Saksbehandlingsplattform' });
     expect(heading).toHaveAttribute('aria-label', 'Saksbehandlingsplattform');
-    expect(heading.textContent).toBe('Saksbehandlings-plattform');
+    expect(heading.textContent).toBe(`Saksbehandlings${SHY}plattform`);
+    expect(heading.textContent).not.toContain('-');
     expect(heading.getAttribute('aria-label')).not.toContain(SHY);
   });
 
@@ -89,6 +90,9 @@ describe('ServicesOverview', () => {
     );
     expect(prerender.innerHTML).toContain(lang === 'en' ? 'Read more' : 'Les mer');
     expect(prerender.querySelector('h3')?.className).toContain('manual-hyphen');
-    if (lang === 'no') expect(prerender.querySelector('h3')?.textContent).toBe('Saksbehandlings-plattform');
+    if (lang === 'no') {
+      expect(prerender.querySelector('h3')?.textContent).toBe(`Saksbehandlings${SHY}plattform`);
+      expect(prerender.querySelector('h3')?.textContent).not.toContain('-');
+    }
   });
 });

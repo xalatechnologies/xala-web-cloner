@@ -1062,9 +1062,8 @@ textarea {
 /*
  * Unlayered on purpose. baseline.css sets hyphenate-limit-chars on `*`, and
  * the base layer sets overflow-wrap: break-word and hyphens: auto on headings.
- * Both beat a utility in a layer, so a soft hyphen stayed 0px wide and the
- * line broke mid-word. These declarations win, and the browser paints the
- * hyphen at the soft-hyphen break.
+ * Both beat a utility in a layer. These declarations win. A U+00AD in one
+ * text run then paints at the break and stays 0px wide when the word fits.
  */
 .manual-hyphen {
   overflow-wrap: normal;

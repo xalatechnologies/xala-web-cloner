@@ -8,8 +8,8 @@
  */
 export const SERVICES_PAGE_HEADING = 'Vi bygger, kobler og forvalter systemer som skal stå i mange år';
 
-/** Visible /priser H1. The hyphen is the compound boundary; <title> stays plain. */
-export const PRICES_PAGE_HEADING = 'Hva koster et saksbehandlings-system?';
+/** Visible /priser H1. U+00AD is the compound boundary; <title> stays plain. */
+export const PRICES_PAGE_HEADING = 'Hva koster et saksbehandlings\u00ADsystem?';
 export const PRICES_PAGE_HEADING_PLAIN = 'Hva koster et saksbehandlingssystem?';
 
 /**

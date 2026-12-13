@@ -1,12 +1,9 @@
 /**
  * Norwegian compound titles.
  *
- * U+00AD is the marker for a compound boundary. Chromium in this project does
- * not paint it: the character stays 0px wide and the line breaks on the next
- * letter. The visible form is therefore a nowrap piece plus a real hyphen,
- * which is what shows up at the break.
- *
- * aria-label and JSON stay on the plain title. This marker never goes there.
+ * U+00AD belongs in the word itself. With hyphens:manual the browser paints
+ * it only at a real line break, and leaves it 0px wide when the word fits.
+ * aria-label and JSON stay on the plain title.
  */
 const SHY = '\u00AD';
 
@@ -32,41 +29,9 @@ export function compoundTitle(title: string, language: string = 'no'): string {
     .join('');
 }
 
-/** Prerender HTML. Pieces that can break carry a trailing hyphen. */
+/** Prerender HTML: the same single run, with U+00AD left as a character. */
 export function compoundTitleHtml(title: string, language: string): string {
-  return compoundPieces(compoundTitle(title, language))
-    .map((piece) => {
-      if (piece.space) return piece.text;
-      if (!piece.hyphen) return escapeHtml(piece.text);
-      return `<span class="whitespace-nowrap">${escapeHtml(piece.text)}-</span>`;
-    })
-    .join('');
-}
-
-export interface CompoundPiece {
-  text: string;
-  space: boolean;
-  /** A hyphen is painted after this piece, and the next piece may start a new line. */
-  hyphen: boolean;
-}
-
-export function compoundPieces(visual: string): CompoundPiece[] {
-  const pieces: CompoundPiece[] = [];
-  for (const token of visual.split(/(\s+)/)) {
-    if (/^\s+$/.test(token)) {
-      pieces.push({ text: token, space: true, hyphen: false });
-      continue;
-    }
-    if (!token.includes(SHY)) {
-      pieces.push({ text: token, space: false, hyphen: false });
-      continue;
-    }
-    const parts = token.split(SHY);
-    parts.forEach((part, index) => {
-      pieces.push({ text: part, space: false, hyphen: index < parts.length - 1 });
-    });
-  }
-  return pieces;
+  return escapeHtml(compoundTitle(title, language));
 }
 
 function escapeHtml(value: string): string {

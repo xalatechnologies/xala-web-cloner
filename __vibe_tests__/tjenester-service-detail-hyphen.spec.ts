@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+
+test.use({ channel: 'chrome' });
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,8 +54,12 @@ test.describe('service child cards stay inside the border', () => {
                 const range = document.createRange();
                 range.setStart(node, i);
                 range.setEnd(node, i + 1);
-                const rect = range.getClientRects()[0];
-                if (rect) {
+                const rects = [...range.getClientRects()];
+                const rect = rects.reduce<(typeof rects)[number] | null>(
+                  (best, rc) => (!best || rc.width >= best.width ? rc : best),
+                  null,
+                );
+                if (rect && rect.width > 0) {
                   check(`glyph «${text[i]}»`, rect.right);
                   chars.push({ ch: text[i] ?? '', top: Math.round(rect.top), width: rect.width });
                 }
@@ -66,10 +72,10 @@ test.describe('service child cards stay inside the border', () => {
               if (prevTop != null && top > prevTop + 1) {
                 const prev = chars[i - 1];
                 const prevCh = prev?.ch ?? '';
-                if (!/\s/.test(prevCh)) {
-                  const visible = (prevCh === '\u00AD' || prevCh === '-') && (prev?.width ?? 0) > 0.4;
-                  if (!visible) faults.push(`break «${prevCh}»→«${chars[i]?.ch}»`);
-                }
+                const nextCh = chars[i]?.ch ?? '';
+                const atSpace = /\s/.test(prevCh) || /\s/.test(nextCh);
+                const visible = (prevCh === '\u00AD' || prevCh === '-') && (prev?.width ?? 0) > 0.4;
+                if (!atSpace && !visible) faults.push(`break «${prevCh}»→«${nextCh}»`);
               }
               prevTop = top;
             }
@@ -112,7 +118,11 @@ test('SaaS H1 breaks only after a visible hyphen from 320 to 768', async ({ page
           const range = document.createRange();
           range.setStart(node, i);
           range.setEnd(node, i + 1);
-          const rect = range.getClientRects()[0];
+          const rects = [...range.getClientRects()];
+          const rect = rects.reduce<(typeof rects)[number] | null>(
+            (best, rc) => (!best || rc.width >= best.width ? rc : best),
+            null,
+          );
           chars.push({
             ch: text[i] ?? '',
             top: rect ? Math.round(rect.top) : null,
@@ -128,9 +138,10 @@ test('SaaS H1 breaks only after a visible hyphen from 320 to 768', async ({ page
         if (prevTop != null && top > prevTop + 1) {
           const prev = chars[i - 1];
           const prevCh = prev?.ch ?? '';
-          if (!/\s/.test(prevCh)) {
+          const nextCh = chars[i]?.ch ?? '';
+          if (!/\s/.test(prevCh) && !/\s/.test(nextCh)) {
             const visible = (prevCh === '\u00AD' || prevCh === '-') && (prev?.width ?? 0) > 0.4;
-            if (!visible) bad.push(`«${prevCh}»→«${chars[i]?.ch}» width ${prev?.width ?? 0}`);
+            if (!visible) bad.push(`«${prevCh}»→«${nextCh}» width ${prev?.width ?? 0}`);
           }
         }
         prevTop = top;
@@ -141,6 +152,141 @@ test('SaaS H1 breaks only after a visible hyphen from 320 to 768', async ({ page
   }
 
   expect(failures, JSON.stringify(failures)).toEqual([]);
+});
+
+async function breakFaults(page: import('@playwright/test').Page, selector: string) {
+  return page.locator(selector).evaluateAll((nodes) => {
+    const SHY = '\u00AD';
+    const faults: string[] = [];
+    for (const el of nodes) {
+      const chars: { ch: string; top: number | null; width: number }[] = [];
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let node: Node | null;
+      while ((node = walker.nextNode())) {
+        const text = node.textContent || '';
+        for (let i = 0; i < text.length; i += 1) {
+          const range = document.createRange();
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const rects = [...range.getClientRects()];
+          const rect = rects.reduce<(typeof rects)[number] | null>(
+            (best, rc) => (!best || rc.width >= best.width ? rc : best),
+            null,
+          );
+          chars.push({
+            ch: text[i] ?? '',
+            top: rect ? Math.round(rect.top) : null,
+            width: rect ? rect.width : 0,
+          });
+        }
+      }
+      let prevTop: number | null = null;
+      for (let i = 0; i < chars.length; i += 1) {
+        const top = chars[i]?.top ?? null;
+        if (top == null) continue;
+        if (prevTop != null && top > prevTop + 1) {
+          const prev = chars[i - 1];
+          const prevCh = prev?.ch ?? '';
+          const nextCh = chars[i]?.ch ?? '';
+          const atSpace = /\s/.test(prevCh) || /\s/.test(nextCh);
+          const lexical = prevCh === '-' && (chars[i - 2]?.ch ?? '') !== '' && !/\s/.test(chars[i - 2]?.ch ?? ' ');
+          const paintedShy = prevCh === SHY && (prev?.width ?? 0) > 0.4;
+          const paintedLexical = lexical && (prev?.width ?? 0) > 0.4;
+          if (!atSpace && !paintedShy && !paintedLexical) {
+            faults.push(`${(el.textContent || '').slice(0, 40)} «${prevCh}»→«${chars[i]?.ch}» w ${prev?.width ?? 0}`);
+          }
+        }
+        prevTop = top;
+      }
+    }
+    return faults;
+  });
+}
+
+test('narrow titles break only on a painted soft hyphen', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('theme', 'light');
+    localStorage.setItem('gdpr-accepted', 'essential-only');
+    document.documentElement.classList.add('light');
+  });
+  const failures: string[] = [];
+  for (const width of [320, 360, 375, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/tjenester', { waitUntil: 'networkidle' });
+    const cards = await breakFaults(page, 'section[aria-labelledby="tjenester-oversikt"] ul h3');
+    for (const fault of cards) failures.push(`${width} overview ${fault}`);
+
+    await page.goto('/tjenester/saksbehandlingsplattform', { waitUntil: 'networkidle' });
+    const children = await breakFaults(page, '#children-heading ~ ul span.card-heading, #children-heading ~ ul h3');
+    for (const fault of children) failures.push(`${width} child ${fault}`);
+
+    await page.goto('/tjenester/saas-applikasjonsutvikling', { waitUntil: 'networkidle' });
+    const saas = await breakFaults(page, 'h1.service-detail-heading, h1.page-heading');
+    for (const fault of saas) failures.push(`${width} saas ${fault}`);
+
+    await page.goto('/priser', { waitUntil: 'networkidle' });
+    const prices = await breakFaults(page, 'h1.page-heading');
+    for (const fault of prices) failures.push(`${width} priser ${fault}`);
+  }
+  expect(failures, failures.join('\n')).toEqual([]);
+});
+
+test('fitted titles at 1280 paint no hyphen', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('theme', 'light');
+    localStorage.setItem('gdpr-accepted', 'essential-only');
+    document.documentElement.classList.add('light');
+  });
+  await page.setViewportSize({ width: 1280, height: 900 });
+
+  async function fitted(selector: string) {
+    return page.locator(selector).evaluateAll((nodes) =>
+      nodes.map((el) => {
+        const text = el.textContent || '';
+        const shyWidths: number[] = [];
+        const tops = new Set<number>();
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let node: Node | null;
+        while ((node = walker.nextNode())) {
+          const value = node.textContent || '';
+          for (let i = 0; i < value.length; i += 1) {
+            const range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            const rects = [...range.getClientRects()];
+            const rect = rects.reduce<(typeof rects)[number] | null>(
+              (best, rc) => (!best || rc.width >= best.width ? rc : best),
+              null,
+            );
+            if (!rect) continue;
+            tops.add(Math.round(rect.top));
+            if (value[i] === '\u00AD') shyWidths.push(rect.width);
+          }
+        }
+        return {
+          label: (el.getAttribute('aria-label') || text).replaceAll('\u00AD', ''),
+          strayHyphen: text.replaceAll('SaaS-', '').includes('-'),
+          lines: tops.size,
+          shyWidths,
+        };
+      }),
+    );
+  }
+
+  await page.goto('/tjenester/saksbehandlingsplattform', { waitUntil: 'networkidle' });
+  const children = await fitted('#children-heading ~ ul span.card-heading, #children-heading ~ ul h3');
+  expect(children.length).toBeGreaterThan(0);
+  await page.goto('/tjenester/saas-applikasjonsutvikling', { waitUntil: 'networkidle' });
+  const saas = await fitted('h1.service-detail-heading, h1.page-heading');
+  await page.goto('/priser', { waitUntil: 'networkidle' });
+  const prices = await fitted('h1.page-heading');
+
+  for (const title of [...children, ...saas, ...prices]) {
+    expect(title.lines, title.label).toBe(1);
+    expect(title.strayHyphen, title.label).toBe(false);
+    expect(title.shyWidths.length, title.label).toBeGreaterThan(0);
+    for (const width of title.shyWidths) expect(width, title.label).toBe(0);
+  }
 });
 
 test('pricing H1 breaks only after a visible hyphen at 320 and 375', async ({ page }) => {
@@ -167,7 +313,11 @@ test('pricing H1 breaks only after a visible hyphen at 320 and 375', async ({ pa
           const range = document.createRange();
           range.setStart(node, i);
           range.setEnd(node, i + 1);
-          const rect = range.getClientRects()[0];
+          const rects = [...range.getClientRects()];
+          const rect = rects.reduce<(typeof rects)[number] | null>(
+            (best, rc) => (!best || rc.width >= best.width ? rc : best),
+            null,
+          );
           chars.push({
             ch: text[i] ?? '',
             top: rect ? Math.round(rect.top) : null,
@@ -183,9 +333,10 @@ test('pricing H1 breaks only after a visible hyphen at 320 and 375', async ({ pa
         if (prevTop != null && top > prevTop + 1) {
           const prev = chars[i - 1];
           const prevCh = prev?.ch ?? '';
-          if (!/\s/.test(prevCh)) {
+          const nextCh = chars[i]?.ch ?? '';
+          if (!/\s/.test(prevCh) && !/\s/.test(nextCh)) {
             const visible = (prevCh === '\u00AD' || prevCh === '-') && (prev?.width ?? 0) > 0.4;
-            if (!visible) bad.push(`«${prevCh}»→«${chars[i]?.ch}» width ${prev?.width ?? 0}`);
+            if (!visible) bad.push(`«${prevCh}»→«${nextCh}» width ${prev?.width ?? 0}`);
           }
         }
         prevTop = top;
