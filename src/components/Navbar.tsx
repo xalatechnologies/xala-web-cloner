@@ -128,11 +128,11 @@ const Navbar = () => {
 
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="flex min-w-0 items-center justify-between gap-2 sm:gap-4 lg:gap-6">
-            <Link to="/" className={`min-w-0 shrink group rounded-md ${FOCUS}`} aria-label="Xala Technologies">
+            <Link to="/" className={`flex-shrink-0 group rounded-md ${FOCUS}`} aria-label="Xala Technologies">
               <img
                 src={logoSrc}
                 alt="Xala Technologies"
-                className={`h-auto w-auto max-w-full transition-all duration-500 group-hover:brightness-110 ${
+                className={`w-auto transition-all duration-500 group-hover:brightness-110 ${
                   scrolled ? 'h-9 sm:h-11' : 'h-10 sm:h-14'
                 }`}
               />
