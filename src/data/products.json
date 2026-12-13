@@ -1,6 +1,69 @@
 {
   "no": [
     {
+      "id": "digilist",
+      "title": "Digilist",
+      "url": "https://digilist.no",
+      "description": "Digital markedsplass for utleie og booking av lokaler og tjenester. I drift på digilist.no.",
+      "icon": "LayoutGrid",
+      "features": [
+        "Booking og sesongtildeling",
+        "Innlogging med ID-porten",
+        "Søknad, vedtak og arkiv mot Noark",
+        "Fakturering og betaling",
+        "Universell utforming etter WCAG 2.2 AA (lovkrav i offentlig sektor: WCAG 2.1)"
+      ],
+      "status": "live",
+      "slug": "digilist"
+    },
+    {
+      "id": "eventmanager",
+      "title": "Event Manager",
+      "url": "https://eventmanager.no",
+      "description": "Booking- og økonomisystem for lokaler. Fra forespørsel og digital signering til betaling og en kundeportal. I drift på eventmanager.no.",
+      "icon": "CalendarDays",
+      "features": [
+        "Bookinger, kunder og priser samlet",
+        "Digital signering av leieavtale",
+        "Betalinger og fakturaer med status",
+        "Kundeportal med gjesteliste og dagsplan",
+        "Rapporter på omsetning og utestående"
+      ],
+      "status": "live",
+      "slug": "eventmanager"
+    },
+    {
+      "id": "rentivu",
+      "title": "Rentivu",
+      "url": "https://rentivu.com",
+      "description": "Utleiesystem for bygg og kjøpesentre: leieavtaler, fakturaer, betalinger, målere og leietakermeldinger. På engelsk og amharisk. I drift på rentivu.com.",
+      "icon": "Building2",
+      "features": [
+        "Leieavtaler som signeres på mobil",
+        "Fakturaer, kvitteringer og purringer",
+        "Målere og felleskostnader per leietaker",
+        "Portal for leietakerne",
+        "Engelsk og amharisk"
+      ],
+      "status": "live",
+      "slug": "rentivu"
+    },
+    {
+      "id": "norchain",
+      "title": "Norchain",
+      "url": "https://norchain.org",
+      "description": "Blockchain-operativsystem med L1-infrastruktur, betalingsløsningen NorPay og NorLedger for sporbarhet. I drift på norchain.org.",
+      "icon": "Blocks",
+      "features": [
+        "L1-infrastruktur med EVM-støtte",
+        "NorPay-betalinger",
+        "NorLedger-sporbarhet",
+        "Smartkontrakter og API-er"
+      ],
+      "status": "live",
+      "slug": "norchain"
+    },
+    {
       "id": "bevillingsportal",
       "title": "Bevillingsportal",
       "description": "Bevillingsportal for skjenke- og salgsbevillinger. Parallelle høringer, ærlig status og Noark fra start.",
@@ -61,22 +124,6 @@
       "slug": "arkitekturprinsipper"
     },
     {
-      "id": "digilist",
-      "title": "Digilist",
-      "url": "https://digilist.no",
-      "description": "Digital markedsplass for utleie og booking av lokaler og tjenester. I drift på digilist.no.",
-      "icon": "LayoutGrid",
-      "features": [
-        "Booking og sesongtildeling",
-        "Innlogging med ID-porten",
-        "Søknad, vedtak og arkiv mot Noark",
-        "Fakturering og betaling",
-        "Universell utforming etter WCAG 2.2 AA (lovkrav i offentlig sektor: WCAG 2.1)"
-      ],
-      "status": "live",
-      "slug": "digilist"
-    },
-    {
       "id": "digiskjema",
       "title": "Digiskjema",
       "description": "Skjemaløsning for offentlig sektor, der søknader valideres mot regelverket underveis i stedet for å bli returnert etterpå.",
@@ -104,24 +151,72 @@
       "status": "coming-soon",
       "listed": false,
       "slug": "xaheen"
+    }
+  ],
+  "en": [
+    {
+      "id": "digilist",
+      "title": "Digilist",
+      "url": "https://digilist.no",
+      "description": "Digital marketplace for rental and booking of venues and services. Live at digilist.no.",
+      "icon": "LayoutGrid",
+      "features": [
+        "Booking and seasonal allocation",
+        "Sign-in with ID-porten",
+        "Application, decision and Noark archiving",
+        "Invoicing and payment",
+        "Accessibility to WCAG 2.2 AA (legal minimum in the public sector: WCAG 2.1)"
+      ],
+      "status": "live",
+      "slug": "digilist"
+    },
+    {
+      "id": "eventmanager",
+      "title": "Event Manager",
+      "url": "https://eventmanager.no",
+      "description": "Booking and finance system for venues. From enquiry and digital signing to payment and a customer portal. Live at eventmanager.no.",
+      "icon": "CalendarDays",
+      "features": [
+        "Bookings, customers and pricing in one place",
+        "Digital signing of the rental agreement",
+        "Payments and invoices with status",
+        "Customer portal with guest list and day plan",
+        "Reports on revenue and outstanding amounts"
+      ],
+      "status": "live",
+      "slug": "eventmanager"
+    },
+    {
+      "id": "rentivu",
+      "title": "Rentivu",
+      "url": "https://rentivu.com",
+      "description": "Rental property system for buildings and malls: leases, bills, payments, meters and tenant messages. In English and Amharic. Live at rentivu.com.",
+      "icon": "Building2",
+      "features": [
+        "Leases signed on the tenant’s phone",
+        "Bills, receipts and payment reminders",
+        "Meters and shared costs per tenant",
+        "A portal for your tenants",
+        "English and Amharic"
+      ],
+      "status": "live",
+      "slug": "rentivu"
     },
     {
       "id": "norchain",
       "title": "Norchain",
-      "description": "Komplett blockchain-operativsystem med L1-infrastruktur, NorPay betalingsløsninger, og NorLedger for sporbarhet.",
+      "url": "https://norchain.org",
+      "description": "A blockchain operating system with L1 infrastructure, the NorPay payment layer and NorLedger for traceability. Live at norchain.org.",
       "icon": "Blocks",
       "features": [
-        "L1-infrastruktur",
-        "NorPay-betalinger",
-        "NorLedger-sporbarhet",
-        "Smartkontrakter"
+        "L1 infrastructure with EVM support",
+        "NorPay payments",
+        "NorLedger traceability",
+        "Smart contracts and APIs"
       ],
-      "status": "coming-soon",
-      "listed": false,
+      "status": "live",
       "slug": "norchain"
-    }
-  ],
-  "en": [
+    },
     {
       "id": "bevillingsportal",
       "title": "Bevillingsportal",
@@ -183,22 +278,6 @@
       "slug": "arkitekturprinsipper"
     },
     {
-      "id": "digilist",
-      "title": "Digilist",
-      "url": "https://digilist.no",
-      "description": "Digital marketplace for rental and booking of venues and services. Live at digilist.no.",
-      "icon": "LayoutGrid",
-      "features": [
-        "Booking and seasonal allocation",
-        "Sign-in with ID-porten",
-        "Application, decision and Noark archiving",
-        "Invoicing and payment",
-        "Accessibility to WCAG 2.2 AA (legal minimum in the public sector: WCAG 2.1)"
-      ],
-      "status": "live",
-      "slug": "digilist"
-    },
-    {
       "id": "digiskjema",
       "title": "Digiskjema",
       "description": "A forms solution for the public sector, where applications are validated against the regulation as they are filled in rather than returned afterwards.",
@@ -226,24 +305,72 @@
       "status": "coming-soon",
       "listed": false,
       "slug": "xaheen"
+    }
+  ],
+  "ar": [
+    {
+      "id": "digilist",
+      "title": "Digilist",
+      "url": "https://digilist.no",
+      "description": "سوق رقمي لتأجير وحجز المرافق والخدمات. قيد التشغيل على digilist.no.",
+      "icon": "LayoutGrid",
+      "features": [
+        "الحجز والتوزيع الموسمي",
+        "تسجيل الدخول عبر ID-porten",
+        "الطلب والقرار والأرشفة وفق Noark",
+        "الفوترة والدفع",
+        "إمكانية الوصول وفق WCAG 2.2 AA (الحد القانوني في القطاع العام: WCAG 2.1)"
+      ],
+      "status": "live",
+      "slug": "digilist"
+    },
+    {
+      "id": "eventmanager",
+      "title": "Event Manager",
+      "url": "https://eventmanager.no",
+      "description": "نظام حجوزات ومالية للقاعات. من الاستفسار والتوقيع الرقمي إلى الدفع وبوابة العميل. يعمل على eventmanager.no.",
+      "icon": "CalendarDays",
+      "features": [
+        "الحجوزات والعملاء والأسعار في مكان واحد",
+        "توقيع رقمي لعقد الإيجار",
+        "المدفوعات والفواتير مع الحالة",
+        "بوابة للعميل مع قائمة الضيوف وجدول اليوم",
+        "تقارير عن الإيرادات والمبالغ المستحقة"
+      ],
+      "status": "live",
+      "slug": "eventmanager"
+    },
+    {
+      "id": "rentivu",
+      "title": "Rentivu",
+      "url": "https://rentivu.com",
+      "description": "نظام لإدارة العقارات المؤجرة للمباني والمراكز التجارية: العقود والفواتير والمدفوعات والعدادات ورسائل المستأجرين. بالإنجليزية والأمهرية. يعمل على rentivu.com.",
+      "icon": "Building2",
+      "features": [
+        "عقود يوقّعها المستأجر على هاتفه",
+        "فواتير وإيصالات وتذكيرات بالدفع",
+        "عدادات وتكاليف مشتركة لكل مستأجر",
+        "بوابة للمستأجرين",
+        "الإنجليزية والأمهرية"
+      ],
+      "status": "live",
+      "slug": "rentivu"
     },
     {
       "id": "norchain",
       "title": "Norchain",
-      "description": "Complete blockchain operating system with L1 infrastructure, NorPay payment solutions, and NorLedger for traceability.",
+      "url": "https://norchain.org",
+      "description": "نظام تشغيل للبلوكتشين مع بنية L1 وطبقة الدفع NorPay وNorLedger للتتبع. يعمل على norchain.org.",
       "icon": "Blocks",
       "features": [
-        "L1 Infrastructure",
-        "NorPay Payments",
-        "NorLedger Traceability",
-        "Smart Contracts"
+        "بنية L1 مع دعم EVM",
+        "مدفوعات NorPay",
+        "تتبع عبر NorLedger",
+        "عقود ذكية وواجهات API"
       ],
-      "status": "coming-soon",
-      "listed": false,
+      "status": "live",
       "slug": "norchain"
-    }
-  ],
-  "ar": [
+    },
     {
       "id": "bevillingsportal",
       "title": "Bevillingsportal",
@@ -305,22 +432,6 @@
       "slug": "arkitekturprinsipper"
     },
     {
-      "id": "digilist",
-      "title": "Digilist",
-      "url": "https://digilist.no",
-      "description": "سوق رقمي لتأجير وحجز المرافق والخدمات. قيد التشغيل على digilist.no.",
-      "icon": "LayoutGrid",
-      "features": [
-        "الحجز والتوزيع الموسمي",
-        "تسجيل الدخول عبر ID-porten",
-        "الطلب والقرار والأرشفة وفق Noark",
-        "الفوترة والدفع",
-        "إمكانية الوصول وفق WCAG 2.2 AA (الحد القانوني في القطاع العام: WCAG 2.1)"
-      ],
-      "status": "live",
-      "slug": "digilist"
-    },
-    {
       "id": "digiskjema",
       "title": "Digiskjema",
       "description": "حلّ نماذج للقطاع العام، تُتحقّق فيه الطلبات من اللوائح أثناء التعبئة بدل إعادتها لاحقاً.",
@@ -348,21 +459,6 @@
       "status": "coming-soon",
       "listed": false,
       "slug": "xaheen"
-    },
-    {
-      "id": "norchain",
-      "title": "نورتشين",
-      "description": "نظام تشغيل بلوكتشين كامل مع بنية تحتية L1 وحلول دفع NorPay وNorLedger للتتبع.",
-      "icon": "Blocks",
-      "features": [
-        "بنية L1 التحتية",
-        "مدفوعات NorPay",
-        "تتبع NorLedger",
-        "العقود الذكية"
-      ],
-      "status": "coming-soon",
-      "listed": false,
-      "slug": "norchain"
     }
   ]
 }

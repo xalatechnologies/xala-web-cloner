@@ -42,8 +42,8 @@ const RULES: Rule[] = [
   {
     href: '/produkter',
     label: 'Våre produkter',
-    blurb: 'Seks produkter. Portaler, redusert foreldrebetaling, arkitekturprinsipper, Digilist og Digiskjema.',
-    match: /norchain|xaheen|digilist|booking|blockchain|ai|kunstig intelligens|maskinl(æ|ae)ring|produkt|foreldrebetaling|arkitekturprinsipp/i,
+    blurb: 'Ni produkter. Portaler, redusert foreldrebetaling, arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain og Digiskjema.',
+    match: /norchain|xaheen|digilist|eventmanager|event manager|rentivu|booking|blockchain|ai|kunstig intelligens|maskinl(æ|ae)ring|produkt|foreldrebetaling|arkitekturprinsipp/i,
   },
   {
     href: '/slik-vi-jobber',

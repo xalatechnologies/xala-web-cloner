@@ -23,7 +23,7 @@ describe('static route visible H1 vs document title', () => {
 
   it('leaves /produkter and /priser on the title prefix, which already matches', () => {
     expect(staticRouteVisibleHeading('/produkter', getPageSEO('products', 'no').title)).toBe(
-      'Seks produkter for kommune og næringsliv',
+      'Ni produkter for kommune og næringsliv',
     );
     expect(staticRouteVisibleHeading('/priser', getPageSEO('pricing', 'no').title)).toBe(
       'Hva koster et saksbehandlingssystem?',
