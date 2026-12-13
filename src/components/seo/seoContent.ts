@@ -52,18 +52,18 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
         'systemutvikling, skreddersydd programvare, AI-utvikling, skyløsninger, systemintegrasjon, cybersikkerhet, Asker, Norge, offentlig sektor'
     },
     services: {
-      title: 'Saksbehandlingssystem og fagsystem | Xala',
+      title: 'Systemutvikling, integrasjon og drift | Xala',
       description:
-        'Vi bygger saksbehandlingssystem og fagsystem, pluss integrasjon og modernisering, for offentlig sektor.',
+        'Saksbehandling, SaaS-utvikling, integrasjon, modernisering, automatisering og drift. For offentlig sektor og næringsliv.',
       keywords:
         'saksbehandlingssystem, tilskuddsportal, bevillingsportal, integrasjon Altinn, Maskinporten, modernisering fagsystem, automatisering saksbehandling, systemutvikling offentlig sektor'
     },
     products: {
-      title: 'Seks produkter for kommune og næringsliv | Xala',
+      title: 'Ni produkter for kommune og næringsliv | Xala',
       description:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist og Digiskjema. Produkter fra Xala.',
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain og Digiskjema. Produkter fra Xala.',
       keywords:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Digiskjema'
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain, Digiskjema'
     },
     cases: {
       title: 'Kundecaser fra offentlig sektor | Xala',
@@ -186,16 +186,16 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
     services: {
       title: 'Services | Xala Technologies',
       description:
-        'Case management platforms, SaaS development, system integration and modernisation. We build grant portals, licensing portals and integrations with Altinn and ID-porten.',
+        'Case management, SaaS development, system integration, modernisation, automation and operations. For the public sector and business.',
       keywords:
         'case management system, grant portal, licensing portal, Altinn integration, Maskinporten, legacy modernisation, caseworking automation, public sector software Norway'
     },
     products: {
-      title: 'Six products for municipalities and business | Xala',
+      title: 'Nine products for municipalities and business | Xala',
       description:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist and Digiskjema. Built by Xala.',
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain and Digiskjema. Built by Xala.',
       keywords:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Digiskjema'
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain, Digiskjema'
     },
     cases: {
       title: 'Case Studies | Xala Technologies',
@@ -322,7 +322,7 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
       description:
         'Bevillingsportal وTilskuddsportal وRedusert foreldrebetaling وArkitekturprinsipper وDigilist وDigiskjema. من زالا.',
       keywords:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Digiskjema'
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain, Digiskjema'
     },
     cases: {
       title: 'دراسات حالة | زالا تكنولوجيز',

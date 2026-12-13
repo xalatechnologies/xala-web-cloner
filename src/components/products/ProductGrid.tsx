@@ -21,9 +21,10 @@ interface ProductGridProps {
   products: ProductItem[];
   initialRows?: number;
   cols?: number;
+  xlCols?: 4;
 }
 
-const ProductGrid = ({ products, initialRows = 1, cols = 3 }: ProductGridProps) => {
+const ProductGrid = ({ products, initialRows = 1, cols = 3, xlCols }: ProductGridProps) => {
   const productCards = products.map((product) => (
     <ProductCard
       key={product.id}
@@ -35,6 +36,7 @@ const ProductGrid = ({ products, initialRows = 1, cols = 3 }: ProductGridProps) 
       // error; the detail page describes every product, launched or not.
       to={product.slug ? `/produkter/${product.slug}` : undefined}
       comingSoon={product.status === 'coming-soon'}
+      url={product.status === 'coming-soon' ? undefined : product.url}
     />
   ));
 
@@ -43,6 +45,7 @@ const ProductGrid = ({ products, initialRows = 1, cols = 3 }: ProductGridProps) 
       items={productCards}
       initialRows={initialRows}
       cols={cols}
+      xlCols={xlCols}
     />
   );
 };

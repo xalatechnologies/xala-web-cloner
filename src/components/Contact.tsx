@@ -14,7 +14,11 @@ const Contact = () => {
   // transparent, so they are dropped rather than re-coloured.
   return (
     <>
-      <section id="contact" className="relative pb-24 pt-14 md:pt-20 overflow-hidden bg-background hero-gradient">
+      <section
+        id="contact"
+        data-print-page-tail
+        className="relative pb-24 pt-14 md:pt-20 overflow-hidden bg-background hero-gradient"
+      >
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -left-1/4 -top-1/4 w-1/2 h-1/2 bg-primary/10 rounded-full blur-3xl animate-float-1"></div>
           <div className="absolute -right-1/4 -bottom-1/4 w-1/2 h-1/2 bg-primary/10 rounded-full blur-3xl animate-float-2"></div>

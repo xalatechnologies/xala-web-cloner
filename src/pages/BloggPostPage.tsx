@@ -328,7 +328,11 @@ export default function BloggPostPage() {
 
         {/* Full-bleed closing CTA. The previous boxed version sat inside the
             text column and read as one more paragraph. */}
-        <section aria-labelledby="artikkel-cta" className="border-t border-border bg-muted/40 py-14 md:py-20">
+        <section
+          aria-labelledby="artikkel-cta"
+          data-print-page-tail
+          className="border-t border-border bg-muted/40 py-14 md:py-20"
+        >
           <div className="container mx-auto grid gap-8 px-4 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
               <p className="eyebrow">Neste steg</p>
@@ -358,7 +362,11 @@ export default function BloggPostPage() {
         </section>
 
         {related.length > 0 && (
-          <section className="container mx-auto px-4 py-14 md:py-20" aria-labelledby="relaterte">
+          <section
+            className="container mx-auto px-4 py-14 md:py-20"
+            aria-labelledby="relaterte"
+            data-print-page-tail
+          >
             <h2 id="relaterte" className="mb-8 subsection-heading">
               Fortsett å lese
             </h2>

@@ -1,134 +1,134 @@
 {
-    "no": [
-        {
-            "id": "discover-no",
-            "step_number": 1,
-            "title": "Oppdagelse",
-            "description": "Vi starter med å forstå dine forretningsbehov, mål og utfordringer gjennom grundige samtaler og analyse.",
-            "icon": "Search"
-        },
-        {
-            "id": "design-no",
-            "step_number": 2,
-            "title": "Design",
-            "description": "Vi tegner løsningen sammen med dem som skal bruke den, og tester skjemaflyt og saksflyt før noe blir bygget.",
-            "icon": "Palette"
-        },
-        {
-            "id": "develop-no",
-            "step_number": 3,
-            "title": "Utvikling",
-            "description": "Vårt erfarne team utvikler løsningen med beste praksis og moderne teknologi for optimal ytelse.",
-            "icon": "Code"
-        },
-        {
-            "id": "testing-no",
-            "step_number": 4,
-            "title": "Testing og kvalitetssikring",
-            "description": "Vi tester funksjonelt, automatisert og for tilgjengelighet før noe når produksjon, ikke etter at brukerne har meldt fra.",
-            "icon": "ClipboardCheck"
-        },
-        {
-            "id": "deploy-no",
-            "step_number": 5,
-            "title": "Lansering",
-            "description": "Vi sørger for en smidig lansering med grundig testing og kontinuerlig støtte etter go-live.",
-            "icon": "Rocket"
-        },
-        {
-            "id": "iterate-no",
-            "step_number": 6,
-            "title": "Forvaltning og forbedring",
-            "description": "Vi blir værende etter lansering: oppdateringer, sikkerhetsfikser, overvåking og videreutvikling når regelverket endrer seg.",
-            "icon": "ShieldCheck"
-        }
-    ],
-    "en": [
-        {
-            "id": "discover-en",
-            "step_number": 1,
-            "title": "Discovery",
-            "description": "We start by understanding your business needs, goals, and challenges through thorough conversations and analysis.",
-            "icon": "Search"
-        },
-        {
-            "id": "design-en",
-            "step_number": 2,
-            "title": "Design",
-            "description": "We design the solution together with the people who will use it, and test form and case flows before anything is built.",
-            "icon": "Palette"
-        },
-        {
-            "id": "develop-en",
-            "step_number": 3,
-            "title": "Development",
-            "description": "Our experienced team develops the solution using best practices and modern technology for optimal performance.",
-            "icon": "Code"
-        },
-        {
-            "id": "testing-en",
-            "step_number": 4,
-            "title": "Testing and quality assurance",
-            "description": "We test functionally, automatically and for accessibility before anything reaches production, rather than after users report it.",
-            "icon": "ClipboardCheck"
-        },
-        {
-            "id": "deploy-en",
-            "step_number": 5,
-            "title": "Launch",
-            "description": "We ensure a smooth launch with thorough testing and continuous support after go-live.",
-            "icon": "Rocket"
-        },
-        {
-            "id": "iterate-en",
-            "step_number": 6,
-            "title": "Support and improvement",
-            "description": "We stay on after launch: updates, security fixes, monitoring and further development as the regulation changes.",
-            "icon": "ShieldCheck"
-        }
-    ],
-    "ar": [
-        {
-            "id": "discover-ar",
-            "step_number": 1,
-            "title": "الاكتشاف",
-            "description": "نبدأ بفهم احتياجات عملك وأهدافك وتحدياتك من خلال محادثات وتحليلات شاملة.",
-            "icon": "Search"
-        },
-        {
-            "id": "design-ar",
-            "step_number": 2,
-            "title": "التصميم",
-            "description": "نصمّم الحل مع من سيستخدمه، ونختبر تدفّق النماذج والقضايا قبل بناء أي شيء.",
-            "icon": "Palette"
-        },
-        {
-            "id": "develop-ar",
-            "step_number": 3,
-            "title": "التطوير",
-            "description": "يطور فريقنا ذو الخبرة الحل باستخدام أفضل الممارسات والتقنيات الحديثة للحصول على أداء مثالي.",
-            "icon": "Code"
-        },
-        {
-            "id": "testing-ar",
-            "step_number": 4,
-            "title": "الاختبار وضمان الجودة",
-            "description": "نختبر وظيفياً وآلياً ولإمكانية الوصول قبل وصول أي شيء إلى الإنتاج، لا بعد أن يبلّغ المستخدمون.",
-            "icon": "ClipboardCheck"
-        },
-        {
-            "id": "deploy-ar",
-            "step_number": 5,
-            "title": "الإطلاق",
-            "description": "نضمن إطلاقاً سلساً مع اختبار شامل ودعم مستمر بعد الانطلاق.",
-            "icon": "Rocket"
-        },
-        {
-            "id": "iterate-ar",
-            "step_number": 6,
-            "title": "التشغيل والتحسين",
-            "description": "نبقى بعد الإطلاق: تحديثات وإصلاحات أمنية ومراقبة وتطوير مع تغيّر اللوائح.",
-            "icon": "ShieldCheck"
-        }
-    ]
+  "no": [
+    {
+      "id": "discover-no",
+      "step_number": 1,
+      "title": "Oppdagelse",
+      "description": "Vi starter med å forstå hva dere skal oppnå, hvilke systemer dere har i dag og hva som begrenser dere. Resultatet er en kartlegging med forutsetninger.",
+      "icon": "Search"
+    },
+    {
+      "id": "design-no",
+      "step_number": 2,
+      "title": "Design",
+      "description": "Vi tegner løsningen sammen med dem som skal bruke den, og tester skjemaflyt og saksflyt før noe blir bygget.",
+      "icon": "Palette"
+    },
+    {
+      "id": "develop-no",
+      "step_number": 3,
+      "title": "Utvikling",
+      "description": "Vi bygger i delleveranser, slik at dere ser noe som virker underveis og kan justere kursen mens det er billig å gjøre det.",
+      "icon": "Code"
+    },
+    {
+      "id": "testing-no",
+      "step_number": 4,
+      "title": "Testing og kvalitetssikring",
+      "description": "Vi tester funksjonelt, automatisert og for tilgjengelighet før noe når produksjon, ikke etter at brukerne har meldt fra.",
+      "icon": "ClipboardCheck"
+    },
+    {
+      "id": "deploy-no",
+      "step_number": 5,
+      "title": "Lansering",
+      "description": "Vi setter løsningen i produksjon og følger den tett i tiden etter go-live.",
+      "icon": "Rocket"
+    },
+    {
+      "id": "iterate-no",
+      "step_number": 6,
+      "title": "Forvaltning og forbedring",
+      "description": "Vi blir værende etter lansering: oppdateringer, sikkerhetsfikser, overvåking og videreutvikling når regelverket endrer seg.",
+      "icon": "ShieldCheck"
+    }
+  ],
+  "en": [
+    {
+      "id": "discover-en",
+      "step_number": 1,
+      "title": "Discovery",
+      "description": "We start by understanding what you want to achieve, which systems you have today and what holds you back. The result is a survey with stated assumptions.",
+      "icon": "Search"
+    },
+    {
+      "id": "design-en",
+      "step_number": 2,
+      "title": "Design",
+      "description": "We design the solution together with the people who will use it, and test form and case flows before anything is built.",
+      "icon": "Palette"
+    },
+    {
+      "id": "develop-en",
+      "step_number": 3,
+      "title": "Development",
+      "description": "We build in partial deliveries, so you see something working along the way and can change course while it is still cheap to do so.",
+      "icon": "Code"
+    },
+    {
+      "id": "testing-en",
+      "step_number": 4,
+      "title": "Testing and quality assurance",
+      "description": "We test functionally, automatically and for accessibility before anything reaches production, rather than after users report it.",
+      "icon": "ClipboardCheck"
+    },
+    {
+      "id": "deploy-en",
+      "step_number": 5,
+      "title": "Launch",
+      "description": "We put the solution into production and follow it closely in the period after go-live.",
+      "icon": "Rocket"
+    },
+    {
+      "id": "iterate-en",
+      "step_number": 6,
+      "title": "Support and improvement",
+      "description": "We stay on after launch: updates, security fixes, monitoring and further development as the regulation changes.",
+      "icon": "ShieldCheck"
+    }
+  ],
+  "ar": [
+    {
+      "id": "discover-ar",
+      "step_number": 1,
+      "title": "الاكتشاف",
+      "description": "نبدأ بفهم ما تريدون تحقيقه والأنظمة التي لديكم اليوم وما الذي يعيقكم. والنتيجة مسح مع افتراضات معلنة.",
+      "icon": "Search"
+    },
+    {
+      "id": "design-ar",
+      "step_number": 2,
+      "title": "التصميم",
+      "description": "نصمّم الحل مع من سيستخدمه، ونختبر تدفّق النماذج والقضايا قبل بناء أي شيء.",
+      "icon": "Palette"
+    },
+    {
+      "id": "develop-ar",
+      "step_number": 3,
+      "title": "التطوير",
+      "description": "نبني على دفعات تسليم جزئية، فترون شيئاً يعمل أثناء العمل ويمكنكم تعديل المسار حين يكون ذلك رخيصاً.",
+      "icon": "Code"
+    },
+    {
+      "id": "testing-ar",
+      "step_number": 4,
+      "title": "الاختبار وضمان الجودة",
+      "description": "نختبر وظيفياً وآلياً ولإمكانية الوصول قبل وصول أي شيء إلى الإنتاج، لا بعد أن يبلّغ المستخدمون.",
+      "icon": "ClipboardCheck"
+    },
+    {
+      "id": "deploy-ar",
+      "step_number": 5,
+      "title": "الإطلاق",
+      "description": "نضع الحل في الإنتاج ونتابعه عن كثب في الفترة التي تلي الإطلاق.",
+      "icon": "Rocket"
+    },
+    {
+      "id": "iterate-ar",
+      "step_number": 6,
+      "title": "التشغيل والتحسين",
+      "description": "نبقى بعد الإطلاق: تحديثات وإصلاحات أمنية ومراقبة وتطوير مع تغيّر اللوائح.",
+      "icon": "ShieldCheck"
+    }
+  ]
 }

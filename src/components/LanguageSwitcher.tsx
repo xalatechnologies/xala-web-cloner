@@ -1,12 +1,18 @@
 import { Link, useLocation } from 'react-router-dom';
-import { hasEnglishTwin, localeFromPath, switchLocalePath } from '@/lib/locale-path';
+import { hasEnglishTwin, localeFromPath, stripLocale, switchLocalePath } from '@/lib/locale-path';
 import type { SiteLocale } from '@/lib/locale-path';
 
 /**
- * Where a language link goes. Norwegian-only pages (the blog) send English
- * visitors to the English home; everything else uses the normal locale twin.
+ * Where a language link goes. Legacy /search URLs are gone: Norwegian visitors
+ * go to /blogg, English visitors to plain /en (never /en/search).
  */
 function targetFor(pathname: string, locale: SiteLocale): string {
+  const bare = stripLocale(pathname);
+  if (bare === '/search') {
+    if (locale === 'no') return '/blogg';
+    if (localeFromPath(pathname) === 'en') return pathname;
+    return '/en';
+  }
   if (hasEnglishTwin(pathname)) return switchLocalePath(pathname, locale);
   return locale === 'en' ? '/en' : pathname;
 }
@@ -24,13 +30,18 @@ const OPTIONS: { locale: SiteLocale; label: string; name: string }[] = [
 const LanguageSwitcher = ({ className = '' }: { className?: string }) => {
   const { pathname, search } = useLocation();
   const current = localeFromPath(pathname);
+  const query = new URLSearchParams(search).get('q') ?? '';
+  const barePath = stripLocale(pathname);
 
   return (
     <nav aria-label="Language" data-lang-exempt className={`inline-flex items-center gap-0.5 rounded-full border border-border/70 bg-background/60 p-0.5 ${className}`}>
       {OPTIONS.map(({ locale, label, name }) => {
         const active = locale === current;
         const target = targetFor(pathname, locale);
-        const carried = active ? search : '';
+        const carried =
+          active ? search : barePath === '/search' && locale === 'no' && query
+            ? `?q=${encodeURIComponent(query)}`
+            : '';
         return (
           <Link
             key={locale}
