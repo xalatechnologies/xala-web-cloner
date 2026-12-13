@@ -2,10 +2,29 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const CONSENT_KEY = 'gdpr-accepted';
 
-const VIEWPORTS = [320, 390] as const;
+const VIEWPORTS = [
+  { width: 320, height: 800 },
+  { width: 390, height: 800 },
+  { width: 390, height: 667 },
+] as const;
+
 const ROUTES = [
-  { path: '/', menuLabel: 'Åpne meny', karriere: 'Karriere', kontakt: 'Kontakt' },
-  { path: '/en', menuLabel: 'Open menu', karriere: 'Careers', kontakt: 'Contact' },
+  {
+    path: '/',
+    menuLabel: 'Åpne meny',
+    closeLabel: 'Lukk meny',
+    declineLabel: /kun nødvendige/i,
+    acceptLabel: /godta alle/i,
+    kontaktHref: '/kontakt',
+  },
+  {
+    path: '/en',
+    menuLabel: 'Open menu',
+    closeLabel: 'Close menu',
+    declineLabel: /essential only/i,
+    acceptLabel: /accept all/i,
+    kontaktHref: '/en/kontakt',
+  },
 ] as const;
 
 async function openDrawerWithCookieBanner(page: Page, path: string, menuLabel: string) {
@@ -23,6 +42,7 @@ async function openDrawerWithCookieBanner(page: Page, path: string, menuLabel: s
 
 /** Centre hit-test: banner must not sit above the control. */
 async function expectCenterTappable(page: Page, target: Locator) {
+  await target.scrollIntoViewIfNeeded();
   await expect(target).toBeVisible();
 
   const hit = await target.evaluate((el) => {
@@ -37,22 +57,49 @@ async function expectCenterTappable(page: Page, target: Locator) {
   await target.click({ trial: true });
 }
 
-for (const { path, menuLabel, karriere, kontakt } of ROUTES) {
-  for (const width of VIEWPORTS) {
-    test(`drawer Karriere and ${kontakt} stay above cookie banner at ${width}px on ${path}`, async ({
+async function expectFullyInViewport(page: Page, target: Locator) {
+  const box = await target.boundingBox();
+  const viewport = page.viewportSize();
+  expect(box).not.toBeNull();
+  expect(viewport).not.toBeNull();
+  expect(box!.y, 'control should not clip above the viewport').toBeGreaterThanOrEqual(0);
+  expect(
+    box!.y + box!.height,
+    'control should not clip below the viewport',
+  ).toBeLessThanOrEqual(viewport!.height + 0.5);
+}
+
+for (const { path, menuLabel, closeLabel, declineLabel, acceptLabel, kontaktHref } of ROUTES) {
+  for (const { width, height } of VIEWPORTS) {
+    test(`drawer links and CTA stay tappable with cookie banner at ${width}x${height} on ${path}`, async ({
       page,
     }) => {
-      await page.setViewportSize({ width, height: 800 });
+      await page.setViewportSize({ width, height });
       await openDrawerWithCookieBanner(page, path, menuLabel);
 
       const drawer = page.locator('div.fixed.inset-0.lg\\:hidden').first();
-      const karriereHref = path === '/en' ? '/en/karriere' : '/karriere';
-      const kontaktHref = path === '/en' ? '/en/kontakt' : '/kontakt';
-      const karriereLink = drawer.locator(`a[href="${karriereHref}"]`);
-      const kontaktLink = drawer.locator(`a[href="${kontaktHref}"]`);
+      const drawerLinks = drawer.locator('a[href]');
+      const linkCount = await drawerLinks.count();
+      expect(linkCount, 'drawer should list every nav item plus the contact CTA').toBeGreaterThanOrEqual(7);
 
-      await expectCenterTappable(page, karriereLink);
-      await expectCenterTappable(page, kontaktLink);
+      for (let i = 0; i < linkCount; i += 1) {
+        await expectCenterTappable(page, drawerLinks.nth(i));
+      }
+
+      if (width === 390 && height === 667 && path === '/') {
+        const kontaktCta = drawer.locator(`a[href="${kontaktHref}"]`);
+        await expectFullyInViewport(page, kontaktCta);
+      }
+
+      await page.getByRole('button', { name: closeLabel, exact: true }).click();
+      await expect(drawer).toBeHidden();
+
+      const banner = page.locator('[data-print-hidden]');
+      await expect(banner).toBeVisible();
+      const decline = banner.getByRole('button', { name: declineLabel });
+      const accept = banner.getByRole('button', { name: acceptLabel });
+      await expectCenterTappable(page, decline);
+      await expectCenterTappable(page, accept);
     });
   }
 }

@@ -257,45 +257,47 @@ const Navbar = () => {
             className="absolute inset-0 bg-background/95 backdrop-blur-xl"
             onClick={() => setIsOpen(false)}
           />
-          <div className="relative z-10 flex flex-col h-full">
-            <div className="flex items-center justify-between px-6 py-6">
+          <div className="relative z-10 flex h-full min-h-0 flex-col">
+            <div className="flex shrink-0 items-center justify-between px-6 py-6">
               {/* The header renders above the drawer and owns the mark, so the drawer keeps only a spacer. */}
               <div className="h-11" aria-hidden="true" />
             </div>
 
-            <div className="flex-1 flex flex-col justify-center px-8">
-              <p className="mb-8 eyebrow">
-                Xala Technologies
-              </p>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8">
+              <div className="flex min-h-full flex-col justify-center py-2">
+                <p className="mb-8 eyebrow">
+                  Xala Technologies
+                </p>
 
-              {showNavSearch && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
+                {showNavSearch && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
 
-              {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item, index) => (
-                <Link
-                  key={item.id}
-                  to={item.href}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
-                  className={`group flex items-baseline gap-4 py-3 border-b border-border/40 transition-colors ${FOCUS} ${
-                    isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
-                  }`}
-                >
-                  {/* aria-hidden: decorative numbering, and without it the
-                      accessible name of the link becomes "01 Hjem". */}
-                  <span
-                    aria-hidden
-                    className="text-xs font-bold tabular-nums text-muted-foreground/70"
+                {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item, index) => (
+                  <Link
+                    key={item.id}
+                    to={item.href}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                    className={`group flex items-baseline gap-4 py-3 border-b border-border/40 transition-colors ${FOCUS} ${
+                      isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
+                    }`}
                   >
-                    {ordinal(index)}
-                  </span>
-                  <span className="text-2xl font-semibold tracking-tight">
-                    {navItemLabel(item.name, item.href, 'drawer')}
-                  </span>
-                  <ArrowRight className="ml-auto w-4 h-4 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
-                </Link>
-              ))}
+                    {/* aria-hidden: decorative numbering, and without it the
+                        accessible name of the link becomes "01 Hjem". */}
+                    <span
+                      aria-hidden
+                      className="text-xs font-bold tabular-nums text-muted-foreground/70"
+                    >
+                      {ordinal(index)}
+                    </span>
+                    <span className="text-2xl font-semibold tracking-tight">
+                      {navItemLabel(item.name, item.href, 'drawer')}
+                    </span>
+                    <ArrowRight className="ml-auto w-4 h-4 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
+                  </Link>
+                ))}
+              </div>
             </div>
 
-            <div className="px-8 pb-10 space-y-4">
+            <div className="shrink-0 space-y-4 px-8 pt-2 pb-[max(2.5rem,env(safe-area-inset-bottom,0px))]">
               {contactItem && (
                 <Link
                   to={contactItem.href}
