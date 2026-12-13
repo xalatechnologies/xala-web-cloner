@@ -2,10 +2,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   CHUNK_RELOAD_KEY,
   CHUNK_RELOAD_WINDOW_MS,
+  CHUNK_STABLE_LOAD_MS,
   clearChunkReloadFlag,
+  resetChunkReloadStateForTests,
   handleVitePreloadError,
   initChunkReloadListeners,
   isChunkLoadError,
+  isReloadInFlight,
   noteStableAppLoad,
   tryReloadForStaleChunk,
 } from '../chunk-reload';
@@ -23,7 +26,9 @@ function vitePreloadEvent(payload?: unknown): Event & { payload?: unknown } {
 
 beforeEach(() => {
   clearChunkReloadFlag();
+  resetChunkReloadStateForTests();
   reload.mockClear();
+  vi.useRealTimers();
   Object.defineProperty(window, 'location', {
     configurable: true,
     value: { ...window.location, reload },
@@ -32,6 +37,8 @@ beforeEach(() => {
 
 afterEach(() => {
   clearChunkReloadFlag();
+  resetChunkReloadStateForTests();
+  vi.useRealTimers();
 });
 
 describe('isChunkLoadError', () => {
@@ -60,6 +67,7 @@ describe('tryReloadForStaleChunk', () => {
   it('reloads once for a chunk load failure', () => {
     expect(tryReloadForStaleChunk(chunkFetchError())).toBe(true);
     expect(reload).toHaveBeenCalledTimes(1);
+    expect(isReloadInFlight()).toBe(true);
     expect(Number(window.sessionStorage.getItem(CHUNK_RELOAD_KEY))).not.toBeNaN();
   });
 
@@ -77,12 +85,35 @@ describe('tryReloadForStaleChunk', () => {
     expect(reload).toHaveBeenCalledTimes(1);
   });
 
-  it('allows another reload after a stable load clears the flag', () => {
-    tryReloadForStaleChunk(chunkFetchError());
-    reload.mockClear();
+  it('does not clear the guard until the stable-load window elapses', () => {
+    vi.useFakeTimers();
+    window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
     noteStableAppLoad();
+    vi.advanceTimersByTime(CHUNK_STABLE_LOAD_MS - 1);
+    expect(window.sessionStorage.getItem(CHUNK_RELOAD_KEY)).not.toBeNull();
+    vi.advanceTimersByTime(1);
+    expect(window.sessionStorage.getItem(CHUNK_RELOAD_KEY)).toBeNull();
+  });
+
+  it('allows another reload after a stable load clears the flag', () => {
+    vi.useFakeTimers();
+    window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+    noteStableAppLoad();
+    vi.advanceTimersByTime(CHUNK_STABLE_LOAD_MS);
+    reload.mockClear();
     expect(tryReloadForStaleChunk(chunkFetchError())).toBe(true);
     expect(reload).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not clear the guard during the stable window when a chunk error occurs', () => {
+    vi.useFakeTimers();
+    window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+    noteStableAppLoad();
+    tryReloadForStaleChunk(chunkFetchError());
+    reload.mockClear();
+    vi.advanceTimersByTime(CHUNK_STABLE_LOAD_MS);
+    expect(tryReloadForStaleChunk(chunkFetchError())).toBe(false);
+    expect(reload).not.toHaveBeenCalled();
   });
 
   it('does not reload for non-chunk errors', () => {
@@ -92,15 +123,15 @@ describe('tryReloadForStaleChunk', () => {
 });
 
 describe('handleVitePreloadError', () => {
-  it('calls preventDefault only when a reload starts', () => {
+  it('never calls preventDefault', () => {
     const event = vitePreloadEvent(chunkFetchError());
     const prevent = vi.spyOn(event, 'preventDefault');
     handleVitePreloadError(event);
-    expect(prevent).toHaveBeenCalledTimes(1);
+    expect(prevent).not.toHaveBeenCalled();
     expect(reload).toHaveBeenCalledTimes(1);
   });
 
-  it('does not call preventDefault when the reload window is active', () => {
+  it('does not reload when the reload window is active', () => {
     window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
     const event = vitePreloadEvent(chunkFetchError());
     const prevent = vi.spyOn(event, 'preventDefault');
@@ -118,8 +149,7 @@ describe('handleVitePreloadError', () => {
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 
     initChunkReloadListeners();
-    const event = vitePreloadEvent(chunkFetchError());
-    window.dispatchEvent(event);
+    window.dispatchEvent(vitePreloadEvent(chunkFetchError()));
 
     await new Promise((resolve) => setTimeout(resolve, 50));
     observer.disconnect();

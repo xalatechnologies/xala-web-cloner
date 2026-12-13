@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const LOAD_COUNT_KEY = 'pw-document-loads';
+const OOPS_PATTERN = /Ops!|Noe gikk galt/;
 
 async function installLoadCounter(page: import('@playwright/test').Page): Promise<void> {
   await page.addInitScript((key) => {
@@ -21,18 +22,24 @@ async function readDocumentLoadCount(page: import('@playwright/test').Page): Pro
   return Number(await page.evaluate((key) => sessionStorage.getItem(key) || '0', LOAD_COUNT_KEY));
 }
 
-/** Observes the whole document for the route error copy for the rest of the test. */
+/** Records Oops text via MutationObserver and rAF polling for the whole test. */
 async function watchForOops(page: import('@playwright/test').Page): Promise<() => Promise<boolean>> {
-  await page.evaluate(() => {
+  await page.addInitScript(() => {
+    const pattern = /Ops!|Noe gikk galt/;
     (window as unknown as { __oopsSeen?: boolean }).__oopsSeen = false;
-    const mark = () => {
+    const check = () => {
       const text = document.body?.innerText ?? '';
-      if (/Ops!|Noe gikk galt/.test(text)) {
+      if (pattern.test(text)) {
         (window as unknown as { __oopsSeen?: boolean }).__oopsSeen = true;
       }
     };
-    mark();
-    new MutationObserver(mark).observe(document.documentElement, {
+    check();
+    const loop = () => {
+      check();
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+    new MutationObserver(check).observe(document.documentElement, {
       childList: true,
       subtree: true,
       characterData: true,
@@ -41,58 +48,73 @@ async function watchForOops(page: import('@playwright/test').Page): Promise<() =
   return () => page.evaluate(() => Boolean((window as unknown as { __oopsSeen?: boolean }).__oopsSeen));
 }
 
-test.describe('stale lazy chunk recovery (preview build)', () => {
-  test('client-side navigation: one extra document load, no Oops', async ({ page }) => {
-    let failCaserChunkOnce = true;
-    let simulateStaleChunk = false;
+async function staleChunkClientNav(
+  page: import('@playwright/test').Page,
+  chunkBody: { body: string; contentType: string }
+): Promise<void> {
+  let failCaserChunkOnce = true;
+  let simulateStaleChunk = false;
 
-    await installLoadCounter(page);
-    const sawOops = await watchForOops(page);
+  await installLoadCounter(page);
+  const sawOops = await watchForOops(page);
 
-    await page.route('**/assets/*.js', async (route) => {
-      const url = route.request().url();
-      if (
-        simulateStaleChunk &&
-        failCaserChunkOnce &&
-        /\/assets\/CaserPage-[^/]+\.js$/.test(url)
-      ) {
-        failCaserChunkOnce = false;
-        await route.fulfill({ status: 404, body: 'not found', contentType: 'text/plain' });
-        return;
-      }
-      await route.continue();
-    });
-
-    await page.goto('/');
-    simulateStaleChunk = true;
-    const loadsAfterHome = await readDocumentLoadCount(page);
-
-    await page.getByRole('navigation').getByRole('link', { name: 'Caser', exact: true }).click();
-
-    await expect(page.getByRole('heading', { level: 1, name: /Hva vi har levert/i })).toBeVisible({
-      timeout: 20_000,
-    });
-
-    expect(await readDocumentLoadCount(page)).toBe(loadsAfterHome + 1);
-    expect(await sawOops()).toBe(false);
+  await page.route('**/assets/*.js', async (route) => {
+    const url = route.request().url();
+    if (
+      simulateStaleChunk &&
+      failCaserChunkOnce &&
+      /\/assets\/CaserPage-[^/]+\.js$/.test(url)
+    ) {
+      failCaserChunkOnce = false;
+      await route.fulfill({ status: 404, ...chunkBody });
+      return;
+    }
+    await route.continue();
   });
 
-  test('permanent missing chunk after reload window: shows Oops once, no reload loop', async ({ page }) => {
+  await page.goto('/');
+  simulateStaleChunk = true;
+  const loadsAfterHome = await readDocumentLoadCount(page);
+
+  await page.getByRole('navigation').getByRole('link', { name: 'Caser', exact: true }).click();
+
+  await expect(page.getByRole('heading', { level: 1, name: /Hva vi har levert/i })).toBeVisible({
+    timeout: 20_000,
+  });
+
+  expect(await readDocumentLoadCount(page)).toBe(loadsAfterHome + 1);
+  expect(await sawOops()).toBe(false);
+}
+
+test.describe('stale lazy chunk recovery (preview build)', () => {
+  test('client-side navigation: stale chunk 404 plain body, one reload, no Oops', async ({ page }) => {
+    await staleChunkClientNav(page, { body: '', contentType: 'text/plain' });
+  });
+
+  test('client-side navigation: stale chunk 404 text/html body, one reload, no Oops', async ({ page }) => {
+    await staleChunkClientNav(page, {
+      body: '<!doctype html><title>x</title>',
+      contentType: 'text/html',
+    });
+  });
+
+  test('direct load with permanently missing chunk: at most two document loads, ends on Oops', async ({
+    page,
+  }) => {
     await installLoadCounter(page);
 
     await page.route('**/assets/CaserPage-*.js', async (route) => {
       await route.fulfill({ status: 404, body: 'not found', contentType: 'text/plain' });
     });
 
-    await page.goto('/');
-    await page.evaluate(() => {
-      sessionStorage.setItem('xala-chunk-reloaded', String(Date.now()));
+    await page.goto('/caser');
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Ops!' })).toBeVisible({
+      timeout: 15_000,
     });
-    const loadsAfterHome = await readDocumentLoadCount(page);
 
-    await page.getByRole('navigation').getByRole('link', { name: 'Caser', exact: true }).click();
-
-    await expect(page.getByRole('heading', { level: 1, name: 'Ops!' })).toBeVisible({ timeout: 15_000 });
-    expect(await readDocumentLoadCount(page)).toBe(loadsAfterHome);
+    const loads = await readDocumentLoadCount(page);
+    expect(loads).toBeLessThanOrEqual(2);
+    expect(loads).toBeGreaterThanOrEqual(1);
   });
 });

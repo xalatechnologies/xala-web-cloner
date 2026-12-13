@@ -1,5 +1,5 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
-import { tryReloadForStaleChunk } from './chunk-reload';
+import { isReloadInFlight, tryReloadForStaleChunk } from './chunk-reload';
 
 /**
  * `React.lazy` for a route chunk, with the stale-deploy case handled.
@@ -21,7 +21,7 @@ export function lazyRoute<T extends ComponentType<any>>(
 ): LazyExoticComponent<T> {
   return lazy(() =>
     load().catch((error: unknown) => {
-      if (tryReloadForStaleChunk(error)) {
+      if (tryReloadForStaleChunk(error) || isReloadInFlight()) {
         // The document is on its way out. Resolving would flash a route into a
         // dying tree; rejecting would hit the error boundary. Hold Suspense.
         return new Promise<{ default: T }>(() => {});

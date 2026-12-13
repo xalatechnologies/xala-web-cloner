@@ -115,7 +115,7 @@ test.describe('XWEB-228 contrast regressions (pixel-sampled)', () => {
 
     await page.goto('/caser', { waitUntil: 'networkidle' });
     await expectHtmlTheme(page, 'dark');
-    const badge = page.locator('span').filter({ hasText: /komplett case/i }).first();
+    const badge = page.getByText(/komplett case/i).first();
     await expect(badge).toBeVisible();
     expect(await paintedTextContrast(page, badge)).toBeGreaterThanOrEqual(4.5);
   });

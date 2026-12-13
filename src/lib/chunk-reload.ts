@@ -10,8 +10,11 @@
 
 export const CHUNK_RELOAD_KEY = 'xala-chunk-reloaded';
 
-/** Allow another hard reload after this long, or after noteStableAppLoad(). */
+/** Allow another hard reload after this long, or after a stable session (see below). */
 export const CHUNK_RELOAD_WINDOW_MS = 60_000;
+
+/** Only clear the reload guard after this long without a chunk error following load. */
+export const CHUNK_STABLE_LOAD_MS = 10_000;
 
 /** Engine wording for failed code-split / module loads (not generic SyntaxErrors). */
 const CHUNK_ERROR_PHRASES = [
@@ -44,6 +47,29 @@ export function clearChunkReloadFlag(): void {
   }
 }
 
+let reloadInFlight = false;
+let stableClearTimer: ReturnType<typeof setTimeout> | null = null;
+let chunkErrorSinceLastLoad = false;
+
+/** Vitest only — jsdom does not unload after a mocked location.reload(). */
+export function resetChunkReloadStateForTests(): void {
+  reloadInFlight = false;
+  chunkErrorSinceLastLoad = false;
+  if (stableClearTimer != null) {
+    clearTimeout(stableClearTimer);
+    stableClearTimer = null;
+  }
+}
+
+/** Simulate a fresh document while keeping the sessionStorage reload guard. */
+export function clearReloadInFlightForTests(): void {
+  reloadInFlight = false;
+}
+
+export function isReloadInFlight(): boolean {
+  return reloadInFlight;
+}
+
 function readReloadTimestamp(): number | null {
   try {
     const raw = window.sessionStorage.getItem(CHUNK_RELOAD_KEY);
@@ -67,9 +93,12 @@ export function isWithinChunkReloadWindow(): boolean {
   return Date.now() - ts < CHUNK_RELOAD_WINDOW_MS;
 }
 
-/** After a full navigation succeeds, allow the next deploy to trigger one more reload. */
-export function noteStableAppLoad(): void {
-  clearChunkReloadFlag();
+function markChunkErrorSinceLoad(): void {
+  chunkErrorSinceLastLoad = true;
+  if (stableClearTimer != null) {
+    clearTimeout(stableClearTimer);
+    stableClearTimer = null;
+  }
 }
 
 /** Whether we may still attempt a one-time hard reload for a stale chunk. */
@@ -86,28 +115,52 @@ function markChunkReloaded(): void {
 }
 
 /**
+ * Schedule clearing the reload guard only if no chunk error happens within
+ * CHUNK_STABLE_LOAD_MS after this full document load.
+ */
+export function noteStableAppLoad(): void {
+  if (typeof window === 'undefined') return;
+  if (stableClearTimer != null) clearTimeout(stableClearTimer);
+  chunkErrorSinceLastLoad = false;
+  stableClearTimer = setTimeout(() => {
+    stableClearTimer = null;
+    if (!chunkErrorSinceLastLoad) clearChunkReloadFlag();
+  }, CHUNK_STABLE_LOAD_MS);
+}
+
+/** Test hook: flush the stable-load timer without waiting. */
+export function flushStableLoadClearForTests(): void {
+  if (stableClearTimer != null) {
+    clearTimeout(stableClearTimer);
+    stableClearTimer = null;
+  }
+  if (!chunkErrorSinceLastLoad) clearChunkReloadFlag();
+}
+
+/**
  * Hard-reload once per tab when a chunk from a superseded deploy fails to load.
  * Returns true when a reload was started (callers should not surface the error).
  */
 export function tryReloadForStaleChunk(error?: unknown): boolean {
   if (typeof window === 'undefined') return false;
+  if (error != null && isChunkLoadError(error)) {
+    markChunkErrorSinceLoad();
+  }
   if (error != null && !isChunkLoadError(error)) return false;
   if (!canAttemptChunkReload()) return false;
   markChunkReloaded();
+  reloadInFlight = true;
   window.location.reload();
   return true;
 }
 
 type VitePreloadErrorEvent = Event & {
   payload?: unknown;
-  preventDefault(): void;
 };
 
-/** Vite: only swallow the preload when we actually reload (preventDefault resolves import as undefined). */
+/** Vite preload failure — reload if allowed; never call preventDefault (that resolves undefined and flashes Ops). */
 export function handleVitePreloadError(event: VitePreloadErrorEvent): void {
-  if (tryReloadForStaleChunk(event.payload)) {
-    event.preventDefault();
-  }
+  tryReloadForStaleChunk(event.payload);
 }
 
 /** Vite emits this when a module preload fails (same stale-chunk class of bug). */

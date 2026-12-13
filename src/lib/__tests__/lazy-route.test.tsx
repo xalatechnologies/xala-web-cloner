@@ -3,7 +3,11 @@ import { resolve } from 'node:path';
 import { Component, Suspense, type ReactNode } from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { clearChunkReloadFlag } from '../chunk-reload';
+import {
+  clearChunkReloadFlag,
+  clearReloadInFlightForTests,
+  resetChunkReloadStateForTests,
+} from '../chunk-reload';
 import { lazyRoute } from '../lazy-route';
 
 /**
@@ -21,6 +25,7 @@ const reload = vi.fn();
 
 beforeEach(() => {
   clearChunkReloadFlag();
+  resetChunkReloadStateForTests();
   reload.mockClear();
   Object.defineProperty(window, 'location', {
     configurable: true,
@@ -30,6 +35,7 @@ beforeEach(() => {
 
 afterEach(() => {
   clearChunkReloadFlag();
+  resetChunkReloadStateForTests();
 });
 
 /** What a 404 on a chunk actually throws in the browser. */
@@ -95,6 +101,7 @@ describe('lazyRoute', () => {
     );
     await waitFor(() => expect(reload).toHaveBeenCalledTimes(1));
     unmount();
+    clearReloadInFlightForTests();
 
     // Same session, chunk still missing: the flag is armed, so the rejection is
     // allowed through to an error boundary instead of reloading again.
