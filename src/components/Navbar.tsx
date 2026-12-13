@@ -4,7 +4,7 @@ import { Menu, X, Moon, Sun, ArrowRight, Search } from 'lucide-react';
 import { useMenuItems } from '@/hooks/use-menu-items';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
-import { localeFromPath } from '@/lib/locale-path';
+import { localeFromPath, stripLocale } from '@/lib/locale-path';
 import { useTheme } from 'next-themes';
 
 /** Two-digit index, so the drawer reads like a parts list rather than a list. */
@@ -31,6 +31,9 @@ const Navbar = () => {
   // Norwegian search hands off to /blogg (articles and pages); English has its
   // own results page, /en/search, since the articles are Norwegian-only.
   const isEnglish = localeFromPath(location.pathname) === 'en';
+  // The results page has its own search field; a second one in the header
+  // would be two boxes doing the same job.
+  const onSearchPage = stripLocale(location.pathname) === '/search';
   const navigate = useNavigate();
   const { data: menuItems } = useMenuItems();
 
@@ -161,7 +164,7 @@ const Navbar = () => {
 
             {/* Right: search + controls + CTA */}
             <div className="flex items-center gap-2">
-              {searchForm('nav-sok', 'relative hidden md:block w-44 lg:w-52', isEnglish ? 'Search the site in the navigation' : SEARCH_LABEL, isEnglish ? 'Search the site' : SEARCH_PLACEHOLDER)}
+              {!onSearchPage && searchForm('nav-sok', 'relative hidden md:block w-44 lg:w-52', isEnglish ? 'Search the site in the navigation' : SEARCH_LABEL, isEnglish ? 'Search the site' : SEARCH_PLACEHOLDER)}
 
               <LanguageSwitcher />
 
@@ -224,7 +227,7 @@ const Navbar = () => {
                 Xala Technologies
               </p>
 
-              {searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', isEnglish ? 'Search the site in the menu' : DRAWER_SEARCH_LABEL)}
+              {!onSearchPage && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', isEnglish ? 'Search the site in the menu' : DRAWER_SEARCH_LABEL)}
 
               {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item, index) => (
                 <Link
