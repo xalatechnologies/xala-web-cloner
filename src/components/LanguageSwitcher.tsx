@@ -46,7 +46,7 @@ const LanguageSwitcher = ({ className = '' }: { className?: string }) => {
             hrefLang={locale === 'no' ? 'nb' : 'en'}
             aria-label={name}
             aria-current={active ? 'true' : undefined}
-            className={`relative inline-flex h-7 min-w-10 items-center justify-center rounded-full px-3 text-[11px] font-semibold uppercase leading-none tracking-[0.12em] transition-colors after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+            className={`relative inline-flex h-7 min-w-10 items-center justify-center rounded-full px-3 text-[11px] font-semibold uppercase leading-none tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               active
                 ? 'bg-primary text-primary-foreground shadow-sm'
                 : 'text-muted-foreground hover:bg-accent hover:text-foreground'

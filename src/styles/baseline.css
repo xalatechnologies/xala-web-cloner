@@ -55,6 +55,24 @@
   input:where([type="button"], [type="submit"], [type="reset"], [type="search"], [type="email"], [type="text"], [type="tel"], [type="url"], [type="password"]):not([data-compact]) {
     min-height: var(--vl-control-comfortable);
   }
+
+  /* Standalone chrome links (nav bar, footer, drawers): comfortable width
+     and height. Running copy inside prose is excluded below. */
+  nav a:not([data-compact]),
+  footer a:not([data-compact]) {
+    min-height: var(--vl-control-comfortable);
+    min-width: var(--vl-control-comfortable);
+  }
+
+  nav[aria-label="Language"] a:not([data-compact]) {
+    height: var(--vl-control-comfortable);
+    padding-inline: 0;
+  }
+
+  :where(.prose, [data-prose]) :where(p, li, td, th, blockquote, figcaption) a:not([data-compact]) {
+    min-height: 0;
+    min-width: 0;
+  }
 }
 
 /* ── Text resilience ──────────────────────────────────────────────────
