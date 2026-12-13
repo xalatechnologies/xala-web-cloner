@@ -1,0 +1,146 @@
+/**
+ * Product visual language: the global baseline.
+ *
+ * Site-wide behaviour the standard asks of every surface, written once so no
+ * page has to remember it. Imported by index.css; nothing here is scoped to the
+ * portal or DigiList apps.
+ *
+ * Sections follow docs/visual-language.md: focus (§6, §11), motion (§7),
+ * touch targets (§11), text resilience (§5, §11), forced colours (§6),
+ * print (§9.14).
+ */
+
+/* ── Focus ────────────────────────────────────────────────────────────
+   One visible indicator for keyboard focus, everywhere. Pointer clicks do
+   not show it. A solid outline, not a glow: a translucent halo is not a
+   reliable 3:1 indicator on every surface. The inner ring keeps it visible
+   on selected, inverse and filled controls. */
+:focus-visible {
+  outline: var(--vl-focus-width) solid var(--vl-focus-color);
+  outline-offset: var(--vl-focus-offset);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* An in-page anchor must not land behind the fixed header. */
+:target {
+  scroll-margin-top: calc(var(--vl-space-8) + var(--vl-space-3));
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────
+   Reduced motion removes movement, keeps instant state feedback. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Touch targets ────────────────────────────────────────────────────
+   Frequent controls get ≈44px on touch screens (the standard's comfortable
+   size); WCAG's 24px floor is met everywhere. Text links in running copy are
+   excluded: they are inline targets with their own exception. Opt a dense
+   control out with data-compact. */
+@media (pointer: coarse) {
+  button:not([data-compact]),
+  [role="button"]:not([data-compact]),
+  select:not([data-compact]),
+  summary:not([data-compact]),
+  input:where([type="button"], [type="submit"], [type="reset"], [type="search"], [type="email"], [type="text"], [type="tel"], [type="url"], [type="password"]):not([data-compact]) {
+    min-height: var(--vl-control-comfortable);
+  }
+}
+
+/* ── Text resilience ──────────────────────────────────────────────────
+   Long identifiers, URLs and translated strings wrap instead of overflowing,
+   and the layout survives 200% text, 400% zoom and text-spacing overrides. */
+body {
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img,
+video,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+/* ── Forced colours ───────────────────────────────────────────────────
+   Let the user's palette win. Keep boundaries, selection and focus visible
+   with system colours rather than overriding them. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+
+  [aria-selected="true"],
+  [aria-current]:not([aria-current="false"]),
+  [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* ── Print ────────────────────────────────────────────────────────────
+   Meaning must survive without background colours or the dark theme: print
+   re-points the reference tokens to a light, high-contrast set. */
+@media print {
+  :root,
+  :root.dark {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 25%;
+    --border: 0 0% 70%;
+    --border-strong: 0 0% 40%;
+    --elevated: 0 0% 100%;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  nav,
+  footer,
+  [data-print-hidden] {
+    display: none !important;
+  }
+
+  a[href^="http"]:not([href*="xala.no"])::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+
+  h1,
+  h2,
+  h3,
+  table,
+  figure {
+    break-inside: avoid;
+  }
+}
