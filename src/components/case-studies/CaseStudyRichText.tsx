@@ -19,7 +19,7 @@ function InlineLinks({ text }: { text: string }) {
       nodes.push(label);
     } else if (href.startsWith('/') || href.startsWith('#')) {
       nodes.push(
-        <Link key={key} to={href} className="underline underline-offset-4 hover:text-primary">
+        <Link key={key} to={href} className="font-medium text-primary underline underline-offset-4 hover:text-primary/90">
           {label}
         </Link>
       );
@@ -30,14 +30,14 @@ function InlineLinks({ text }: { text: string }) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline underline-offset-4 hover:text-primary"
+          className="font-medium text-primary underline underline-offset-4 hover:text-primary/90"
         >
           {label}
         </a>
       );
     } else {
       nodes.push(
-        <a key={key} href={href} className="underline underline-offset-4 hover:text-primary">
+        <a key={key} href={href} className="font-medium text-primary underline underline-offset-4 hover:text-primary/90">
           {label}
         </a>
       );

@@ -31,7 +31,7 @@ const LegalLayout = ({ title, lastUpdated, children }: LegalLayoutProps) => {
         </div>
 
         {/* Content */}
-        <div className="prose prose-lg max-w-none">
+        <div className="prose prose-lg max-w-none dark:prose-invert prose-a:text-primary prose-a:font-medium prose-a:no-underline hover:prose-a:underline">
           <div className="space-y-12 md:space-y-16">
             {children}
           </div>
