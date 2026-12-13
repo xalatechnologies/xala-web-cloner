@@ -7,14 +7,17 @@ interface ExpandableGridProps {
   items: React.ReactNode[];
   initialRows?: number;
   cols?: number;
+  /** Columns from the xl breakpoint (4 or unset). Unset keeps `cols`. */
+  xlCols?: 4;
 }
 
-const ExpandableGrid = ({ items, initialRows = 1, cols = 3 }: ExpandableGridProps) => {
+const ExpandableGrid = ({ items, initialRows = 1, cols = 3, xlCols }: ExpandableGridProps) => {
   const { t } = useTranslation();
   const itemsPerRow = {
     sm: 1,  // Mobile: 1 item per row
     md: 2,  // Tablet: 2 items per row
     lg: cols,  // Desktop: 3 items per row
+    xl: xlCols ?? cols,
   };
 
   const maxItemsPerRow = Math.max(...Object.values(itemsPerRow));
@@ -28,7 +31,7 @@ const ExpandableGrid = ({ items, initialRows = 1, cols = 3 }: ExpandableGridProp
 
   return (
     <div className="space-y-10">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 ${xlCols === 4 ? 'xl:grid-cols-4' : ''}`}>
         {visibleItems.map((item, index) => (
           <div key={index} className="w-full">
             {item}

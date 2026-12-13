@@ -14,16 +14,16 @@ describe('static route visible H1 vs document title', () => {
     // hydrate then swapped it for the page heading.
     const seoTitle = getPageSEO('services', 'no').title;
 
-    expect(SERVICES_PAGE_HEADING).toBe('Saksbehandlingssystem og fagsystem som skal stå i mange år');
+    expect(SERVICES_PAGE_HEADING).toBe('Vi bygger, kobler og forvalter systemer som skal stå i mange år');
     expect(no.servicesPage.title).toBe(SERVICES_PAGE_HEADING);
-    expect(seoTitle).toBe('Saksbehandlingssystem og fagsystem | Xala');
+    expect(seoTitle).toBe('Systemutvikling, integrasjon og drift | Xala');
     expect(staticRouteVisibleHeading('/tjenester', seoTitle)).toBe(SERVICES_PAGE_HEADING);
     expect(staticRouteVisibleHeading('/tjenester', seoTitle)).not.toBe(seoTitle.split(' | ')[0]);
   });
 
   it('leaves /produkter and /priser on the title prefix, which already matches', () => {
     expect(staticRouteVisibleHeading('/produkter', getPageSEO('products', 'no').title)).toBe(
-      'Seks produkter for kommune og næringsliv',
+      'Ni produkter for kommune og næringsliv',
     );
     expect(staticRouteVisibleHeading('/priser', getPageSEO('pricing', 'no').title)).toBe(
       'Hva koster et saksbehandlingssystem?',

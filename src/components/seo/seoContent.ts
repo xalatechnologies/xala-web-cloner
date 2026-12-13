@@ -52,18 +52,18 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
         'systemutvikling, skreddersydd programvare, AI-utvikling, skyløsninger, systemintegrasjon, cybersikkerhet, Asker, Norge, offentlig sektor'
     },
     services: {
-      title: 'Saksbehandlingssystem og fagsystem | Xala',
+      title: 'Systemutvikling, integrasjon og drift | Xala',
       description:
-        'Vi bygger saksbehandlingssystem og fagsystem, pluss integrasjon og modernisering, for offentlig sektor.',
+        'Saksbehandling, SaaS-utvikling, integrasjon, modernisering, automatisering og drift. For offentlig sektor og næringsliv.',
       keywords:
         'saksbehandlingssystem, tilskuddsportal, bevillingsportal, integrasjon Altinn, Maskinporten, modernisering fagsystem, automatisering saksbehandling, systemutvikling offentlig sektor'
     },
     products: {
-      title: 'Seks produkter for kommune og næringsliv | Xala',
+      title: 'Ni produkter for kommune og næringsliv | Xala',
       description:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist og Digiskjema. Produkter fra Xala.',
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain og Digiskjema. Produkter fra Xala.',
       keywords:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Digiskjema'
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain, Digiskjema'
     },
     cases: {
       title: 'Kundecaser fra offentlig sektor | Xala',
@@ -119,13 +119,13 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
       title: 'Om oss: systemutviklere for offentlig sektor | Xala',
       description:
         'Xala Technologies AS er et systemutviklingshus i Asker. Møt teamet, og les om hvorfor kunder i offentlig sektor velger oss.',
-      keywords: 'om Xala Technologies, systemutviklingshus, team, teknologieksperter, Asker, Nesbru, Norge'
+      keywords: 'om Xala Technologies, systemutviklingshus, team, teknologieksperter, Asker, Billingstad, Norge'
     },
     contact: {
       title: 'Kontakt Xala Technologies',
       description:
         'Ta kontakt med Xala Technologies AS i Asker. Fortell oss om prosjektet, så svarer vi med hvordan vi kan hjelpe.',
-      keywords: 'kontakt, teknologikonsultasjon, IT-rådgivning, tilbud, Asker, Nesbru, Norge'
+      keywords: 'kontakt, teknologikonsultasjon, IT-rådgivning, tilbud, Asker, Billingstad, Norge'
     },
     bookDemo: {
       title: 'Book en demo | Xala Technologies',
@@ -186,16 +186,16 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
     services: {
       title: 'Services | Xala Technologies',
       description:
-        'Case management platforms, SaaS development, system integration and modernisation. We build grant portals, licensing portals and integrations with Altinn and ID-porten.',
+        'Case management, SaaS development, system integration, modernisation, automation and operations. For the public sector and business.',
       keywords:
         'case management system, grant portal, licensing portal, Altinn integration, Maskinporten, legacy modernisation, caseworking automation, public sector software Norway'
     },
     products: {
-      title: 'Six products for municipalities and business | Xala',
+      title: 'Nine products for municipalities and business | Xala',
       description:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist and Digiskjema. Built by Xala.',
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain and Digiskjema. Built by Xala.',
       keywords:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Digiskjema'
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain, Digiskjema'
     },
     cases: {
       title: 'Case Studies | Xala Technologies',
@@ -250,13 +250,13 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
       title: 'About Us | Xala Technologies',
       description:
         'Xala Technologies AS is a software house in Asker, Norway. Meet the team and read why public sector clients choose us.',
-      keywords: 'about Xala Technologies, software house, team, technology experts, Asker, Nesbru, Norway'
+      keywords: 'about Xala Technologies, software house, team, technology experts, Asker, Billingstad, Norway'
     },
     contact: {
       title: 'Contact | Xala Technologies',
       description:
         'Get in touch with Xala Technologies AS in Asker, Norway. Tell us about your project and we will reply with how we can help.',
-      keywords: 'contact, technology consultation, IT consulting, request a quote, Asker, Nesbru, Norway'
+      keywords: 'contact, technology consultation, IT consulting, request a quote, Asker, Billingstad, Norway'
     },
     bookDemo: {
       title: 'Book a demo | Xala Technologies',
@@ -322,7 +322,7 @@ const seoContent: Record<Language, Record<PageId, SEOContent>> = {
       description:
         'Bevillingsportal وTilskuddsportal وRedusert foreldrebetaling وArkitekturprinsipper وDigilist وDigiskjema. من زالا.',
       keywords:
-        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Digiskjema'
+        'Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain, Digiskjema'
     },
     cases: {
       title: 'دراسات حالة | زالا تكنولوجيز',

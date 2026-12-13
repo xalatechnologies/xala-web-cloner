@@ -1,0 +1,173 @@
+/**
+ * Product visual language: semantic tokens.
+ *
+ * Site-wide. Not tied to the portal/DigiList apps: every page, the marketing
+ * site and the product pages alike, reads the same layer.
+ *
+ * Layering (docs/visual-language.md, section 3):
+ *   reference  → the raw palette in index.css (--background, --primary, …)
+ *   semantic   → this file: purpose-named tokens that alias the reference layer
+ *   component  → local roles a shared component needs on top of these
+ *
+ * Every colour here aliases a reference token, so the dark theme, the print
+ * overrides and any future theme come through without a second definition.
+ * Screens and components should consume these names (or the Tailwind utilities
+ * mapped to them), not raw palette values.
+ */
+:root {
+  /* ── Surfaces ──────────────────────────────────────────────────────── */
+  --vl-surface-canvas: hsl(var(--background));
+  --vl-surface-base: hsl(var(--card));
+  --vl-surface-raised: hsl(var(--elevated));
+  --vl-surface-inset: hsl(var(--muted));
+  --vl-surface-overlay: hsl(var(--popover));
+
+  /* ── Text ──────────────────────────────────────────────────────────── */
+  --vl-text-primary: hsl(var(--foreground));
+  --vl-text-secondary: hsl(var(--muted-foreground));
+  --vl-text-disabled: hsl(var(--muted-foreground) / 0.6);
+  --vl-text-inverse: hsl(var(--primary-foreground));
+  --vl-text-link: hsl(var(--primary));
+
+  /* ── Borders ───────────────────────────────────────────────────────── */
+  --vl-border-subtle: hsl(var(--border));
+  --vl-border-control: hsl(var(--input));
+  --vl-border-strong: hsl(var(--border-strong));
+  --vl-border-invalid: hsl(var(--destructive));
+
+  /* ── Actions ───────────────────────────────────────────────────────── */
+  --vl-action-primary-bg: hsl(var(--primary));
+  --vl-action-primary-fg: hsl(var(--primary-foreground));
+  --vl-action-primary-hover: hsl(var(--primary) / 0.9);
+  --vl-action-secondary-bg: hsl(var(--secondary));
+  --vl-action-secondary-fg: hsl(var(--secondary-foreground));
+  --vl-action-destructive-bg: hsl(var(--destructive));
+  --vl-action-destructive-fg: hsl(var(--destructive-foreground));
+
+  /* ── Selection (distinct from hover, focus and current location) ──── */
+  --vl-selection-bg: hsl(var(--primary) / 0.14);
+  --vl-selection-text: hsl(var(--foreground));
+  --vl-selection-border: hsl(var(--primary));
+  --vl-selection-indicator: hsl(var(--primary));
+
+  /* ── Status. Always pair with a word, icon or shape: colour alone is
+        never the message. Tints stay light enough that the status colour
+        still reads as text on them (checked in visual-language.test.ts). ── */
+  --vl-status-success-fg: hsl(var(--success));
+  --vl-status-success-bg: hsl(var(--success) / 0.07);
+  --vl-status-success-border: hsl(var(--success) / 0.4);
+  --vl-status-warning-fg: hsl(var(--warning-foreground));
+  --vl-status-warning-bg: hsl(var(--warning) / 0.14);
+  --vl-status-warning-border: hsl(var(--warning) / 0.45);
+  --vl-status-danger-fg: hsl(var(--destructive));
+  --vl-status-danger-bg: hsl(var(--destructive) / 0.07);
+  --vl-status-danger-border: hsl(var(--destructive) / 0.4);
+  --vl-status-info-fg: hsl(var(--info));
+  --vl-status-info-bg: hsl(var(--info) / 0.07);
+  --vl-status-info-border: hsl(var(--info) / 0.4);
+  --vl-status-neutral-fg: hsl(var(--muted-foreground));
+  --vl-status-neutral-bg: hsl(var(--muted));
+  --vl-status-neutral-border: hsl(var(--border));
+
+  /* ── Focus. One indicator for the whole site; see baseline.css. ────── */
+  --vl-focus-color: hsl(var(--ring));
+  --vl-focus-inner: hsl(var(--background));
+  --vl-focus-width: 3px;
+  --vl-focus-offset: 2px;
+
+  /* ── Type roles (sizes come from the existing scale in index.css) ──── */
+  --vl-type-caption: var(--ds-paragraph-xs);
+  --vl-type-label: var(--ds-paragraph-sm);
+  --vl-type-body: var(--ds-paragraph-md);
+  --vl-type-lead: var(--ds-paragraph-lg);
+  --vl-type-heading: var(--ds-heading-md);
+  --vl-type-title: var(--ds-heading-lg);
+  --vl-type-display: var(--ds-heading-2xl);
+  --vl-leading-heading: var(--ds-line-height-heading);
+  --vl-leading-body: var(--ds-line-height-paragraph);
+  --vl-font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── Geometry. Starter values from the standard, validated against
+        the existing site: 4-based spacing, five radii. ──────────────── */
+  --vl-space-1: 0.25rem;
+  --vl-space-2: 0.5rem;
+  --vl-space-3: 0.75rem;
+  --vl-space-4: 1rem;
+  --vl-space-5: 1.5rem;
+  --vl-space-6: 2rem;
+  --vl-space-7: 3rem;
+  --vl-space-8: 4rem;
+  --vl-radius-xs: 0.25rem;
+  --vl-radius-sm: 0.5rem;
+  --vl-radius-md: 0.75rem;
+  --vl-radius-lg: 1rem;
+  --vl-radius-xl: 1.5rem;
+  --vl-radius-pill: 9999px;
+  --vl-border-width: 1px;
+  --vl-border-width-strong: 2px;
+  --vl-control-comfortable: 2.75rem; /* 44px: frequent touch targets */
+  --vl-control-compact: 2rem;        /* 32px: dense desktop only; still ≥ 24px */
+  --vl-icon-sm: 1rem;
+  --vl-icon-md: 1.25rem;
+  --vl-icon-lg: 1.5rem;
+
+  /* ── Layout ────────────────────────────────────────────────────────── */
+  --vl-layout-reading: 68ch;
+  --vl-layout-content: 80rem;
+  --vl-layout-rail: 16rem;
+  --vl-layout-gutter: 1rem;
+
+  /* ── Depth: a small ladder, from the existing shadow tokens ────────── */
+  --vl-elevation-control: var(--shadow-sm);
+  --vl-elevation-card: var(--shadow-md);
+  --vl-elevation-overlay: var(--shadow-lg);
+  --vl-elevation-modal: var(--shadow-lg);
+
+  /* ── Motion. Short feedback, slightly longer panels; zeroed under
+        prefers-reduced-motion (baseline.css). ─────────────────────────── */
+  --vl-motion-duration-short: 140ms;
+  --vl-motion-duration-panel: 220ms;
+  --vl-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+  --vl-motion-distance: 0.25rem;
+
+  /* ── Layers. Matches what the site already uses (z-10/20/40/50), so
+        naming them changes nothing and stops the next 9999. ───────────── */
+  --vl-layer-base: 0;
+  --vl-layer-raised: 10;
+  --vl-layer-sticky: 20;
+  --vl-layer-popover: 40;
+  --vl-layer-modal: 50;
+  --vl-layer-notification: 60;
+
+  /* ── Data. Series use the bronze-to-brass ramp and must also differ by
+        label, marker or pattern, never by colour alone. ──────────────── */
+  --vl-data-categorical-1: hsl(var(--chart-1));
+  --vl-data-categorical-2: hsl(var(--chart-2));
+  --vl-data-categorical-3: hsl(var(--chart-3));
+  --vl-data-categorical-4: hsl(var(--chart-4));
+  --vl-data-categorical-5: hsl(var(--chart-5));
+  --vl-data-sequential-low: hsl(var(--primary) / 0.15);
+  --vl-data-sequential-mid: hsl(var(--primary) / 0.55);
+  --vl-data-sequential-high: hsl(var(--primary));
+  --vl-data-missing: hsl(var(--muted-foreground) / 0.35);
+}
+
+/* Warning is a bright fill in both themes. As text it must be the dark
+   brown on a light page and the bright yellow on a dark one. */
+.dark {
+  --vl-status-warning-fg: hsl(var(--warning));
+}
+
+@media (min-width: 768px) {
+  :root {
+    --vl-layout-gutter: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vl-motion-duration-short: 0.01ms;
+    --vl-motion-duration-panel: 0.01ms;
+    --vl-motion-distance: 0;
+  }
+}

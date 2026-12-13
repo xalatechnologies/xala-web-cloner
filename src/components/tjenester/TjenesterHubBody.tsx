@@ -1,10 +1,7 @@
 import { Fragment } from "react";
 import { HubRichInline } from "@/components/tjenester/HubRichInline";
-import {
-  TJENESTER_HUB_LEAD,
-  TJENESTER_HUB_SECTIONS,
-  type HubDefinitionItem,
-} from "@/data/tjenester-hub-content";
+import { useLocale } from "@/lib/localized-router";
+import { tjenesterHub, type HubDefinitionItem } from "@/data/tjenester-hub-content";
 
 function HubParagraph({ text }: { text: string }) {
   return (
@@ -33,11 +30,10 @@ function HubDefinitionList({ items }: { items: HubDefinitionItem[] }) {
 
 /** Shared /tjenester hub prose — same copy the static prerender writes. */
 export default function TjenesterHubBody() {
+  const { sections } = tjenesterHub(useLocale());
   return (
     <>
-      <p className="lead">{TJENESTER_HUB_LEAD}</p>
-
-      {TJENESTER_HUB_SECTIONS.map((section) => (
+      {sections.map((section) => (
         <Fragment key={section.heading}>
           <h2>{section.heading}</h2>
           {section.paragraphs?.map((paragraph) => (

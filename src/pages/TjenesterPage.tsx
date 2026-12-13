@@ -1,16 +1,21 @@
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import { ArrowRight } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { PageHeader } from '../components/layouts/PageFrame';
-import TjenesterHubBody from '@/components/tjenester/TjenesterHubBody';
-import { TJENESTER_HUB_CTA, TJENESTER_HUB_NEXT_STEPS } from '@/data/tjenester-hub-content';
+import TjenesterHub, { HubHero } from '@/components/tjenester/TjenesterHub';
+import ServicesOverview from '@/components/tjenester/ServicesOverview';
+import { tjenesterHub, TJENESTER_HUB_NEXT_STEPS } from '@/data/tjenester-hub-content';
+import { useLocale } from '@/lib/localized-router';
 import { SERVICES_PAGE_HEADING } from '@/lib/staticRouteHeading';
 
 export default function TjenesterPage() {
   const { t } = useTranslation();
+  const locale = useLocale();
+  const hub = tjenesterHub(locale);
+  const TJENESTER_HUB_CTA = hub.cta;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -19,6 +24,7 @@ export default function TjenesterPage() {
       <Navbar />
 
       <main id="main" className="flex-1 pt-20">
+        <div className="[&_.section-lead]:[hyphens:manual] [&_.section-lead]:text-pretty">
         <PageHeader
           eyebrow={t('servicesPage.eyebrow', 'Tjenester')}
           title={t('servicesPage.title', SERVICES_PAGE_HEADING)}
@@ -28,11 +34,12 @@ export default function TjenesterPage() {
           )}
         />
 
-        <section className="container mx-auto px-4 py-14 md:py-20">
-          <div className="prose prose-neutral mx-auto max-w-4xl dark:prose-invert">
-            <TjenesterHubBody />
-          </div>
-        </section>
+        <ServicesOverview />
+
+        <HubHero />
+        </div>
+
+        <TjenesterHub />
 
         <section
           aria-labelledby="tjenester-neste"
@@ -45,14 +52,14 @@ export default function TjenesterPage() {
             >
               {TJENESTER_HUB_CTA.title}
             </h2>
-            <p className="mx-auto mt-4 max-w-3xl text-muted-foreground">
-              {TJENESTER_HUB_CTA.descriptionBefore}
-              <Link to={TJENESTER_HUB_CTA.contactPath} className="text-primary underline-offset-4 hover:underline">
-                {TJENESTER_HUB_CTA.contactPath}
-              </Link>
-              .
-            </p>
-            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            <Link
+              to={TJENESTER_HUB_CTA.contactPath}
+              className="mt-8 inline-flex min-h-control items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors duration-short hover:bg-primary/90"
+            >
+              {locale === 'en' ? 'Book a demo' : 'Book en demo'}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <ul className="mt-12 grid gap-4 md:grid-cols-3">
               {TJENESTER_HUB_NEXT_STEPS.map((step) => (
                 <li key={step.to}>
                   <Link

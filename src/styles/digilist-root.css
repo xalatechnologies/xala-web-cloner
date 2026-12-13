@@ -1,14 +1,9 @@
 /**
- * Xala DigiList Root Styles
- * 
- * Canonical CSS reset and accessibility baseline for all DigiList apps.
- * Connected with platform-ui styles via @xala/ds/styles.
- * 
- * Includes:
- * - CSS reset (box-sizing, margins)
- * - WCAG AAA accessibility enhancements
- * - Focus indicators, reduced motion, high contrast support
- * - Screen reader utilities
+ * Xala root styles: CSS reset, base typography, link defaults, utilities.
+ *
+ * Site-wide, not specific to the portal/DigiList apps. The accessibility
+ * baseline (focus, motion, targets, forced colours, print) is baseline.css and
+ * the semantic tokens are visual-language.css; both are imported alongside this.
  */
 
 /* ===================================
@@ -51,55 +46,10 @@ html {
     --ds-color-accent-base-default: hsl(var(--primary));
 }
 
-/* ===================================
-   WCAG AAA ACCESSIBILITY ENHANCEMENTS
-   =================================== */
-
-/* Enhanced focus indicators (WCAG 2.4.7 Level AA)
-   Only show focus ring on keyboard navigation, not mouse clicks */
-*:focus {
-    outline: 2px solid var(--ds-color-focus-outer);
-    outline-offset: 2px;
-}
-
-*:focus:not(:focus-visible) {
-    outline: none;
-}
-
-*:focus-visible {
-    outline: 3px solid var(--ds-color-focus-outer);
-    outline-offset: 2px;
-}
-
-/* Respect reduced motion preferences (WCAG 2.3.3 Level AAA) */
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-/* High contrast mode support (WCAG 1.4.6 Level AAA) */
-@media (prefers-contrast: high) {
-    *:focus-visible {
-        outline-width: 4px;
-        outline-offset: 3px;
-    }
-
-    /* Ensure borders are visible in high contrast mode */
-    button,
-    input,
-    select,
-    textarea,
-    a {
-        border: 2px solid currentColor !important;
-    }
-}
+/* Focus, reduced motion, forced colours, touch targets and print now live in
+   baseline.css, the site-wide layer. They used to be written here for "DigiList
+   apps", with a prefers-contrast block that put a 2px border on every link and
+   button: the opposite of letting a high-contrast user's palette win. */
 
 /* Ensure sufficient contrast for text (WCAG 1.4.6 Level AAA - 7:1 ratio)
    Design tokens should handle this, but enforce minimum standards */

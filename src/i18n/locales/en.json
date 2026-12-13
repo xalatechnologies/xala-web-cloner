@@ -11,7 +11,7 @@
     "services": "Services",
     "servicesDescription": "Complete spectrum of technology services for modern businesses",
     "products": "Products",
-    "productsDescription": "Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist and Digiskjema",
+    "productsDescription": "Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain and Digiskjema",
     "cases": "Cases",
     "casesDescription": "Explore our successful project implementations",
     "workProcessDescription": "Our structured approach from idea to implementation",
@@ -133,7 +133,7 @@
     },
     "products": {
       "title": "Our Core Products",
-      "description": "Six products. Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist and Digiskjema, built from the same parts we use in client projects.",
+      "description": "Nine products. Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain and Digiskjema, built from the same parts we use in client projects.",
       "viewAll": "View all products",
       "available": "Available",
       "beta": "Beta",
@@ -192,7 +192,8 @@
       "eyebrow": "Articles",
       "title": "What we write about",
       "description": "Lessons from our projects, architecture, modernisation and digitalising case handling.",
-      "viewAll": "See all articles"
+      "viewAll": "See all articles",
+      "norwegianOnly": "Our articles are currently written in Norwegian."
     }
   },
   "norchain": {
@@ -257,7 +258,7 @@
       "status": "Live"
     },
     "title": "Our core products",
-    "description": "Six products. Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist and Digiskjema, built from the same parts we use in client projects.",
+    "description": "Nine products. Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain and Digiskjema, built from the same parts we use in client projects.",
     "comingSoon": "Soon",
     "readMore": "Read more"
   },
@@ -266,7 +267,7 @@
     "company": "Company",
     "solutions": "Solutions",
     "productsHeader": "Products",
-    "location": "Nesbru, Norway",
+    "location": "Billingstad, Norway",
     "links": {
       "about": "About Us",
       "team": "Team",
@@ -283,6 +284,7 @@
     }
   },
   "contact": {
+    "eyebrow": "Contact",
     "title": "Contact Us",
     "subtitle": "We would love to hear from you",
     "form": {
@@ -338,6 +340,7 @@
     "formHeading": "Send us a message"
   },
   "bookDemo": {
+    "eyebrow": "Get started",
     "title": "Book a demo",
     "description": "Tell us about your needs and we will show you how Xala Technologies can help."
   },
@@ -691,6 +694,9 @@
     "ctaCases": "See case studies"
   },
   "pricesPage": {
+    "productsTitle": "The products have their own prices",
+    "productsBody": "Event Manager and Rentivu have their own prices and a free trial, at eventmanager.no and rentivu.com. Portals and adaptations are priced after a survey, as described above.",
+    "productsLink": "See the products",
     "eyebrow": "Prices",
     "title": "What does a case management system cost?",
     "description": "There is no fixed price list. The price follows scope: which case types you need, which national components the solution must talk to, and whether you are buying development, operations, or both.",
@@ -804,29 +810,29 @@
   },
   "servicesPage": {
     "eyebrow": "Services",
-    "title": "Systems built to last years",
-    "description": "We build case management systems, portals and integrations for the public sector and private industry, and keep running them after launch.",
+    "title": "We build, connect and run systems made to last for years",
+    "description": "Case management, SaaS development, integration, modernisation, automation and operations. For the public sector and business, delivered and run by one team.",
     "nextTitle": "Where to next",
     "next": {
       "process": {
         "title": "How we work",
-        "blurb": "Five stages, and what each one gives you."
+        "blurb": "Six stages, and what each gives you."
       },
       "cases": {
-        "title": "Case studies",
+        "title": "Client cases",
         "blurb": "What we have delivered to government, health and municipalities."
       },
       "tech": {
         "title": "The technology we build on",
-        "blurb": "The platforms our solutions rest on, and why."
+        "blurb": "The platforms the solutions stand on, and why."
       }
     },
     "deepDiveTitle": "Go deeper"
   },
   "productsPage": {
     "eyebrow": "Products",
-    "title": "Six products for municipalities and business",
-    "description": "Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist and Digiskjema. Built from the same parts we use in client projects, and maintained the same way.",
+    "title": "Nine products for municipalities and business",
+    "description": "Bevillingsportal, Tilskuddsportal, Redusert foreldrebetaling, Arkitekturprinsipper, Digilist, Event Manager, Rentivu, Norchain and Digiskjema. Built from the same parts we use in client projects, and maintained the same way.",
     "ctaTitle": "Does any of this fit?",
     "ctaDescription": "The products adapt. Tell us what you need and we will say whether it is a configuration or a project.",
     "ctaContact": "Contact us",

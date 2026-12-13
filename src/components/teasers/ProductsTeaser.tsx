@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { resolveIcon } from '@/lib/icons';
@@ -54,21 +54,21 @@ export default function ProductsTeaser() {
           </p>
         </div>
 
-        <ul className="mt-12 grid gap-5 md:grid-cols-2">
+        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => {
             const Icon = iconFor(product.icon);
             const comingSoon = product.status === 'coming-soon';
             return (
-              <li key={product.id}>
+              <li key={product.id} className="min-w-0">
                 <Link
                   to={`/produkter/${product.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background md:p-7"
+                  className="group flex h-full min-w-0 flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background md:p-7"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
                     <span className="card-icon group-hover:bg-primary/20">
                       <Icon aria-hidden="true" />
                     </span>
-                    <h3 className="card-heading">
+                    <h3 className="min-w-0 card-heading">
                       {product.title}
                     </h3>
                     {comingSoon && (
@@ -82,12 +82,19 @@ export default function ProductsTeaser() {
                     {product.description}
                   </p>
 
-                  <span className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-sm font-semibold text-primary">
-                    {t('products.readMore', 'Les mer')}
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
+                  <span className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4 text-sm">
+                    <span className="inline-flex items-center gap-2 font-semibold text-primary">
+                      {t('products.readMore', 'Les mer')}
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    {!comingSoon && product.url && (
+                      <span dir="ltr" className="min-w-0 truncate font-medium text-muted-foreground">
+                        {new URL(product.url).hostname.replace(/^www\./, '')}
+                      </span>
+                    )}
                   </span>
                 </Link>
               </li>

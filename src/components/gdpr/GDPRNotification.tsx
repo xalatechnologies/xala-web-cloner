@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Cookie, Shield } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/localized-router';
 import { CONSENT_KEY, setConsent } from './consent';
 
 export function GDPRNotification() {
@@ -47,6 +47,7 @@ export function GDPRNotification() {
 
   return (
     <div
+      data-print-hidden
       className={cn(
         "fixed bottom-0 left-0 right-0 z-50",
         "animate-in slide-in-from-bottom-full duration-500"

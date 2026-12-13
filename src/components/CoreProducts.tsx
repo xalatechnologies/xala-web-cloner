@@ -38,8 +38,9 @@ const CoreProducts = ({ headingLevel = 'h1' }: CoreProductsProps = {}) => {
     return (
       <ProductGrid
         products={products}
-        initialRows={Math.ceil(products.length / 2)}
-        cols={2}
+        initialRows={Math.ceil(products.length / 3)}
+        cols={3}
+        xlCols={4}
       />
     );
   };
@@ -52,11 +53,11 @@ const CoreProducts = ({ headingLevel = 'h1' }: CoreProductsProps = {}) => {
     <section id="core-products" className="py-20 bg-background relative overflow-hidden">
       <div className="container">
         <div className="flex flex-col gap-12">
-          <div className="flex flex-col gap-4 text-center">
+          <div className="flex flex-col gap-4">
             <Heading className="section-heading">
               {sectionTitle}
             </Heading>
-            <p className="text-lg leading-8 text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-lg leading-8 text-muted-foreground max-w-3xl">
               {sectionDescription}
             </p>
           </div>

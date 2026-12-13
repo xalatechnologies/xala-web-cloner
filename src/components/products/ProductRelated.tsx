@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocale } from '@/lib/localized-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
+import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { caserEntries } from '@/data/caser-page-entries';
 import { localizedCardExcerpt } from '@/data/case-studies/localized';
 import { findPost } from '@/lib/blog/posts';
@@ -25,6 +26,7 @@ export default function ProductRelated({
   postSlugs = [],
 }: ProductRelatedProps) {
   const { t, i18n } = useTranslation();
+  const inEnglish = useLocale() === 'en';
   const posts = allPosts();
 
   const cases = caseSlugs
@@ -114,7 +116,10 @@ export default function ProductRelated({
                     className="h-4 w-4 shrink-0 translate-y-0.5 text-primary transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
-                  <span className="underline-offset-4 group-hover:underline">{post.title}</span>
+                  <span lang="nb" data-lang-exempt className="underline-offset-4 group-hover:underline">
+                    {post.title}
+                  </span>
+                  {inEnglish && <InNorwegianLabel />}
                 </Link>
               </li>
             ))}

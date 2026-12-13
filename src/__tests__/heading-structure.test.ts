@@ -1,3 +1,4 @@
+import { declaredRoutes } from '@/test/declaredRoutes';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
@@ -32,7 +33,7 @@ const PAGE_HEADING_OWNER: Record<string, string> = {
   // Like /slik-vi-jobber: the h1 moved to the page, and Services renders an h2
   // under it. Services keeps an h1 default for any page it leads.
   '/tjenester': 'pages/TjenesterPage.tsx',
-  '/tjenester/:slug': 'pages/TjenesteDetaljPage.tsx',
+  '/tjenester/:slug': 'components/tjenester/ServiceDetailHeading.tsx',
   '/produkter': 'pages/ProdukterPage.tsx',
   '/produkter/:slug': 'pages/ProduktDetaljPage.tsx',
   '/caser': 'pages/CaserPage.tsx',
@@ -69,10 +70,8 @@ const H1_PATTERN = /<(motion\.)?h1[\s>]/;
 const PAGE_HEADER_PATTERN = /<PageHeader[\s/>]/;
 const ownsAnH1 = (source: string) => H1_PATTERN.test(source) || PAGE_HEADER_PATTERN.test(source);
 
-function declaredRoutes(): string[] {
-  const app = readFileSync(join(SRC, 'App.tsx'), 'utf8');
-  return [...app.matchAll(/path="([^"]+)"/g)]
-    .map((m) => m[1])
+function routableRoutes(): string[] {
+  return declaredRoutes()
     // /pris, /transparency, /personvern and /use-cases are Navigate aliases
     // and never render their own heading.
     .filter(
@@ -95,7 +94,7 @@ function componentFiles(dir: string): string[] {
 
 describe('heading structure', () => {
   it('names an h1 owner for every declared route', () => {
-    const routes = declaredRoutes();
+    const routes = routableRoutes();
     const missing = routes.filter((r) => !(r in PAGE_HEADING_OWNER));
 
     expect(
