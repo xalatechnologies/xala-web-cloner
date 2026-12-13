@@ -48,7 +48,11 @@ export default function NotFound() {
               >
                 <span className="inline-flex flex-wrap items-baseline justify-center gap-x-2 gap-y-0.5">
                   {t(link.key, link.fallback)}
-                  {isEnglish && isNorwegianBlogHref(link.to) ? <InNorwegianLabel /> : null}
+                  {isEnglish && isNorwegianBlogHref(link.to) ? (
+                    <span className="normal-case tracking-normal">
+                      <InNorwegianLabel />
+                    </span>
+                  ) : null}
                 </span>
               </Link>
             ))}

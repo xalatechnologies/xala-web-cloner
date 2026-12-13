@@ -23,14 +23,17 @@ function InlineLinks({ text }: { text: string }) {
     if (!isAllowedHref(href)) {
       nodes.push(label);
     } else if (href.startsWith('/') || href.startsWith('#')) {
+      const labelled = inEnglish && isNorwegianBlogHref(href);
       nodes.push(
         <Link
           key={key}
           to={href}
-          className="inline-flex flex-wrap items-baseline gap-x-1 underline underline-offset-4 hover:text-primary"
+          className={`underline underline-offset-4 hover:text-primary ${
+            labelled ? 'inline-flex flex-wrap items-baseline gap-x-1' : ''
+          }`}
         >
           {label}
-          {inEnglish && isNorwegianBlogHref(href) ? <InNorwegianLabel /> : null}
+          {labelled ? <InNorwegianLabel /> : null}
         </Link>
       );
     } else if (isExternalHref(href)) {

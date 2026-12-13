@@ -23,10 +23,11 @@ export function HubRichInline({ text }: { text: string }) {
     if (!isAllowedHref(href)) {
       nodes.push(link.label);
     } else if (href.startsWith("/") || href.startsWith("#")) {
+      const labelled = inEnglish && isNorwegianBlogHref(href);
       nodes.push(
-        <Link key={key} to={href} className="inline-flex flex-wrap items-baseline gap-x-1">
+        <Link key={key} to={href} className={labelled ? "inline-flex flex-wrap items-baseline gap-x-1" : undefined}>
           {link.label}
-          {inEnglish && isNorwegianBlogHref(href) ? <InNorwegianLabel /> : null}
+          {labelled ? <InNorwegianLabel /> : null}
         </Link>,
       );
     } else if (isExternalHref(href)) {

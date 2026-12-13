@@ -1,7 +1,10 @@
 /**
  * Shown beside links from English pages into Norwegian-only /blogg content.
- * Matches service and product “related article” links.
+ * The single source of the "(in Norwegian)" string — every English link into
+ * the blog renders it through this component, visible or not.
  */
-export function InNorwegianLabel() {
-  return <span className="text-xs text-muted-foreground">(in Norwegian)</span>;
+const LABEL = '(in Norwegian)';
+
+export function InNorwegianLabel({ visuallyHidden = false }: { visuallyHidden?: boolean } = {}) {
+  return <span className={visuallyHidden ? 'sr-only' : 'text-xs text-muted-foreground'}>{LABEL}</span>;
 }

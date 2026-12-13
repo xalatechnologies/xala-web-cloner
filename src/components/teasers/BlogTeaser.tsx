@@ -89,7 +89,11 @@ export default function BlogTeaser() {
         >
           <span className="inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             {t('teasers.blog.viewAll', 'Se alle fagartikler')}
-            {lang === 'en' ? <InNorwegianLabel /> : null}
+            {lang === 'en' ? (
+              <span className="normal-case tracking-normal">
+                <InNorwegianLabel />
+              </span>
+            ) : null}
           </span>
           <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
         </Link>

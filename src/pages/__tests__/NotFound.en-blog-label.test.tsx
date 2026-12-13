@@ -5,7 +5,18 @@ import NotFound from '../NotFound';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string, fallback?: string) => fallback ?? key,
+    t: (key: string, fallback?: string) => {
+      const en: Record<string, string> = {
+        'teasers.blog.eyebrow': 'Articles',
+        'nav.home': 'Home',
+        'nav.cases': 'Cases',
+        'nav.contact': 'Contact',
+        'error.pageNotFound': 'Page not found',
+        'error.pageNotFoundDescription': 'The page could not be found.',
+        'common.goBack': 'Go back',
+      };
+      return en[key] ?? fallback ?? key;
+    },
     i18n: { language: 'en', changeLanguage: vi.fn() },
   }),
 }));
@@ -22,7 +33,7 @@ describe('NotFound (English)', () => {
       </MemoryRouter>,
     );
 
-    const articles = screen.getByRole('link', { name: /Fagartikler \(in Norwegian\)/i });
+    const articles = screen.getByRole('link', { name: 'Articles (in Norwegian)' });
     expect(articles).toHaveAttribute('href', '/blogg');
   });
 });
