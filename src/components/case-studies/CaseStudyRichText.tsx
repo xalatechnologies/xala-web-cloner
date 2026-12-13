@@ -1,9 +1,14 @@
 import { Fragment, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from '@/lib/localized-router';
+import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { isAllowedHref, isExternalHref } from '@/lib/markdownLinkHref';
+import { isNorwegianBlogHref } from '@/lib/norwegianBlogHref';
 import { parseMarkdownLinks } from '@/lib/markdownLinks';
 
 function InlineLinks({ text }: { text: string }) {
+  const { i18n } = useTranslation();
+  const inEnglish = i18n.language?.toLowerCase().startsWith('en');
   const links = parseMarkdownLinks(text);
   if (!links.length) return <>{text}</>;
 
@@ -18,9 +23,17 @@ function InlineLinks({ text }: { text: string }) {
     if (!isAllowedHref(href)) {
       nodes.push(label);
     } else if (href.startsWith('/') || href.startsWith('#')) {
+      const labelled = inEnglish && isNorwegianBlogHref(href);
       nodes.push(
-        <Link key={key} to={href} className="font-medium text-primary underline underline-offset-4 hover:text-primary/90">
+        <Link
+          key={key}
+          to={href}
+          className={`font-medium text-primary underline underline-offset-4 hover:text-primary/90 ${
+            labelled ? 'inline-flex flex-wrap items-baseline gap-x-1' : ''
+          }`}
+        >
           {label}
+          {labelled ? <InNorwegianLabel /> : null}
         </Link>
       );
     } else if (isExternalHref(href)) {
