@@ -112,7 +112,7 @@ function CaseCard({ entry, index }: { entry: CaserEntry; index: number }) {
 
         {/* Full case badge */}
         {isLinked && (
-          <span className="absolute top-4 right-4 flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/10 border border-primary/30 px-3 py-1.5 rounded-full">
+          <span className="absolute top-4 right-4 flex items-center gap-1.5 text-xs font-bold text-primary bg-card border border-primary/45 px-3 py-1.5 rounded-full">
             <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
             {t('caserPage.fullCase')}
           </span>
