@@ -2,17 +2,13 @@ import { expect, test, devices } from '@playwright/test';
 
 const MOBILE_WIDTHS = [320, 390] as const;
 const HOME_ROUTES = ['/', '/en'] as const;
+const OVERFLOW_ROUTES = ['/', '/en'] as const;
 const MIN_TOUCH = 44;
 const BLOG_POST = '/blogg/automatisering-av-saksbehandling-hva-boer-og-ikke';
 
 const pixel5 = devices['Pixel 5'];
 
-test.use({
-  ...pixel5,
-  viewport: pixel5.viewport,
-  hasTouch: pixel5.hasTouch,
-  isMobile: pixel5.isMobile,
-});
+test.use({ ...pixel5 });
 
 async function expectCoarsePointer(page: import('@playwright/test').Page) {
   const matches = await page.evaluate(() => window.matchMedia('(pointer: coarse)').matches);
@@ -52,33 +48,30 @@ for (const route of HOME_ROUTES) {
   }
 }
 
-test('no horizontal overflow at 1024px tablet width on /', async ({ page }) => {
-  await page.setViewportSize({ width: 1024, height: 768 });
-  await page.goto('/');
-  await expectCoarsePointer(page);
+for (const route of OVERFLOW_ROUTES) {
+  test(`no horizontal overflow at 1024px tablet width on ${route}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto(route);
+    await expectCoarsePointer(page);
 
-  const overflow = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    innerWidth: window.innerWidth,
-  }));
-  expect(overflow.scrollWidth).toBe(overflow.innerWidth);
-});
+    const overflow = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    expect(overflow.scrollWidth).toBe(overflow.innerWidth);
+  });
+}
 
-test('blog TOC and breadcrumb links keep compact heights on coarse', async ({ page }) => {
+test('blog TOC and breadcrumb links keep min-h-11 on coarse', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: pixel5.viewport.height });
   await page.goto(BLOG_POST);
   await expectCoarsePointer(page);
 
   const tocLink = page.locator('nav[aria-label="I denne artikkelen"] a').first();
   await expect(tocLink).toBeVisible();
-  const tocBox = await tocLink.boundingBox();
-  expect(tocBox).not.toBeNull();
-  expect(tocBox!.height).toBeLessThan(MIN_TOUCH);
+  await expectMinTouchBox(tocLink, 'TOC link');
 
   const crumb = page.locator('nav[aria-label="Brødsmuler"] a').first();
   await expect(crumb).toBeVisible();
-  const crumbBox = await crumb.boundingBox();
-  expect(crumbBox).not.toBeNull();
-  expect(crumbBox!.height).toBeLessThanOrEqual(MIN_TOUCH);
-  expect(crumbBox!.width).toBeGreaterThan(MIN_TOUCH);
+  await expectMinTouchBox(crumb, 'breadcrumb link');
 });

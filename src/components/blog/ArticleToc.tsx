@@ -73,7 +73,7 @@ export default function ArticleToc({
                 href={`#${heading.id}`}
                 aria-current={isActive ? 'true' : undefined}
                 onClick={() => selectHeading(heading.id)}
-                className={`-ml-px block border-l-2 py-1.5 pl-4 text-sm leading-snug transition-colors ${
+                className={`-ml-px flex min-h-11 items-center border-l-2 py-1.5 pl-4 text-sm leading-snug transition-colors ${
                   isActive
                     ? 'border-primary font-medium text-foreground'
                     : 'border-transparent text-muted-foreground hover:border-border-strong hover:text-foreground'
