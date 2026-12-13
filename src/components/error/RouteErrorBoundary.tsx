@@ -71,6 +71,3 @@ export default class RouteErrorBoundary extends Component<Props, State> {
     return this.props.children;
   }
 }
-
-/** @deprecated Use CHUNK_RELOAD_KEY from @/lib/chunk-reload */
-export const RELOAD_KEY = CHUNK_RELOAD_KEY;

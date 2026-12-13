@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as chunkReload from '@/lib/chunk-reload';
-import RouteErrorBoundary, { RELOAD_KEY } from '../RouteErrorBoundary';
+import { CHUNK_RELOAD_KEY } from '@/lib/chunk-reload';
+import RouteErrorBoundary from '../RouteErrorBoundary';
 
 /**
  * Guards the containment of a failed route.
@@ -78,11 +79,11 @@ describe('RouteErrorBoundary', () => {
     );
 
     expect(reload).toHaveBeenCalledTimes(1);
-    expect(Number(window.sessionStorage.getItem(RELOAD_KEY))).not.toBeNaN();
+    expect(Number(window.sessionStorage.getItem(CHUNK_RELOAD_KEY))).not.toBeNaN();
   });
 
   it('does not reload a second time, so a chunk that is truly gone cannot loop', () => {
-    window.sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+    window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
 
     render(
       <RouteErrorBoundary>

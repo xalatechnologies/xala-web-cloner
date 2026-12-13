@@ -185,3 +185,10 @@ Fix verify-live false failure for hashtags: frontmatter override
 - isPostTopicHead checks override hashtags for visible tags; article:tag still from keywords
 - Added test for saksbehandlingslosning-sporsmal-til-leverandoren override case
 - Deploy workflow runs verify-live via tsx
+
+Chunk load recovery R3 follow-up (post PR #303)
+
+- Stable-load timer clears session reload flag only after 10s without chunk errors; reloadInFlight keeps lazy route pending during reload
+- Removed vite:preloadError preventDefault; RouteErrorBoundary no longer exports RELOAD_KEY
+- E2e covers plain and text/html 404 bodies, direct /caser permanent 404 with at most two document loads
+- pnpm test 1551 pass; chunk-load-recovery playwright 3/3 on preview
