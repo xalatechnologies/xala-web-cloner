@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from '@/lib/localized-router';
 import { Menu, X, Moon, Sun, ArrowRight, Search } from 'lucide-react';
 import { useMenuItems } from '@/hooks/use-menu-items';
@@ -8,22 +8,33 @@ import { localeFromPath, stripLocale } from '@/lib/locale-path';
 import { isNorwegianBlogHref } from '@/lib/norwegianBlogHref';
 import { InNorwegianLabel } from '@/components/InNorwegianLabel';
 import { useTheme } from 'next-themes';
+import { focusableElementsIn } from '@/lib/focusable';
+import {
+  clearDrawerHeadingFocusPending,
+  consumeDrawerHeadingFocusPending,
+  isSameDrawerDestination,
+  markDrawerHeadingFocusPending,
+  scheduleMainHeadingFocus,
+} from '@/lib/drawer-heading-focus';
+import { useDesktopNavOverflow } from '@/hooks/use-desktop-nav-overflow';
+import { NavMoreMenu, type NavMoreMenuItem } from '@/components/nav/NavMoreMenu';
+import { NAV_FOCUS as FOCUS } from '@/components/nav/nav-focus';
 
 /** Two-digit index, so the drawer reads like a parts list rather than a list. */
 const ordinal = (index: number) => String(index + 1).padStart(2, '0');
-
-const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ' +
-  'focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
 // Location, not a second copy of the listing field. On /blogg both stay in
 // the tree from md up; a shared name fails the accessible-name bar.
 const SEARCH_LABEL = 'Søk på nettstedet i navigasjonen';
 const SEARCH_PLACEHOLDER = 'Søk på nettstedet';
 const DRAWER_SEARCH_LABEL = 'Søk på nettstedet i menyen';
+const MOBILE_DRAWER_ID = 'nav-mobile-drawer';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerPanelRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [query, setQuery] = useState('');
@@ -40,6 +51,18 @@ const Navbar = () => {
     (item) => item.href !== '/' && item.href !== '/kontakt'
   );
   const contactItem = (menuItems || []).find((item) => item.href === '/kontakt');
+
+  const overflowLayoutKey = useMemo(
+    () => `${navItems.map((i) => i.href).join(',')}|${scrolled}|${showNavSearch}|${isEnglish}`,
+    [navItems, scrolled, showNavSearch, isEnglish],
+  );
+  const overflowedHrefs = useDesktopNavOverflow(navItems, overflowLayoutKey);
+  const overflowedSet = new Set(overflowedHrefs);
+  const inlineNavItems = navItems.filter((item) => !overflowedSet.has(item.href));
+  const moreNavItems = navItems.filter((item) => overflowedSet.has(item.href));
+
+  const desktopLinkClass = (_href: string) =>
+    `group relative whitespace-nowrap px-1 py-2 lg:px-1.5 min-[1536px]:px-2 xl:px-2.5 min-[1440px]:px-4 min-[1440px]:py-2.5 text-[11px] min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.06em] min-[1536px]:tracking-[0.08em] min-[1440px]:tracking-[0.12em] rounded-md transition-colors duration-200 ${FOCUS}`;
 
   useEffect(() => {
     const onScroll = () => {
@@ -64,7 +87,75 @@ const Navbar = () => {
     return () => { document.body.style.overflow = ''; };
   }, [isOpen]);
 
-  useEffect(() => { setIsOpen(false); }, [location.pathname]);
+  const onDrawerLinkActivate = useCallback(
+    (href: string) => {
+      setIsOpen(false);
+      if (isSameDrawerDestination(href, location.pathname)) {
+        clearDrawerHeadingFocusPending();
+        scheduleMainHeadingFocus(() => menuButtonRef.current?.focus());
+        return;
+      }
+      markDrawerHeadingFocusPending();
+    },
+    [location.pathname],
+  );
+
+  useEffect(() => {
+    setIsMoreOpen(false);
+    setIsOpen(false);
+
+    if (!consumeDrawerHeadingFocusPending()) return;
+
+    scheduleMainHeadingFocus(() => menuButtonRef.current?.focus());
+  }, [location.pathname]);
+
+  const closeMenu = useCallback(() => {
+    setIsOpen(false);
+    requestAnimationFrame(() => menuButtonRef.current?.focus());
+  }, []);
+
+  const toggleMenu = useCallback(() => {
+    setIsOpen((open) => !open);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const panel = drawerPanelRef.current;
+    if (!panel) return;
+
+    const focusables = () => focusableElementsIn(panel);
+
+    const focusFirst = () => {
+      const nodes = focusables();
+      const target = nodes[0] ?? menuButtonRef.current;
+      target?.focus();
+    };
+    focusFirst();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMenu();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const nodes = focusables();
+      if (nodes.length === 0) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, closeMenu]);
 
   // Vector rather than the 6x PNGs: crisp at any size, a fraction of the
   // bytes, and the mark is a single fill so it can carry the palette. One
@@ -80,7 +171,7 @@ const Navbar = () => {
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const needle = query.trim();
-    setIsOpen(false);
+    closeMenu();
     navigate(needle ? `/blogg?q=${encodeURIComponent(needle)}` : '/blogg');
   };
 
@@ -150,9 +241,18 @@ const Navbar = () => {
             never loud. Anchors the bar to the top of the viewport. */}
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
-        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="flex min-w-0 items-center justify-between gap-2 sm:gap-4 lg:gap-6">
-            <Link to="/" className={`flex-shrink-0 group rounded-md ${FOCUS}`} aria-label="Xala Technologies">
+        <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          {/* 1fr / auto / 1fr on lg+ keeps the link row only as wide as its labels,
+              so centred links cannot paint under the logo the way flex-1 justify-center did. */}
+          <div
+            data-nav-grid
+            className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+          >
+            <Link
+              to="/"
+              className={`justify-self-start flex-shrink-0 group rounded-md ${FOCUS}`}
+              aria-label="Xala Technologies"
+            >
               <img
                 src={logoSrc}
                 alt="Xala Technologies"
@@ -163,45 +263,95 @@ const Navbar = () => {
             </Link>
 
             {/* Centre: nav links */}
-            <div className="hidden lg:flex items-center justify-center flex-1 min-w-0">
-              <div className="flex items-center gap-0.5 xl:gap-1">
-                {navItems.map((item) => (
+            <div
+              className="hidden lg:flex items-center justify-self-center min-w-0 max-w-full"
+              data-testid="nav-center-links"
+            >
+              <div className="flex max-w-full items-center gap-0 min-[1536px]:gap-px xl:gap-0.5 2xl:gap-1 min-[1440px]:gap-1">
+                {inlineNavItems.map((item) => (
                   <Link
                     key={item.id}
                     to={item.href}
                     aria-current={isActive(item.href) ? 'page' : undefined}
-                    className={`group relative whitespace-nowrap px-3 xl:px-4 py-2.5 text-[13px] font-semibold uppercase tracking-[0.12em] rounded-md transition-colors duration-200 ${FOCUS} ${
+                    data-nav-desktop-link={item.href}
+                    className={`${desktopLinkClass(item.href)} inline-flex ${
                       isActive(item.href)
                         ? 'text-foreground'
                         : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     {navItemLabel(item.name, item.href, 'desktop')}
-                    {/* Underline draws in from the left on hover; the active
-                        item keeps it. Replaces a border-colour swap that read
-                        the same as every other hover on the page. */}
                     <span
                       aria-hidden
-                      className={`absolute bottom-1 left-3 right-3 xl:left-4 xl:right-4 h-[2px] origin-left bg-primary transition-transform duration-300 ease-out ${
+                      className={`absolute bottom-1 left-1.5 right-1.5 lg:left-2 lg:right-2 min-[1440px]:left-4 min-[1440px]:right-4 h-[2px] origin-left bg-primary transition-transform duration-300 ease-out ${
                         isActive(item.href) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                       }`}
                     />
                   </Link>
                 ))}
+                <NavMoreMenu
+                  isEnglish={isEnglish}
+                  isOpen={isMoreOpen}
+                  onOpen={() => setIsMoreOpen(true)}
+                  onClose={() => setIsMoreOpen(false)}
+                  items={moreNavItems.map(
+                    (item): NavMoreMenuItem => ({
+                      id: item.id,
+                      href: item.href,
+                      name: item.name,
+                      label: navItemLabel(item.name, item.href, 'desktop'),
+                      isActive: isActive(item.href),
+                    }),
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Width probes — same typography as the bar, kept off-screen for layout math */}
+            <div
+              className="pointer-events-none fixed left-[-10000px] top-0 flex opacity-0"
+              aria-hidden
+              data-nav-measure-row
+            >
+              <div className="flex items-center gap-0 min-[1536px]:gap-px xl:gap-0.5 2xl:gap-1 min-[1440px]:gap-1">
+                {navItems.map((item) => (
+                  <span
+                    key={item.id}
+                    data-nav-measure-link={item.href}
+                    className={`${desktopLinkClass(item.href)} inline-flex`}
+                  >
+                    {navItemLabel(item.name, item.href, 'desktop')}
+                  </span>
+                ))}
+                <span
+                  data-nav-measure-mer
+                  className="inline-flex min-h-11 min-w-9 min-[1536px]:min-w-11 items-center justify-center gap-0.5 px-1 min-[1536px]:px-2.5 text-[11px] font-semibold uppercase tracking-[0.08em]"
+                >
+                  <span className="sr-only">{isEnglish ? 'More' : 'Mer'}</span>
+                  <span className="hidden min-[1536px]:inline">{isEnglish ? 'More' : 'Mer'}</span>
+                </span>
               </div>
             </div>
 
             {/* Right: search + controls + CTA */}
-            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-              {showNavSearch && searchForm('nav-sok', 'relative hidden xl:block w-52', SEARCH_LABEL, SEARCH_PLACEHOLDER)}
+            <div
+              className="col-start-2 row-start-1 flex min-w-0 max-w-full shrink items-center justify-self-end justify-end gap-1 sm:gap-2 lg:col-start-3"
+              data-testid="nav-controls"
+            >
+              {showNavSearch &&
+                searchForm(
+                  'nav-sok',
+                  'relative hidden min-[1536px]:block min-w-0 w-32 shrink min-[1680px]:w-40 min-[1920px]:w-52',
+                  SEARCH_LABEL,
+                  SEARCH_PLACEHOLDER
+                )}
 
-              {/* lg to xl: the field no longer fits beside the links, so
-                  search collapses to an icon that opens the blog listing. */}
+              {/* lg–1535: icon hands off to /blogg; field from 1536px when it fits beside Mer + CTA. */}
               {showNavSearch && (
                 <Link
                   to="/blogg"
                   aria-label="Søk på nettstedet"
-                  className={`hidden lg:inline-flex xl:hidden items-center justify-center min-h-11 min-w-11 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
+                  className={`hidden lg:inline-flex min-[1536px]:hidden items-center justify-center min-h-9 min-w-9 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
                 >
                   <Search aria-hidden className="h-4 w-4" />
                 </Link>
@@ -220,7 +370,7 @@ const Navbar = () => {
               {contactItem && (
                 <Link
                   to={contactItem.href}
-                  className={`group hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-2 ml-1 px-4 xl:px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.1em] rounded-lg bg-primary text-primary-foreground transition-all duration-200 hover:shadow-[0_0_28px_hsl(var(--primary)/0.35)] ${FOCUS}`}
+                  className={`group hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 ml-0.5 px-2.5 xl:px-3.5 min-[1440px]:gap-2 min-[1440px]:px-5 py-2.5 text-[11px] min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.1em] rounded-lg bg-primary text-primary-foreground transition-all duration-200 hover:shadow-[0_0_28px_hsl(var(--primary)/0.35)] ${FOCUS}`}
                 >
                   {contactItem.name}
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -228,12 +378,17 @@ const Navbar = () => {
               )}
 
               <button
-                onClick={() => setIsOpen(!isOpen)}
-                aria-label={isOpen ? t('nav.closeMenu', 'Lukk meny') : t('nav.openMenu', 'Åpne meny')}
+                ref={menuButtonRef}
+                type="button"
+                onClick={toggleMenu}
+                aria-label={t('nav.openMenu', 'Åpne meny')}
                 aria-expanded={isOpen}
-                className={`lg:hidden inline-flex items-center justify-center min-h-11 min-w-11 rounded-md text-foreground hover:bg-accent transition-colors ${FOCUS}`}
+                aria-controls={MOBILE_DRAWER_ID}
+                aria-hidden={isOpen}
+                tabIndex={isOpen ? -1 : undefined}
+                className={`lg:hidden ${isOpen ? 'hidden' : 'inline-flex'} items-center justify-center min-h-11 min-w-11 rounded-md text-foreground hover:bg-accent transition-colors ${FOCUS}`}
               >
-                {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                <Menu className="w-6 h-6" />
               </button>
             </div>
           </div>
@@ -252,33 +407,54 @@ const Navbar = () => {
 
       {/* Mobile drawer */}
       {isOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-[60] min-h-0 lg:hidden">
           <div
             className="absolute inset-0 bg-background/95 backdrop-blur-xl"
-            onClick={() => setIsOpen(false)}
+            onClick={closeMenu}
+            aria-hidden
           />
-          <div className="relative z-10 flex flex-col h-full">
-            <div className="flex items-center justify-between px-6 py-6">
-              {/* The header renders above the drawer and owns the mark, so the drawer keeps only a spacer. */}
-              <div className="h-11" aria-hidden="true" />
+          <div
+            ref={drawerPanelRef}
+            id={MOBILE_DRAWER_ID}
+            data-testid="nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label={isEnglish ? 'Mobile menu' : 'Mobilmeny'}
+            className="relative z-10 flex h-full min-h-0 flex-col"
+          >
+            <div className="flex shrink-0 items-center justify-end gap-2 px-6 pb-2 pt-[max(1rem,env(safe-area-inset-top))]">
+              <button
+                type="button"
+                data-testid="nav-drawer-close"
+                onClick={closeMenu}
+                className={`inline-flex items-center justify-center min-h-11 min-w-11 rounded-md text-foreground hover:bg-accent transition-colors ${FOCUS}`}
+                aria-label={t('nav.closeMenu', 'Lukk meny')}
+              >
+                <X className="w-6 h-6" aria-hidden />
+              </button>
             </div>
 
-            <div className="flex-1 flex flex-col justify-center px-8">
-              <p className="mb-8 eyebrow">
-                Xala Technologies
-              </p>
+            <div
+              data-testid="nav-drawer-scroll"
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-8"
+            >
+              <div className="min-h-full">
+                <p className="mb-8 eyebrow">
+                  Xala Technologies
+                </p>
 
-              {showNavSearch && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
+                {showNavSearch && searchForm('nav-sok-drawer', 'relative mb-8 w-full md:hidden', DRAWER_SEARCH_LABEL)}
 
-              {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item, index) => (
-                <Link
-                  key={item.id}
-                  to={item.href}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
-                  className={`group flex items-baseline gap-4 py-3 border-b border-border/40 transition-colors ${FOCUS} ${
-                    isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
-                  }`}
-                >
+                {[{ id: 'home', href: '/', name: t('nav.home', 'Hjem') }, ...navItems].map((item, index) => (
+                  <Link
+                    key={item.id}
+                    to={item.href}
+                    onClick={() => onDrawerLinkActivate(item.href)}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                    className={`group flex items-baseline gap-4 py-3 border-b border-border/40 transition-colors ${FOCUS} ${
+                      isActive(item.href) ? 'text-primary' : 'text-foreground hover:text-primary'
+                    }`}
+                  >
                   {/* aria-hidden: decorative numbering, and without it the
                       accessible name of the link becomes "01 Hjem". */}
                   <span
@@ -291,14 +467,16 @@ const Navbar = () => {
                     {navItemLabel(item.name, item.href, 'drawer')}
                   </span>
                   <ArrowRight className="ml-auto w-4 h-4 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
-                </Link>
-              ))}
+                  </Link>
+                ))}
+              </div>
             </div>
 
-            <div className="px-8 pb-10 space-y-4">
+            <div className="shrink-0 space-y-4 px-8 pt-2 pb-[max(2.5rem,env(safe-area-inset-bottom,0px))]">
               {contactItem && (
                 <Link
                   to={contactItem.href}
+                  onClick={() => onDrawerLinkActivate(contactItem.href)}
                   className={`flex items-center justify-center gap-2 w-full py-4 text-sm font-semibold uppercase tracking-[0.1em] rounded-xl bg-primary text-primary-foreground ${FOCUS}`}
                 >
                   {contactItem.name}

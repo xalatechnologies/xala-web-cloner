@@ -1,8 +1,9 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { vi, describe, it, expect } from 'vitest';
 import Navbar from '../Navbar';
 import menuData from '@/data/menu.json';
+import { NAV_OVERFLOW_HREFS } from '@/hooks/use-desktop-nav-overflow';
 
 // useMenuItems is deliberately NOT mocked: it reads src/data/menu.json
 // synchronously, so exercising the real hook makes these tests a guard on the
@@ -47,12 +48,26 @@ function renderNavbar(path = HOME) {
 }
 
 describe('Navbar', () => {
-  it('renders an inline link for every menu entry except home and contact', () => {
+  it('renders every menu entry except home and contact in the bar or the Mer menu', () => {
     renderNavbar();
+
+    const overflowCandidates = new Set<string>(NAV_OVERFLOW_HREFS);
 
     expect(inlineItems.length).toBeGreaterThan(0);
     for (const item of inlineItems) {
-      expect(screen.getByRole('link', { name: item.name })).toHaveAttribute('href', item.href);
+      const inline = screen.queryByRole('link', { name: item.name });
+      if (inline) {
+        expect(inline).toHaveAttribute('href', item.href);
+        continue;
+      }
+      if (!overflowCandidates.has(item.href)) {
+        throw new Error(`Expected inline nav link for ${item.name}`);
+      }
+
+      const mer = screen.getByRole('button', { name: 'Mer' });
+      fireEvent.click(mer);
+      expect(screen.getByRole('menuitem', { name: item.name })).toHaveAttribute('href', item.href);
+      fireEvent.click(mer);
     }
   });
 
@@ -72,6 +87,14 @@ describe('Navbar', () => {
     expect(screen.queryByRole('link', { name: 'Hjem' })).not.toBeInTheDocument();
   });
 
+  it('wires the menu button to the drawer with aria-expanded and aria-controls', () => {
+    renderNavbar();
+
+    const menu = screen.getByLabelText('Åpne meny');
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    expect(menu).toHaveAttribute('aria-controls', 'nav-mobile-drawer');
+  });
+
   it('opens the mobile drawer and closes it again', () => {
     renderNavbar();
 
@@ -82,12 +105,34 @@ describe('Navbar', () => {
     // "Hjem" only exists inside the drawer, so it is an unambiguous marker
     // that the drawer mounted.
     expect(screen.getByRole('link', { name: 'Hjem' })).toHaveAttribute('href', HOME);
+    expect(within(screen.getByRole('dialog')).getByRole('button', { name: 'Lukk meny' })).toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: 'Søk på nettstedet i navigasjonen' })).toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: 'Søk på nettstedet i menyen' })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByLabelText('Lukk meny'));
+    fireEvent.click(within(screen.getByRole('dialog')).getByLabelText('Lukk meny'));
 
     expect(screen.queryByRole('link', { name: 'Hjem' })).not.toBeInTheDocument();
+  });
+
+  it('closes the drawer on Escape and returns focus to the menu button', async () => {
+    renderNavbar();
+
+    const menu = screen.getByLabelText('Åpne meny');
+    menu.focus();
+    fireEvent.click(menu);
+
+    expect(screen.getByRole('dialog', { name: 'Mobilmeny' })).toBeInTheDocument();
+    expect(menu).toHaveAttribute('aria-expanded', 'true');
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Mobilmeny' })).not.toBeInTheDocument();
+    });
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await waitFor(() => {
+      expect(menu).toHaveFocus();
+    });
   });
 
   function expectNoNavSearch() {

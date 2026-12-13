@@ -220,7 +220,7 @@
   --accent-foreground: 36 20% 96%;
 
   /* Semantic colors for dark */
-  --destructive: 0 72% 62%; /* readable as text on the page (5.2:1) and as a fill with dark text */
+  --destructive: 0 74% 66%; /* ≥4.5:1 on tinted form surfaces; was 4.48 on contact card */
   --destructive-foreground: 24 20% 10%;
 
   --success: 142 71% 50%;
@@ -496,6 +496,22 @@
   .card-icon svg {
     width: 2rem;
     height: 2rem;
+  }
+
+  /* Service detail H1 beside an icon: shrink in flex without global page-heading changes. */
+  .service-detail-heading {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 639px) {
+    .service-detail-heading {
+      font-size: clamp(1.625rem, 6vw, 2.25rem);
+    }
+  }
+
+  .service-detail-heading .inline-block {
+    max-width: 100%;
+    vertical-align: top;
   }
 
   /* The page h1. One size, everywhere. */
