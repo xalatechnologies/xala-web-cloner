@@ -694,6 +694,9 @@
     "ctaCases": "See case studies"
   },
   "pricesPage": {
+    "productsTitle": "The products have their own prices",
+    "productsBody": "Event Manager and Rentivu have their own prices and a free trial, at eventmanager.no and rentivu.com. Portals and adaptations are priced after a survey, as described above.",
+    "productsLink": "See the products",
     "eyebrow": "Prices",
     "title": "What does a case management system cost?",
     "description": "There is no fixed price list. The price follows scope: which case types you need, which national components the solution must talk to, and whether you are buying development, operations, or both.",
@@ -813,7 +816,7 @@
     "next": {
       "process": {
         "title": "How we work",
-        "blurb": "Five stages, and what each gives you."
+        "blurb": "Six stages, and what each gives you."
       },
       "cases": {
         "title": "Client cases",
