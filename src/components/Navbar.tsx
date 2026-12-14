@@ -25,8 +25,6 @@ import { NAV_FOCUS as FOCUS } from '@/components/nav/nav-focus';
 
 // Location, not a second copy of the listing field. On /blogg both stay in
 // the tree from md up; a shared name fails the accessible-name bar.
-const SEARCH_LABEL = 'Søk på nettstedet i navigasjonen';
-const SEARCH_PLACEHOLDER = 'Søk på nettstedet';
 const DRAWER_SEARCH_LABEL = 'Søk på nettstedet i menyen';
 const MOBILE_DRAWER_ID = 'nav-mobile-drawer';
 
@@ -338,14 +336,6 @@ const Navbar = () => {
               className="col-start-2 row-start-1 flex min-w-0 max-w-full shrink items-center justify-self-end justify-end gap-1 sm:gap-2 lg:col-start-3"
               data-testid="nav-controls"
             >
-              {showNavSearch &&
-                searchForm(
-                  'nav-sok',
-                  'relative hidden min-[1536px]:block min-w-0 w-32 shrink min-[1680px]:w-40 min-[1920px]:w-52',
-                  SEARCH_LABEL,
-                  SEARCH_PLACEHOLDER
-                )}
-
               <LanguageSwitcher />
 
               <button
