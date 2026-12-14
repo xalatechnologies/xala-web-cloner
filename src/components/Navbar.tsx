@@ -62,7 +62,7 @@ const Navbar = () => {
   const moreNavItems = navItems.filter((item) => overflowedSet.has(item.href));
 
   const desktopLinkClass = (_href: string) =>
-    `group relative whitespace-nowrap px-1 py-2 lg:px-1.5 min-[1536px]:px-2 xl:px-2.5 min-[1440px]:px-4 min-[1440px]:py-2.5 text-[11px] min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.06em] min-[1536px]:tracking-[0.08em] min-[1440px]:tracking-[0.12em] rounded-md transition-colors duration-200 ${FOCUS}`;
+    `group relative whitespace-nowrap px-1 py-2 lg:px-2 min-[1536px]:px-2 xl:px-3 min-[1440px]:px-4 min-[1440px]:py-2.5 text-xs xl:text-[13px] font-semibold uppercase tracking-[0.06em] min-[1536px]:tracking-[0.08em] min-[1440px]:tracking-[0.12em] rounded-md transition-colors duration-200 ${FOCUS}`;
 
   useEffect(() => {
     const onScroll = () => {
@@ -283,7 +283,7 @@ const Navbar = () => {
                     {navItemLabel(item.name, item.href, 'desktop')}
                     <span
                       aria-hidden
-                      className={`absolute bottom-1 left-1.5 right-1.5 lg:left-2 lg:right-2 min-[1440px]:left-4 min-[1440px]:right-4 h-[2px] origin-left bg-primary transition-transform duration-300 ease-out ${
+                      className={`absolute bottom-1 left-1.5 right-1.5 lg:left-2 lg:right-2 xl:left-3 xl:right-3 min-[1440px]:left-4 min-[1440px]:right-4 h-[2px] origin-left bg-primary transition-transform duration-300 ease-out ${
                         isActive(item.href) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                       }`}
                     />
@@ -346,17 +346,6 @@ const Navbar = () => {
                   SEARCH_PLACEHOLDER
                 )}
 
-              {/* lg–1535: icon hands off to /blogg; field from 1536px when it fits beside Mer + CTA. */}
-              {showNavSearch && (
-                <Link
-                  to="/blogg"
-                  aria-label="Søk på nettstedet"
-                  className={`hidden lg:inline-flex min-[1536px]:hidden items-center justify-center min-h-9 min-w-9 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${FOCUS}`}
-                >
-                  <Search aria-hidden className="h-4 w-4" />
-                </Link>
-              )}
-
               <LanguageSwitcher />
 
               <button
@@ -370,7 +359,7 @@ const Navbar = () => {
               {contactItem && (
                 <Link
                   to={contactItem.href}
-                  className={`group hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 ml-0.5 px-2.5 xl:px-3.5 min-[1440px]:gap-2 min-[1440px]:px-5 py-2.5 text-[11px] min-[1440px]:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.1em] rounded-lg bg-primary text-primary-foreground transition-all duration-200 hover:shadow-[0_0_28px_hsl(var(--primary)/0.35)] ${FOCUS}`}
+                  className={`group hidden lg:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 ml-0.5 px-2.5 xl:px-3.5 min-[1440px]:gap-2 min-[1440px]:px-5 py-2.5 text-xs xl:text-[13px] font-semibold uppercase tracking-[0.08em] min-[1440px]:tracking-[0.1em] rounded-lg bg-primary text-primary-foreground transition-all duration-200 hover:shadow-[0_0_28px_hsl(var(--primary)/0.35)] ${FOCUS}`}
                 >
                   {contactItem.name}
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
