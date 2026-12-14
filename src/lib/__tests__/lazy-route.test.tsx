@@ -3,12 +3,18 @@ import { resolve } from 'node:path';
 import { Component, Suspense, type ReactNode } from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  clearChunkReloadFlag,
-  clearReloadInFlightForTests,
-  resetChunkReloadStateForTests,
-} from '../chunk-reload';
-import { lazyRoute } from '../lazy-route';
+
+type LazyRoute = typeof import('../lazy-route').lazyRoute;
+
+/**
+ * A fresh module is a fresh document: in-memory reload state starts clear,
+ * and sessionStorage is whatever the test left in the page.
+ */
+async function loadLazyRoute(): Promise<LazyRoute> {
+  vi.resetModules();
+  const mod = await import('../lazy-route');
+  return mod.lazyRoute;
+}
 
 /**
  * Guards the recovery path for a code-split route whose chunk is gone.
@@ -23,19 +29,19 @@ import { lazyRoute } from '../lazy-route';
  */
 const reload = vi.fn();
 
-beforeEach(() => {
-  clearChunkReloadFlag();
-  resetChunkReloadStateForTests();
+beforeEach(async () => {
   reload.mockClear();
   Object.defineProperty(window, 'location', {
     configurable: true,
     value: { ...window.location, reload },
   });
+  const { clearChunkReloadFlag } = await import('../chunk-reload');
+  clearChunkReloadFlag();
 });
 
-afterEach(() => {
+afterEach(async () => {
+  const { clearChunkReloadFlag } = await import('../chunk-reload');
   clearChunkReloadFlag();
-  resetChunkReloadStateForTests();
 });
 
 /** What a 404 on a chunk actually throws in the browser. */
@@ -63,6 +69,7 @@ class Boundary extends Component<{ children: ReactNode }, { message: string | nu
 
 describe('lazyRoute', () => {
   it('renders the route when the chunk loads', async () => {
+    const lazyRoute = await loadLazyRoute();
     const Route = lazyRoute(async () => ({ default: () => <p>Caser</p> }));
 
     render(
@@ -76,6 +83,7 @@ describe('lazyRoute', () => {
   });
 
   it('reloads the document when the chunk is missing, and keeps the fallback up', async () => {
+    const lazyRoute = await loadLazyRoute();
     const Route = lazyRoute(chunkGone as Loader);
 
     render(
@@ -91,6 +99,7 @@ describe('lazyRoute', () => {
   });
 
   it('reloads only once, so a genuinely missing chunk cannot loop', async () => {
+    const lazyRoute = await loadLazyRoute();
     const First = lazyRoute(chunkGone as Loader);
     const { unmount } = render(
       <Boundary>
@@ -101,11 +110,10 @@ describe('lazyRoute', () => {
     );
     await waitFor(() => expect(reload).toHaveBeenCalledTimes(1));
     unmount();
-    clearReloadInFlightForTests();
 
-    // Same session, chunk still missing: the flag is armed, so the rejection is
-    // allowed through to an error boundary instead of reloading again.
-    const Second = lazyRoute(chunkGone as Loader);
+    // New document, same sessionStorage guard. The in-memory reload bit does not survive.
+    const lazyRouteAgain = await loadLazyRoute();
+    const Second = lazyRouteAgain(chunkGone as Loader);
     render(
       <Boundary>
         <Suspense fallback={<p>laster</p>}>

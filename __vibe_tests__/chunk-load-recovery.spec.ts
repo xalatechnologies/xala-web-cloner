@@ -1,7 +1,6 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const LOAD_COUNT_KEY = 'pw-document-loads';
-const OOPS_PATTERN = /Ops!|Noe gikk galt/;
 
 async function installLoadCounter(page: import('@playwright/test').Page): Promise<void> {
   await page.addInitScript((key) => {
@@ -22,30 +21,97 @@ async function readDocumentLoadCount(page: import('@playwright/test').Page): Pro
   return Number(await page.evaluate((key) => sessionStorage.getItem(key) || '0', LOAD_COUNT_KEY));
 }
 
-/** Records Oops text via MutationObserver and rAF polling for the whole test. */
-async function watchForOops(page: import('@playwright/test').Page): Promise<() => Promise<boolean>> {
-  await page.addInitScript(() => {
+const OOPS_PROBE = 'xala-oops-probe';
+
+/**
+ * Oops seen on a document that then reloads must still be visible afterwards.
+ * `__oopsSeen` alone resets when the next document's init script runs.
+ * window.name survives that navigation, including when sessionStorage throws.
+ */
+async function watchForOops(page: Page): Promise<() => Promise<boolean>> {
+  await page.addInitScript((probeId: string) => {
     const pattern = /Ops!|Noe gikk galt/;
-    (window as unknown as { __oopsSeen?: boolean }).__oopsSeen = false;
+    type State = { probe: string; oops: boolean };
+    let state: State = { probe: probeId, oops: false };
+    try {
+      const parsed = JSON.parse(window.name) as State;
+      if (parsed?.probe === probeId && parsed.oops) state = { probe: probeId, oops: true };
+    } catch {
+      state = { probe: probeId, oops: false };
+    }
+    const publish = () => {
+      window.name = JSON.stringify(state);
+      (window as unknown as { __oopsSeen?: boolean }).__oopsSeen = state.oops;
+    };
     const check = () => {
       const text = document.body?.innerText ?? '';
       if (pattern.test(text)) {
-        (window as unknown as { __oopsSeen?: boolean }).__oopsSeen = true;
+        state.oops = true;
+        publish();
       }
     };
+    publish();
     check();
     const loop = () => {
       check();
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
-    new MutationObserver(check).observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-      characterData: true,
+    if (document.documentElement) {
+      new MutationObserver(check).observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
+    }
+  }, OOPS_PROBE);
+  return () =>
+    page.evaluate((probeId) => {
+      try {
+        const parsed = JSON.parse(window.name) as { probe?: string; oops?: boolean };
+        if (parsed?.probe === probeId) return Boolean(parsed.oops);
+      } catch {
+        /* fall through */
+      }
+      return Boolean((window as unknown as { __oopsSeen?: boolean }).__oopsSeen);
+    }, OOPS_PROBE);
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/** Document starts, counted in the Node process so a reload storm is still visible. */
+async function installReloadProbe(page: Page): Promise<{ loads: number }> {
+  const probe = { loads: 0 };
+  await page.exposeBinding('__xalaDocumentStart', () => {
+    probe.loads += 1;
+  });
+  await page.addInitScript(() => {
+    const bump = (window as unknown as { __xalaDocumentStart?: () => void }).__xalaDocumentStart;
+    if (typeof bump === 'function') void bump();
+  });
+  return probe;
+}
+
+/** Privacy mode: the sessionStorage getter and setter throw, so getItem and setItem throw. */
+async function blockSessionStorage(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const throwBlocked = () => {
+      throw new DOMException('sessionStorage is blocked', 'SecurityError');
+    };
+    Object.defineProperty(window, 'sessionStorage', {
+      configurable: true,
+      get: throwBlocked,
+      set: throwBlocked,
     });
   });
-  return () => page.evaluate(() => Boolean((window as unknown as { __oopsSeen?: boolean }).__oopsSeen));
+}
+
+async function failCaserChunkAlways(page: Page): Promise<void> {
+  await page.route('**/assets/CaserPage-*.js', async (route) => {
+    await route.fulfill({ status: 404, body: 'not found', contentType: 'text/plain' });
+  });
 }
 
 async function staleChunkClientNav(
@@ -101,6 +167,7 @@ test.describe('stale lazy chunk recovery (preview build)', () => {
   test('direct load with permanently missing chunk: at most two document loads, ends on Oops', async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     await installLoadCounter(page);
 
     await page.route('**/assets/CaserPage-*.js', async (route) => {
@@ -113,8 +180,54 @@ test.describe('stale lazy chunk recovery (preview build)', () => {
       timeout: 15_000,
     });
 
+    expect(await readDocumentLoadCount(page)).toBeLessThanOrEqual(2);
+    await sleep(15_000);
     const loads = await readDocumentLoadCount(page);
     expect(loads).toBeLessThanOrEqual(2);
     expect(loads).toBeGreaterThanOrEqual(1);
+  });
+
+  test('direct load with sessionStorage blocked does not reload', async ({ page }) => {
+    test.setTimeout(60_000);
+    const probe = await installReloadProbe(page);
+    await blockSessionStorage(page);
+    await failCaserChunkAlways(page);
+    const baseline = probe.loads;
+    void page.goto('/caser', { waitUntil: 'commit', timeout: 15_000 }).catch(() => {});
+    await sleep(15_000);
+    const reloads = Math.max(0, probe.loads - baseline - 1);
+    console.log(JSON.stringify({ case: 'direct-blocked', reloads, loads: probe.loads }));
+    expect(reloads, 'reloads within 15s').toBe(0);
+    await expect(page.getByRole('heading', { level: 1, name: 'Ops!' })).toBeVisible();
+  });
+
+  test('client-side navigation with sessionStorage blocked does not reload', async ({ page }) => {
+    test.setTimeout(60_000);
+    const probe = await installReloadProbe(page);
+    await blockSessionStorage(page);
+    await failCaserChunkAlways(page);
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const caser = page.getByRole('navigation').getByRole('link', { name: 'Caser', exact: true });
+    await expect(caser).toBeVisible();
+    const baseline = probe.loads;
+    void caser.click({ noWaitAfter: true, timeout: 15_000 }).catch(() => {});
+    await sleep(15_000);
+    const reloads = Math.max(0, probe.loads - baseline);
+    console.log(JSON.stringify({ case: 'client-blocked', reloads, loads: probe.loads }));
+    expect(reloads, 'reloads within 15s').toBe(0);
+    await expect(page.getByRole('heading', { level: 1, name: 'Ops!' })).toBeVisible();
+  });
+
+  test('Ops flash before a reload is still reported on the next document', async ({ page }) => {
+    const sawOops = await watchForOops(page);
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => {
+      const heading = document.createElement('h1');
+      heading.textContent = 'Ops!';
+      document.body.appendChild(heading);
+    });
+    await expect.poll(sawOops).toBe(true);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    expect(await sawOops()).toBe(true);
   });
 });

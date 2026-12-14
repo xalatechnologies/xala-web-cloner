@@ -6,6 +6,11 @@
  * longer exist. dynamic import() then fails; without a one-time reload visitors
  * hit the route error boundary — «Ops! Noe gikk galt» — even though a refresh
  * fixes it.
+ *
+ * If sessionStorage throws on read or write, do not reload. A reload that
+ * cannot be recorded repeats on every document. The route error is shown
+ * instead. `window.name` and a `?_cr=` query are not used: the name is shared
+ * with the rest of the tab, and a query param stays on a URL that never renders.
  */
 
 export const CHUNK_RELOAD_KEY = 'xala-chunk-reloaded';
@@ -49,92 +54,88 @@ export function clearChunkReloadFlag(): void {
 
 let reloadInFlight = false;
 let stableClearTimer: ReturnType<typeof setTimeout> | null = null;
-let chunkErrorSinceLastLoad = false;
-
-/** Vitest only — jsdom does not unload after a mocked location.reload(). */
-export function resetChunkReloadStateForTests(): void {
-  reloadInFlight = false;
-  chunkErrorSinceLastLoad = false;
-  if (stableClearTimer != null) {
-    clearTimeout(stableClearTimer);
-    stableClearTimer = null;
-  }
-}
-
-/** Simulate a fresh document while keeping the sessionStorage reload guard. */
-export function clearReloadInFlightForTests(): void {
-  reloadInFlight = false;
-}
+/**
+ * Lives for this document, from the moment the module evaluates.
+ * A chunk error before `window` `load` must stay set — load must not wipe it.
+ */
+let chunkErrorSinceModuleStart = false;
 
 export function isReloadInFlight(): boolean {
   return reloadInFlight;
 }
 
-function readReloadTimestamp(): number | null {
+type StorageRead = { ok: true; ts: number | null } | { ok: false };
+
+function readChunkReload(): StorageRead {
   try {
     const raw = window.sessionStorage.getItem(CHUNK_RELOAD_KEY);
-    if (!raw) return null;
+    if (!raw) return { ok: true, ts: null };
     const ts = Number(raw);
     if (!Number.isFinite(ts)) {
       // Legacy values ('true', '1') from older lazy-route guards count as armed.
-      return 0;
+      return { ok: true, ts: 0 };
     }
-    return ts;
+    return { ok: true, ts };
   } catch {
-    return null;
+    return { ok: false };
   }
 }
 
 /** True when a reload was started recently and we should not loop. */
 export function isWithinChunkReloadWindow(): boolean {
-  const ts = readReloadTimestamp();
-  if (ts == null) return false;
-  if (ts === 0) return true;
-  return Date.now() - ts < CHUNK_RELOAD_WINDOW_MS;
+  const read = readChunkReload();
+  if (!read.ok || read.ts == null) return false;
+  if (read.ts === 0) return true;
+  return Date.now() - read.ts < CHUNK_RELOAD_WINDOW_MS;
 }
 
-function markChunkErrorSinceLoad(): void {
-  chunkErrorSinceLastLoad = true;
+function markChunkErrorSinceModuleStart(): void {
+  chunkErrorSinceModuleStart = true;
   if (stableClearTimer != null) {
     clearTimeout(stableClearTimer);
     stableClearTimer = null;
-  }
-}
-
-/** Whether we may still attempt a one-time hard reload for a stale chunk. */
-export function canAttemptChunkReload(): boolean {
-  return !isWithinChunkReloadWindow();
-}
-
-function markChunkReloaded(): void {
-  try {
-    window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
-  } catch {
-    // Best effort; one extra reload beats a stuck error page.
   }
 }
 
 /**
- * Schedule clearing the reload guard only if no chunk error happens within
- * CHUNK_STABLE_LOAD_MS after this full document load.
+ * Whether we may still attempt a one-time hard reload.
+ * Storage that throws fails closed: a reload we cannot record will loop.
+ */
+export function canAttemptChunkReload(): boolean {
+  const read = readChunkReload();
+  if (!read.ok) return false;
+  if (read.ts == null) return true;
+  if (read.ts === 0) return false;
+  return Date.now() - read.ts >= CHUNK_RELOAD_WINDOW_MS;
+}
+
+function markChunkReloaded(): boolean {
+  try {
+    window.sessionStorage.setItem(CHUNK_RELOAD_KEY, String(Date.now()));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * After `load`, clear the guard only if this document has not seen a chunk
+ * error since the module started. Errors that fired before `load` stay armed.
  */
 export function noteStableAppLoad(): void {
   if (typeof window === 'undefined') return;
+  if (chunkErrorSinceModuleStart) {
+    if (stableClearTimer != null) {
+      clearTimeout(stableClearTimer);
+      stableClearTimer = null;
+    }
+    return;
+  }
   if (stableClearTimer != null) clearTimeout(stableClearTimer);
-  chunkErrorSinceLastLoad = false;
   stableClearTimer = setTimeout(() => {
     stableClearTimer = null;
-    if (!chunkErrorSinceLastLoad) clearChunkReloadFlag();
+    if (!chunkErrorSinceModuleStart) clearChunkReloadFlag();
   }, CHUNK_STABLE_LOAD_MS);
-}
-
-/** Test hook: flush the stable-load timer without waiting. */
-export function flushStableLoadClearForTests(): void {
-  if (stableClearTimer != null) {
-    clearTimeout(stableClearTimer);
-    stableClearTimer = null;
-  }
-  if (!chunkErrorSinceLastLoad) clearChunkReloadFlag();
 }
 
 /**
@@ -144,11 +145,11 @@ export function flushStableLoadClearForTests(): void {
 export function tryReloadForStaleChunk(error?: unknown): boolean {
   if (typeof window === 'undefined') return false;
   if (error != null && isChunkLoadError(error)) {
-    markChunkErrorSinceLoad();
+    markChunkErrorSinceModuleStart();
   }
   if (error != null && !isChunkLoadError(error)) return false;
   if (!canAttemptChunkReload()) return false;
-  markChunkReloaded();
+  if (!markChunkReloaded()) return false;
   reloadInFlight = true;
   window.location.reload();
   return true;
