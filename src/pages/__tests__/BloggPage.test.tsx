@@ -82,9 +82,10 @@ describe('BloggPage cover frames', () => {
 describe('BloggPage search', () => {
   it('picks up a query submitted from the navbar while the page is already mounted', () => {
     const { container } = renderBloggPage();
+    fireEvent.click(screen.getByLabelText('Åpne meny'));
 
     const pageBox = container.querySelector<HTMLInputElement>('#blogg-sok')!;
-    const navBox = container.querySelector<HTMLInputElement>('#nav-sok')!;
+    const navBox = container.querySelector<HTMLInputElement>('#nav-sok-drawer')!;
 
     // The router reuses this component when the navbar navigates to
     // /blogg?q=…, so the state initialiser never runs a second time and the
@@ -109,14 +110,16 @@ describe('BloggPage search', () => {
 
   it('gives the listing and navbar searchboxes different Norwegian names', () => {
     const { container } = renderBloggPage();
+    fireEvent.click(screen.getByLabelText('Åpne meny'));
 
-    // Both stay in the tree from md up. Live /blogg used to name them both
-    // «Søk i artikler»; getByRole then cannot tell them apart.
+    // Live /blogg used to name them both «Søk i artikler»; getByRole then
+    // cannot tell them apart. The header has no search field any more, so the
+    // menu's is the one to tell apart from the listing's.
     const pageBox = container.querySelector<HTMLInputElement>('#blogg-sok')!;
-    const navBox = container.querySelector<HTMLInputElement>('#nav-sok')!;
+    const navBox = container.querySelector<HTMLInputElement>('#nav-sok-drawer')!;
 
     expect(pageBox).toHaveAccessibleName('Søk i artikler og sider');
-    expect(navBox).toHaveAccessibleName('Søk på nettstedet i navigasjonen');
+    expect(navBox).toHaveAccessibleName('Søk på nettstedet i menyen');
     expect(navBox).not.toHaveAccessibleName('Søk i artikler og sider');
   });
 
@@ -128,10 +131,6 @@ describe('BloggPage search', () => {
     expect(screen.getByRole('searchbox', { name: 'Søk i artikler og sider' })).toHaveAttribute(
       'id',
       'blogg-sok',
-    );
-    expect(screen.getByRole('searchbox', { name: 'Søk på nettstedet i navigasjonen' })).toHaveAttribute(
-      'id',
-      'nav-sok',
     );
     expect(screen.getByRole('searchbox', { name: 'Søk på nettstedet i menyen' })).toHaveAttribute(
       'id',

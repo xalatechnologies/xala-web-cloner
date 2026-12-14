@@ -106,7 +106,6 @@ describe('Navbar', () => {
     // that the drawer mounted.
     expect(screen.getByRole('link', { name: 'Hjem' })).toHaveAttribute('href', HOME);
     expect(within(screen.getByRole('dialog')).getByRole('button', { name: 'Lukk meny' })).toBeInTheDocument();
-    expect(screen.getByRole('searchbox', { name: 'Søk på nettstedet i navigasjonen' })).toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: 'Søk på nettstedet i menyen' })).toBeInTheDocument();
 
     fireEvent.click(within(screen.getByRole('dialog')).getByLabelText('Lukk meny'));
@@ -158,18 +157,22 @@ describe('Navbar', () => {
     });
 
     describe('Norwegian paths', () => {
-      it.each(['/', '/endringer'] as const)('still renders nav search on %s', (path) => {
+      it.each(['/', '/endringer'] as const)('keeps search in the menu only on %s', (path) => {
         renderNavbar(path);
 
-        expect(screen.getByRole('searchbox', { name: 'Søk på nettstedet i navigasjonen' })).toBeInTheDocument();
-        // The icon-only link that stood in below 1536px was removed; the field is the only header search.
+        // The header itself has no search: the icon link and the field were removed.
+        expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
         expect(screen.queryByLabelText('Søk på nettstedet')).not.toBeInTheDocument();
+
+        fireEvent.click(screen.getByLabelText('Åpne meny'));
+        expect(screen.getByRole('searchbox', { name: 'Søk på nettstedet i menyen' })).toBeInTheDocument();
       });
     });
   });
 
   it('offers a search box that hands the query to the search results page', () => {
     renderNavbar();
+    fireEvent.click(screen.getByLabelText('Åpne meny'));
 
     // The front page shipped with no search box at all: search lived on /blogg
     // and /caser, so a reader who landed anywhere else had nowhere to type.
@@ -177,7 +180,8 @@ describe('Navbar', () => {
     // The name says the site, not the articles: /blogg answers with the site's
     // own pages too, so promising less than that sends readers away. It also
     // names the location, so it cannot share a name with #blogg-sok on /blogg.
-    expect(box).toHaveAccessibleName('Søk på nettstedet i navigasjonen');
+    // The search lives in the mobile menu only; the header has no search field.
+    expect(box).toHaveAccessibleName('Søk på nettstedet i menyen');
 
     fireEvent.change(box, { target: { value: '  tilskuddsportal  ' } });
     fireEvent.submit(box.closest('form')!);
@@ -187,6 +191,7 @@ describe('Navbar', () => {
 
   it('sends an empty search to the results page rather than nowhere', () => {
     renderNavbar();
+    fireEvent.click(screen.getByLabelText('Åpne meny'));
 
     fireEvent.submit(screen.getByRole('searchbox').closest('form')!);
 
