@@ -22,8 +22,8 @@
         "seo": 100,
         "bestPractices": 100,
         "lcp": 4201,
-        "cls": 0.0001880243853903182,
-        "tbt": 0
+        "cls": 0.000806606740794979,
+        "tbt": 12
       }
     },
     {
@@ -43,7 +43,7 @@
         "bestPractices": 100,
         "lcp": 2851,
         "cls": 0.0001880243853903182,
-        "tbt": 15
+        "tbt": 29
       }
     },
     {
@@ -57,13 +57,13 @@
         "overall": null
       },
       "lab": {
-        "performance": 86,
+        "performance": 87,
         "accessibility": 100,
         "seo": 100,
         "bestPractices": 100,
         "lcp": 4051,
         "cls": 0.0001880243853903182,
-        "tbt": 13
+        "tbt": 29
       }
     },
     {
@@ -77,13 +77,13 @@
         "overall": null
       },
       "lab": {
-        "performance": 97,
+        "performance": 95,
         "accessibility": 100,
         "seo": 100,
         "bestPractices": 100,
-        "lcp": 2561,
-        "cls": 0.005850852261467865,
-        "tbt": 3
+        "lcp": 2851,
+        "cls": 0.0001880243853903182,
+        "tbt": 73
       }
     },
     {
@@ -97,13 +97,13 @@
         "overall": null
       },
       "lab": {
-        "performance": 90,
+        "performance": 88,
         "accessibility": 100,
         "seo": 100,
         "bestPractices": 100,
-        "lcp": 3169.5,
+        "lcp": 3451,
         "cls": 0.0008844416067068238,
-        "tbt": 24
+        "tbt": 22
       }
     },
     {
@@ -117,13 +117,13 @@
         "overall": null
       },
       "lab": {
-        "performance": 88,
+        "performance": 90,
         "accessibility": 95,
         "seo": 100,
         "bestPractices": 100,
-        "lcp": 3380,
-        "cls": 0.0001880243853903182,
-        "tbt": 203.5
+        "lcp": 3482,
+        "cls": 0.000892206750438799,
+        "tbt": 0
       }
     },
     {
@@ -137,13 +137,13 @@
         "overall": null
       },
       "lab": {
-        "performance": 90,
+        "performance": 91,
         "accessibility": 100,
         "seo": 100,
         "bestPractices": 100,
-        "lcp": 2409,
-        "cls": 0.1682039889385902,
-        "tbt": 31
+        "lcp": 1055,
+        "cls": 0.1718395131744426,
+        "tbt": 3.5
       }
     },
     {
@@ -157,11 +157,11 @@
         "overall": null
       },
       "lab": {
-        "performance": 92,
+        "performance": 100,
         "accessibility": 100,
         "seo": 100,
         "bestPractices": 100,
-        "lcp": 3152,
+        "lcp": 1052,
         "cls": 0.0001880243853903182,
         "tbt": 0
       }
